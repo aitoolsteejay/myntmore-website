@@ -45,8 +45,6 @@ export default function ReelWidget() {
   const movedOn = pathname !== landingPath.current;
   const checkedSession = useRef(false);
   const [eligible, setEligible] = useState(false);
-  // An event pop-up (EventPopup) goes first; the reel waits until it is closed so the two never stack.
-  const [waitingForEvent, setWaitingForEvent] = useState(false);
   const [triggered, setTriggered] = useState(false);
   const [dismissed, setDismissed] = useState(false);
   const [muted, setMuted] = useState(true);
@@ -55,6 +53,27 @@ export default function ReelWidget() {
   const [paused, setPaused] = useState(true);
   const [autoplay, setAutoplay] = useState(true);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const boxRef = useRef<HTMLDivElement>(null);
+
+  // Publishes the reel's height (plus a gap) as --reel-stack on <html> while it is showing, so a small event
+  // pop-up (EventPopup) can sit just above it instead of on top of it.
+  const showing = eligible && triggered && !dismissed && !movedOn;
+  useEffect(() => {
+    const root = document.documentElement;
+    const el = boxRef.current;
+    if (!showing || !el) {
+      root.style.removeProperty("--reel-stack");
+      return;
+    }
+    const set = () => root.style.setProperty("--reel-stack", `${el.offsetHeight + 12}px`);
+    set();
+    const ro = new ResizeObserver(set);
+    ro.observe(el);
+    return () => {
+      ro.disconnect();
+      root.style.removeProperty("--reel-stack");
+    };
+  }, [showing]);
 
   // Visitors who ask the OS for reduced motion get the reel paused on its
   // first frame instead of auto-playing on a loop; the play button starts it.
@@ -81,14 +100,8 @@ export default function ReelWidget() {
       return; // storage blocked: can't tell visits apart, so don't risk nagging
     }
     setEligible(!isExcluded(landingPath.current));
-    setWaitingForEvent(Boolean(window.__eventPopupOpen));
   }, []);
 
-  useEffect(() => {
-    const onClosed = () => setWaitingForEvent(false);
-    window.addEventListener("myntmore:event-popup-closed", onClosed);
-    return () => window.removeEventListener("myntmore:event-popup-closed", onClosed);
-  }, []);
 
   // Moving to another page ends the offer for the rest of the session.
   useEffect(() => {
@@ -96,7 +109,7 @@ export default function ReelWidget() {
   }, [movedOn]);
 
   useEffect(() => {
-    if (!eligible || triggered || dismissed || movedOn || waitingForEvent) return;
+    if (!eligible || triggered || dismissed || movedOn) return;
     const showTimer = setTimeout(() => setTriggered(true), SHOW_DELAY_MS);
     const onScroll = () => {
       const scrollable = document.documentElement.scrollHeight - window.innerHeight;
@@ -108,7 +121,7 @@ export default function ReelWidget() {
       clearTimeout(showTimer);
       window.removeEventListener("scroll", onScroll);
     };
-  }, [eligible, triggered, dismissed, movedOn, waitingForEvent]);
+  }, [eligible, triggered, dismissed, movedOn]);
 
   if (!eligible || dismissed || movedOn) return null;
 
@@ -116,6 +129,7 @@ export default function ReelWidget() {
   // accessibility tree until it actually appears.
   return (
     <div
+      ref={boxRef}
       className={`fixed bottom-4 right-4 z-50 w-[110px] sm:w-[200px] transition-all duration-300 ${
         triggered ? "visible opacity-100 translate-y-0" : "invisible opacity-0 translate-y-4 pointer-events-none"
       }`}

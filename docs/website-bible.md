@@ -1112,7 +1112,7 @@ The path alias `@/*` points at the repo root (`@/lib/supabase`, `@/components/ui
 | `LeadSource` | `LeadSourceCapture` (mounted once in the root layout) remembers the first visit; `LeadSourceField` is the hidden `zf_referrer_name` input every Zoho form includes |
 | `SubmitButton` | A submit button that shows a "sending" label and blocks double clicks |
 | `ReelWidget` | The floating promo reel (below) |
-| `EventPopup` | A timed event popup, mounted in the root layout. Shows the next upcoming event whose "Show the pop-up" box is ticked in Keystatic (**Events**), once per visit about 2.5 seconds in, before the reel (the reel waits until it is closed). "Register now" goes to the event's pop-up link (`popupUrl`, e.g. a tracked Zoho short link), else its registration link. Skipped on `/events`, booking and admin pages |
+| `EventPopup` | A timed event popup, mounted in the root layout. Shows the next upcoming event whose "Show the pop-up" box is ticked in Keystatic (**Events**), once per visit about 2.5 seconds in, as a small card stacked just above the reel video (ReelWidget publishes its height as `--reel-stack`). "Register now" goes to the event's pop-up link (`popupUrl`, e.g. a tracked Zoho short link), else its registration link. Skipped on `/events`, booking and admin pages |
 | `UpcomingEvents` | The events list block. Not placed on the homepage now |
 | `VisitingCard`, `ContactIcons` | The digital business-card layout and its icons |
 | `NotFoundRecovery` | The 404 page's smart suggestions: it looks at the broken address (tools, resources, case studies, services, careers, contact) and offers the matching section |
