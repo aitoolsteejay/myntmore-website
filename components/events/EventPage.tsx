@@ -142,7 +142,7 @@ export default function EventPage({ slug }: { slug: string }) {
 
           {embed && (
             <div id="register" className="lg:col-span-6 lg:sticky lg:top-24 scroll-mt-24">
-              <RegistrationEmbed src={e.embedUrl} title={`Register for ${e.title}`} />
+              <RegistrationEmbed src={e.embedUrl} title="Register for the webinar" />
             </div>
           )}
         </div>

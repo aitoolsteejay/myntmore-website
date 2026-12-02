@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import InnerLayout from "../components/InnerLayout";
 import FadeIn from "../components/FadeIn";
@@ -87,6 +88,32 @@ function EventCard({ e, past }: { e: EventItem; past?: boolean }) {
   );
 }
 
+// A wide banner card for an upcoming event that has a banner image: picture, name, description, time and calendar link.
+function FeaturedEventCard({ e }: { e: EventItem }) {
+  const tone = textTone(e.accent);
+  return (
+    <div className="group relative rounded-2xl border overflow-hidden transition-shadow duration-300 hover:shadow-xl" style={{ backgroundColor: "#F8F6F2", borderColor: "#E8E2D9" }}>
+      <div className="relative w-full" style={{ aspectRatio: "1024 / 262" }}>
+        <Image src={e.bannerImage} alt={`${e.title} banner`} fill sizes="(min-width: 896px) 896px, 100vw" className="object-cover" />
+      </div>
+      <div className="p-6 sm:p-8">
+        <div className="flex flex-wrap items-center gap-3 mb-3">
+          <span className="inline-flex text-xs font-bold px-2.5 py-1 rounded-full" style={{ backgroundColor: `${e.accent}1f`, color: tone }}>{e.tag}</span>
+          <span className="text-xs font-semibold" style={{ color: "#71675E" }}>{e.displayDate} &middot; {e.time}</span>
+        </div>
+        <h2 className="text-xl sm:text-2xl font-black mb-2 leading-snug" style={{ color: "#0a0a0a" }}>
+          <Link href={`/events/${e.slug}`} className="after:absolute after:inset-0 after:content-['']">{e.title}</Link>
+        </h2>
+        <p className="text-sm sm:text-base leading-relaxed mb-5 max-w-3xl" style={{ color: "#52525B" }}>{e.description}</p>
+        <div className="relative z-10 flex flex-wrap items-center gap-4">
+          <AddToCalendar e={e} />
+          <span className="text-sm font-bold" style={{ color: tone }}>Register &amp; details &rarr;</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function EventsPage() {
   const upcoming = EVENTS.filter(isUpcoming);
   const past = EVENTS.filter((e) => !isUpcoming(e));
@@ -130,8 +157,13 @@ export default function EventsPage() {
         <div className="max-w-4xl mx-auto">
           {upcoming.length > 0 ? (
             <FadeIn>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                {upcoming.map((e) => <EventCard key={e.slug} e={e} />)}
+              <div className="space-y-6">
+                {upcoming.filter((e) => e.bannerImage).map((e) => <FeaturedEventCard key={e.slug} e={e} />)}
+                {upcoming.some((e) => !e.bannerImage) && (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {upcoming.filter((e) => !e.bannerImage).map((e) => <EventCard key={e.slug} e={e} />)}
+                  </div>
+                )}
               </div>
             </FadeIn>
           ) : (
