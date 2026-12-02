@@ -6,6 +6,7 @@ import JsonLd from "../components/JsonLd";
 import { buildBreadcrumbSchema, buildCollectionPageSchema, SITE_URL } from "@/lib/schema";
 import { EVENTS, isUpcoming, type EventItem } from "@/lib/events-data";
 import { textTone } from "@/lib/colors";
+import FrameBreaker from "../components/FrameBreaker";
 import AddToCalendar from "@/components/events/AddToCalendar";
 import { OG_BASE, ogImages } from "@/lib/og";
 import { withPageSeo } from "@/lib/page-seo";
@@ -91,6 +92,7 @@ export default function EventsPage() {
   const past = EVENTS.filter((e) => !isUpcoming(e));
   return (
     <InnerLayout>
+      <FrameBreaker />
       <JsonLd data={EVENTS_PAGE_SCHEMA} />
       <section className="relative pt-32 pb-16 px-4 overflow-hidden" style={{ backgroundColor: "#F8F6F2" }}>
         <div aria-hidden="true" style={{ position: "absolute", top: "-140px", left: "-160px", width: "650px", height: "650px", borderRadius: "50%", background: "radial-gradient(circle, rgba(139,92,246,0.22) 0%, rgba(124,58,237,0.08) 40%, transparent 68%)", filter: "blur(55px)", pointerEvents: "none" }} />

@@ -4,6 +4,7 @@ import InnerLayout from "@/app/components/InnerLayout";
 import Breadcrumbs from "@/app/components/Breadcrumbs";
 import JsonLd from "@/app/components/JsonLd";
 import AddToCalendar from "@/components/events/AddToCalendar";
+import RegistrationEmbed from "@/components/events/RegistrationEmbed";
 import { buildEventSchema, SITE_URL } from "@/lib/schema";
 import { textTone } from "@/lib/colors";
 import { eventBySlug, isUpcoming } from "@/lib/events-data";
@@ -86,7 +87,7 @@ export default function EventPage({ slug }: { slug: string }) {
 
           {upcoming && (
             <div className="mb-2">
-              <AddToCalendar e={e} />
+              <AddToCalendar e={e} size="md" />
             </div>
           )}
         </div>
@@ -141,27 +142,7 @@ export default function EventPage({ slug }: { slug: string }) {
 
           {embed && (
             <div id="register" className="lg:col-span-6 lg:sticky lg:top-24 scroll-mt-24">
-              <div className="rounded-2xl border overflow-hidden shadow-lg bg-white" style={{ borderColor: "#E8E2D9" }}>
-                <div className="px-6 py-4 border-b flex items-center justify-between gap-3" style={{ borderColor: "#E8E2D9", backgroundColor: "#F8F6F2" }}>
-                  <div>
-                    <h2 className="text-lg font-black" style={{ color: "#0a0a0a" }}>Save your seat</h2>
-                    <p className="text-xs" style={{ color: "#71675E" }}>{e.longDate} · {e.time}</p>
-                  </div>
-                  <span className="text-xs font-bold px-3 py-1 rounded-full" style={{ backgroundColor: rgba(e.accent, 0.15), color: tone }}>Free</span>
-                </div>
-                <iframe
-                  src={e.embedUrl}
-                  title={`Register for ${e.title}`}
-                  loading="lazy"
-                  className="w-full block"
-                  style={{ height: 820, border: 0 }}
-                  allow="clipboard-write"
-                />
-              </div>
-              <p className="text-xs mt-3 text-center" style={{ color: "#71675E" }}>
-                Form not loading?{" "}
-                <a href={e.embedUrl} target="_blank" rel="noopener noreferrer" className="font-bold underline" style={{ color: tone }}>Open the registration page</a>
-              </p>
+              <RegistrationEmbed src={e.embedUrl} title={`Register for ${e.title}`} />
             </div>
           )}
         </div>

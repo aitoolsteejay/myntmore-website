@@ -1,7 +1,6 @@
 import type { EventItem } from "@/lib/events-data";
-import { googleCalendarUrl, icsDataUrl } from "@/lib/add-to-calendar";
+import { googleCalendarUrl } from "@/lib/add-to-calendar";
 import { SITE_URL } from "@/lib/schema";
-import { textTone } from "@/lib/colors";
 
 const CalIcon = () => (
   <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden>
@@ -10,11 +9,10 @@ const CalIcon = () => (
   </svg>
 );
 
-// "Add to calendar": Google Calendar opens pre-filled; the .ics works for Apple Calendar and Outlook.
+// "Add to calendar": Google Calendar opens with the event pre-filled.
 // Plain links (no JS), so it also works inside a server-rendered card.
 export default function AddToCalendar({ e, size = "md" }: { e: EventItem; size?: "sm" | "md" }) {
   const sm = size === "sm";
-  const tone = textTone(e.accent);
   return (
     <div className={`flex flex-wrap items-center ${sm ? "gap-2" : "gap-3"}`}>
       <a
@@ -27,16 +25,6 @@ export default function AddToCalendar({ e, size = "md" }: { e: EventItem; size?:
         <CalIcon />
         Add to Google Calendar
       </a>
-      {!sm && (
-        <a
-          href={icsDataUrl(e, SITE_URL)}
-          download={`${e.slug}.ics`}
-          className="inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-sm font-bold bg-white transition-colors hover:bg-[#F8F6F2]"
-          style={{ borderColor: "#E8E2D9", color: tone }}
-        >
-          Apple / Outlook (.ics)
-        </a>
-      )}
     </div>
   );
 }
