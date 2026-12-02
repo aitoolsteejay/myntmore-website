@@ -716,6 +716,8 @@ export default config({
         speakerPhoto: fields.text({ label: "Speaker photo (e.g. /tejas.png)" }),
         speakerBio: fields.text({ label: "Speaker bio (blank line starts a new paragraph)", multiline: true }),
         recordingUrl: fields.text({ label: "Recording link (optional)", description: "Shown as the \"Get the Recording\" button after the event ends." }),
+        popupMessage: fields.text({ label: "Pop-up message (one or two friendly sentences)", multiline: true, validation: { length: { max: 220 } } }),
+        popupUrl: fields.text({ label: "Pop-up \"Register now\" link (optional)", description: "A tracked link (e.g. a Zoho short link) so you can count sign-ups that came from the site. Leave empty to use the registration link." }),
         showPopup: fields.checkbox({
           label: "Show the pop-up on the site",
           description: "Shows this event in the pop-up until it ends. Switch it off once the event is over: pages built before the end time can keep showing it until the next deploy.",

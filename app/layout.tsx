@@ -5,6 +5,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Toaster } from "@/components/ui/sonner";
 import JsonLd from "./components/JsonLd";
+import EventPopup from "./components/EventPopup";
 import ReelWidget from "./components/ReelWidget";
 import { LeadSourceCapture } from "./components/LeadSource";
 import { organizationSchema } from "@/lib/schema";
@@ -106,6 +107,7 @@ export default function RootLayout({
           Skip to main content
         </a>
         {children}
+        <EventPopup />
         <ReelWidget />
         <Toaster />
         <Analytics />

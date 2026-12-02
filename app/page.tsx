@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Navbar from "./components/Navbar";
-import EventPopup from "./components/EventPopup";
 import { OG_BASE, ogImages } from "@/lib/og";
 
 export const metadata: Metadata = withPageSeo("/", {
@@ -75,7 +74,6 @@ export default function Home() {
       <JsonLd data={buildWebsiteSchema()} />
       <JsonLd data={buildLocalBusinessSchema()} />
       <Navbar />
-      <EventPopup />
       {/* Header and footer sit outside <main> (as in InnerLayout) so the
           skip link lands past the navigation. */}
       <main id="main-content">

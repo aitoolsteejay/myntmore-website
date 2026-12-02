@@ -181,7 +181,7 @@ function events(d) {
   if (d.startTime && d.endTime && d.endTime <= d.startTime) out.push(problem("endTime", "the end time must be after the start time"));
   if (d.accent && !/^#[0-9a-fA-F]{6}$/.test(d.accent)) out.push(problem("accent", `"accent" must be a hex colour like #8b5cf6`));
   if (d.metaTitle && d.metaTitle.length > 49) out.push(problem("metaTitle", `search title is ${d.metaTitle.length} characters; the site adds " | Myntmore", so keep it to 49`));
-  if (d.showPopup && !d.registrationUrl) out.push(problem("registrationUrl", "the pop-up is switched on but there is no registration link"));
+  if (d.showPopup && !d.registrationUrl && !d.popupUrl) out.push(problem("popupUrl", "the pop-up is switched on but there is no registration or pop-up link"));
   return out;
 }
 

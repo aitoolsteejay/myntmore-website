@@ -64,6 +64,8 @@ for (const f of fs.readdirSync(dir).filter((f) => f.endsWith(".json")).sort()) {
     speakerBio: d.speakerBio || "",
     recordingUrl: d.recordingUrl || "",
     showPopup: Boolean(d.showPopup),
+    popupMessage: d.popupMessage || "",
+    popupUrl: d.popupUrl || "",
     metaTitle: d.metaTitle,
     metaDescription: d.metaDescription,
     keywords: d.keywords ?? [],

@@ -45,6 +45,8 @@ export default function ReelWidget() {
   const movedOn = pathname !== landingPath.current;
   const checkedSession = useRef(false);
   const [eligible, setEligible] = useState(false);
+  // An event pop-up (EventPopup) goes first; the reel waits until it is closed so the two never stack.
+  const [waitingForEvent, setWaitingForEvent] = useState(false);
   const [triggered, setTriggered] = useState(false);
   const [dismissed, setDismissed] = useState(false);
   const [muted, setMuted] = useState(true);
@@ -79,6 +81,13 @@ export default function ReelWidget() {
       return; // storage blocked: can't tell visits apart, so don't risk nagging
     }
     setEligible(!isExcluded(landingPath.current));
+    setWaitingForEvent(Boolean(window.__eventPopupOpen));
+  }, []);
+
+  useEffect(() => {
+    const onClosed = () => setWaitingForEvent(false);
+    window.addEventListener("myntmore:event-popup-closed", onClosed);
+    return () => window.removeEventListener("myntmore:event-popup-closed", onClosed);
   }, []);
 
   // Moving to another page ends the offer for the rest of the session.
@@ -87,7 +96,7 @@ export default function ReelWidget() {
   }, [movedOn]);
 
   useEffect(() => {
-    if (!eligible || triggered || dismissed || movedOn) return;
+    if (!eligible || triggered || dismissed || movedOn || waitingForEvent) return;
     const showTimer = setTimeout(() => setTriggered(true), SHOW_DELAY_MS);
     const onScroll = () => {
       const scrollable = document.documentElement.scrollHeight - window.innerHeight;
@@ -99,7 +108,7 @@ export default function ReelWidget() {
       clearTimeout(showTimer);
       window.removeEventListener("scroll", onScroll);
     };
-  }, [eligible, triggered, dismissed, movedOn]);
+  }, [eligible, triggered, dismissed, movedOn, waitingForEvent]);
 
   if (!eligible || dismissed || movedOn) return null;
 

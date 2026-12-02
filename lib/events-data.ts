@@ -32,6 +32,8 @@ export interface EventItem {
   speakerBio: string;
   recordingUrl: string;
   showPopup: boolean; // the admin's "Show the pop-up" switch
+  popupMessage: string; // the short pitch in the pop-up
+  popupUrl: string; // where "Register now" in the pop-up goes (a tracked link); falls back to registrationUrl
   metaTitle: string;
   metaDescription: string;
   ogTitle: string;
