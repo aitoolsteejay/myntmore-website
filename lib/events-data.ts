@@ -24,6 +24,12 @@ export interface EventItem {
   breadcrumbLabel: string;
   topics: string[];
   registrationUrl: string;
+  embedUrl: string; // optional: a registration page shown inline on the event page (e.g. the Zoho Webinar page)
+  bannerImage: string; // optional banner shown at the top of the event page
+  speakerName: string;
+  speakerRole: string;
+  speakerPhoto: string;
+  speakerBio: string;
   recordingUrl: string;
   showPopup: boolean; // the admin's "Show the pop-up" switch
   metaTitle: string;

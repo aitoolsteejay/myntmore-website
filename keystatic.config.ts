@@ -709,6 +709,12 @@ export default config({
         description: fields.text({ label: "Full description (the event page)", multiline: true, validation: { isRequired: true } }),
         topics: fields.array(fields.text({ label: "Topic" }), { label: "\"What we'll cover\" topics", itemLabel: (props) => props.value }),
         registrationUrl: fields.text({ label: "Registration link", description: "Shown as the \"Register Free\" button until the event ends. Required to switch on the pop-up." }),
+        embedUrl: fields.text({ label: "Embedded registration page (optional)", description: "A registration page (e.g. the Zoho Webinar link) shown inline on the event page until the event ends. Leave empty to show only the Register button." }),
+        bannerImage: fields.text({ label: "Banner image (optional, e.g. /events/my-banner.png)", description: "Shown across the top of the event page." }),
+        speakerName: fields.text({ label: "Speaker name (optional)" }),
+        speakerRole: fields.text({ label: "Speaker role (e.g. Founder & CEO, Myntmore)" }),
+        speakerPhoto: fields.text({ label: "Speaker photo (e.g. /tejas.png)" }),
+        speakerBio: fields.text({ label: "Speaker bio (blank line starts a new paragraph)", multiline: true }),
         recordingUrl: fields.text({ label: "Recording link (optional)", description: "Shown as the \"Get the Recording\" button after the event ends." }),
         showPopup: fields.checkbox({
           label: "Show the pop-up on the site",

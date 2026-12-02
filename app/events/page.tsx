@@ -6,6 +6,7 @@ import JsonLd from "../components/JsonLd";
 import { buildBreadcrumbSchema, buildCollectionPageSchema, SITE_URL } from "@/lib/schema";
 import { EVENTS, isUpcoming, type EventItem } from "@/lib/events-data";
 import { textTone } from "@/lib/colors";
+import AddToCalendar from "@/components/events/AddToCalendar";
 import { OG_BASE, ogImages } from "@/lib/og";
 import { withPageSeo } from "@/lib/page-seo";
 
@@ -61,19 +62,27 @@ export const metadata: Metadata = withPageSeo("/events", {
 export const revalidate = 3600;
 
 function EventCard({ e, past }: { e: EventItem; past?: boolean }) {
+  // The whole card is clickable through the title link's stretched ::after; the calendar buttons sit above it.
   return (
-    <Link href={`/events/${e.slug}`} className="group block rounded-2xl border overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1" style={{ backgroundColor: "#F8F6F2", borderColor: "#E8E2D9" }}>
+    <div className="group relative flex flex-col rounded-2xl border overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1" style={{ backgroundColor: "#F8F6F2", borderColor: "#E8E2D9" }}>
       <div className="h-1" style={{ background: `linear-gradient(90deg,${e.accent},${e.accent}66)` }} />
-      <div className="p-6">
-        <span className="inline-flex text-xs font-bold px-2 py-0.5 rounded-full mb-3" style={{ backgroundColor: `${e.accent}12`, color: textTone(e.accent) }}>{past ? "Recording" : e.tag}</span>
-        <h2 className="text-base font-black mb-2 leading-snug" style={{ color: "#0a0a0a" }}>{e.title}</h2>
+      <div className="p-6 flex flex-col flex-1">
+        <span className="inline-flex self-start text-xs font-bold px-2 py-0.5 rounded-full mb-3" style={{ backgroundColor: `${e.accent}12`, color: textTone(e.accent) }}>{past ? "Recording" : e.tag}</span>
+        <h2 className="text-base font-black mb-2 leading-snug" style={{ color: "#0a0a0a" }}>
+          <Link href={`/events/${e.slug}`} className="after:absolute after:inset-0 after:content-['']">{e.title}</Link>
+        </h2>
         <p className="text-xs leading-relaxed mb-4" style={{ color: "#52525B" }}>{e.description}</p>
-        <div className="flex items-center justify-between">
+        <div className="mt-auto flex items-center justify-between gap-3">
           <span className="text-xs" style={{ color: "#71675E" }}>{past ? `Held ${e.displayDate}` : <>{e.displayDate} &middot; {e.time}</>}</span>
-          <span className="text-xs font-bold" style={{ color: textTone(e.accent) }}>{past ? "Watch the recording" : "Details"} &rarr;</span>
+          <span className="text-xs font-bold shrink-0" style={{ color: textTone(e.accent) }}>{past ? "Watch the recording" : "Details"} &rarr;</span>
         </div>
+        {!past && (
+          <div className="relative z-10 mt-4 pt-4 border-t" style={{ borderColor: "#E8E2D9" }}>
+            <AddToCalendar e={e} size="sm" />
+          </div>
+        )}
       </div>
-    </Link>
+    </div>
   );
 }
 
