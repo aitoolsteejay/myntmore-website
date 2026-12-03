@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
+import Countdown from "@/components/events/Countdown";
 import { EVENTS, isUpcoming } from "@/lib/events-data";
 import { textTone } from "@/lib/colors";
 
@@ -52,7 +54,10 @@ export default function EventPopup() {
 
   if (!event || !eligible || closed) return null;
 
-  const href = event.popupUrl || event.registrationUrl;
+  // "Register now" opens the event's own page on this site (its Register now button opens the form there). A custom
+  // pop-up link, if one is set in the admin, goes first.
+  const external = event.popupUrl;
+  const internalHref = `/events/${event.slug}`;
   const tone = textTone(event.accent);
 
   return (
@@ -83,20 +88,28 @@ export default function EventPopup() {
             Free live webinar
           </span>
           <p className="text-xs font-black leading-snug mb-1 pr-4" style={{ color: "#0a0a0a" }}>{event.title}</p>
-          <p className="text-[11px] mb-2.5" style={{ color: "#52525B" }}>{event.displayDate} &middot; {event.time.split(" – ")[0]} IST</p>
-          <a
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => setClosed(true)}
-            className="w-full inline-flex items-center justify-center gap-1.5 text-xs font-bold px-3 py-2 rounded-full"
-            style={{ backgroundColor: "#0a0a0a", color: "#ffffff" }}
-          >
-            Register now
-            <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3} aria-hidden="true">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-            </svg>
-          </a>
+          <p className="text-[11px] mb-2" style={{ color: "#52525B" }}>{event.displayDate} &middot; {event.time.split(" – ")[0]} IST</p>
+          <div className="mb-2.5">
+            <Countdown startIso={event.isoStartDateTime} endIso={event.isoEndDateTime} variant="light" compact />
+          </div>
+          {(() => {
+            const cls = "w-full inline-flex items-center justify-center gap-1.5 text-xs font-bold px-3 py-2 rounded-full";
+            const style = { backgroundColor: "#0a0a0a", color: "#ffffff" };
+            const arrow = (
+              <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3} aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            );
+            return external ? (
+              <a href={external} target="_blank" rel="noopener noreferrer" onClick={() => setClosed(true)} className={cls} style={style}>
+                Register now {arrow}
+              </a>
+            ) : (
+              <Link href={internalHref} onClick={() => setClosed(true)} className={cls} style={style}>
+                Register now {arrow}
+              </Link>
+            );
+          })()}
         </div>
       </div>
     </div>

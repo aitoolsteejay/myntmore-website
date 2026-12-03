@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 
-// Shows only the registration form of an embedded Zoho Webinar registration page. Zoho lays the page out as
+// Shows only the registration form of an embedded Zoho Webinar registration page (onDone fires after a successful
+// registration, so the caller can show its own thank-you). Zoho lays the page out as
 // details on the left and the form on the right at desktop width, so the page is rendered at that width and
 // cropped to the form column (the details are already on our own event page). Nothing inside Zoho's page is
 // touched: submission, saving and the redirect afterwards are all Zoho's own settings.
@@ -12,7 +13,7 @@ const CROP = { x: 655, y: 383, w: 545, h: 590 }; // the form column inside that 
 
 const HEADER_H = 84; // the strip at the top of the crop covered by our own header (hides Zoho's pop-up edge)
 
-export default function RegistrationEmbed({ src, title }: { src: string; title: string }) {
+export default function RegistrationEmbed({ src, title, onDone }: { src: string; title: string; onDone?: () => void }) {
   const box = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
   // The first load is the form; a later load means Zoho redirected after a registration.
@@ -29,10 +30,10 @@ export default function RegistrationEmbed({ src, title }: { src: string; title: 
     return () => ro.disconnect();
   }, []);
 
+  // Zoho moves the frame to its post-registration page once a registration goes through.
   useEffect(() => {
-    if (!done) return;
-    const t = setTimeout(() => { window.location.href = "/events"; }, 2500);
-    return () => clearTimeout(t);
+    if (done) onDone?.();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [done]);
 
   return (
@@ -62,15 +63,6 @@ export default function RegistrationEmbed({ src, title }: { src: string; title: 
             First Name <span style={{ color: "#E5484D" }}>*</span>
           </p>
         </div>
-        {done && (
-          <div role="status" className="absolute inset-0 z-10 flex flex-col items-center justify-center text-center px-8 bg-white">
-            <div className="w-14 h-14 rounded-full flex items-center justify-center mb-4" style={{ backgroundColor: "rgba(34,197,94,0.12)" }}>
-              <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="#16A34A" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
-            </div>
-            <p className="text-xl font-black mb-2" style={{ color: "#0a0a0a" }}>You&apos;re registered!</p>
-            <p className="text-sm" style={{ color: "#52525B" }}>Thanks for signing up. Taking you back to events&hellip;</p>
-          </div>
-        )}
       </div>
     </div>
   );

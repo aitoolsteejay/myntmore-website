@@ -5,6 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { getSiteSettings } from "@/lib/site-settings";
+import { EVENTS, isUpcoming } from "@/lib/events-data";
+import { OPEN_REGISTRATION } from "@/components/events/RegistrationModal";
 
 const SERVICE_LINKS = [
   { label: "LinkedIn Outreach & Automation", href: "/services/linkedin-outreach" },
@@ -43,6 +45,12 @@ export default function Navbar() {
   const settings = getSiteSettings();
   const ctaHref = settings.navbarCtaHref;
   const ctaLabel = settings.navbarCtaLabel;
+  // On an upcoming event's own page the button reads "Register now" and opens that event's registration window.
+  const [registerEvent, setRegisterEvent] = useState(false);
+  useEffect(() => {
+    setRegisterEvent(EVENTS.some((ev) => pathname === `/events/${ev.slug}` && ev.embedUrl && isUpcoming(ev)));
+  }, [pathname]);
+  const openRegistration = () => window.dispatchEvent(new Event(OPEN_REGISTRATION));
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
@@ -256,10 +264,17 @@ export default function Navbar() {
           </div>
 
           <div className="hidden lg:flex items-center gap-3">
-            <Link href={ctaHref} className="btn-dark px-5 py-2.5 text-sm font-semibold inline-flex items-center gap-1.5">
-              {ctaLabel}
-              <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
-            </Link>
+            {registerEvent ? (
+              <button type="button" onClick={openRegistration} className="btn-dark px-5 py-2.5 text-sm font-semibold inline-flex items-center gap-1.5">
+                Register now
+                <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+              </button>
+            ) : (
+              <Link href={ctaHref} className="btn-dark px-5 py-2.5 text-sm font-semibold inline-flex items-center gap-1.5">
+                {ctaLabel}
+                <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+              </Link>
+            )}
           </div>
 
           <button
@@ -378,9 +393,15 @@ export default function Navbar() {
           </Link>
 
           <div className="pt-3 pb-1">
-            <Link href={ctaHref} onClick={() => setMobileOpen(false)} className="btn-dark w-full py-3 text-sm font-semibold text-center block">
-              {ctaLabel}
-            </Link>
+            {registerEvent ? (
+              <button type="button" onClick={() => { setMobileOpen(false); openRegistration(); }} className="btn-dark w-full py-3 text-sm font-semibold text-center block">
+                Register now
+              </button>
+            ) : (
+              <Link href={ctaHref} onClick={() => setMobileOpen(false)} className="btn-dark w-full py-3 text-sm font-semibold text-center block">
+                {ctaLabel}
+              </Link>
+            )}
           </div>
         </div>
       </div>

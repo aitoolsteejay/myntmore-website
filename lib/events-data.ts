@@ -24,6 +24,15 @@ export interface EventItem {
   breadcrumbLabel: string;
   topics: string[];
   registrationUrl: string;
+  topicsHeading: string; // heading over the topics list (default "What you'll learn")
+  audienceHeading: string; // "Is this for you?" block: a heading and one "Who: why" line each
+  audience: string[];
+  giveawayHeading: string;
+  giveawayText: string;
+  videosHeading: string; // short videos (e.g. Instagram reels) that open the link in a new tab
+  videosSubheading: string;
+  videos: { title: string; subtitle: string; url: string }[];
+  whereText: string; // the "Where" line in the date, time and place block
   embedUrl: string; // optional: a registration page shown inline on the event page (e.g. the Zoho Webinar page)
   bannerImage: string; // optional banner shown at the top of the event page
   speakerName: string;

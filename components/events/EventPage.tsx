@@ -3,16 +3,17 @@ import Link from "next/link";
 import InnerLayout from "@/app/components/InnerLayout";
 import Breadcrumbs from "@/app/components/Breadcrumbs";
 import JsonLd from "@/app/components/JsonLd";
-import AddToCalendar from "@/components/events/AddToCalendar";
-import RegistrationEmbed from "@/components/events/RegistrationEmbed";
+import Countdown from "@/components/events/Countdown";
+import RegisterButton from "@/components/events/RegisterButton";
+import RegistrationModal from "@/components/events/RegistrationModal";
 import { buildEventSchema, SITE_URL } from "@/lib/schema";
 import { textTone } from "@/lib/colors";
-import { eventBySlug, isUpcoming } from "@/lib/events-data";
+import { eventBySlug, isUpcoming, type EventItem } from "@/lib/events-data";
 
 // One template for every event detail page (/events/<slug>). The text comes from content/events/<slug>.json,
 // edited in the Keystatic admin ("Events"); scripts/generate-event-pages.mjs writes the thin page that renders this.
-// Before the event ends it shows the registration (inline if the event has an embedded registration page, else a link);
-// afterwards, the recording link if there is one.
+// Before the event ends, "Register now" opens the Zoho registration form in a window on this page (if the event has an
+// embedded registration page) or goes to the registration link; afterwards the recording link replaces it.
 
 // "#8b5cf6" + 0.22 -> "rgba(139,92,246,0.22)", for the soft background glow in the event's colour.
 const rgba = (hex: string, a: number) => {
@@ -26,14 +27,42 @@ const Arrow = () => (
 
 const paragraphs = (text: string) => text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
 
+// "2026-12-12" -> "Saturday, 12th December 2026"
+function fullDate(iso: string) {
+  const d = new Date(`${iso}T00:00:00Z`);
+  const day = d.getUTCDate();
+  const suffix = day % 100 >= 11 && day % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][day % 10 > 3 ? 0 : day % 10];
+  const weekday = d.toLocaleDateString("en-GB", { weekday: "long", timeZone: "UTC" });
+  const month = d.toLocaleDateString("en-GB", { month: "long", timeZone: "UTC" });
+  return `${weekday}, ${day}${suffix} ${month} ${d.getUTCFullYear()}`;
+}
+
+// "12:00 PM – 1:00 PM IST" -> "12:00 to 1:00 PM IST"
+function timeRange(time: string) {
+  const m = time.match(/^(\d{1,2}:\d{2}) (AM|PM) – (\d{1,2}:\d{2}) (AM|PM)(.*)$/);
+  if (!m) return time;
+  const [, a, ap, b, bp, rest] = m;
+  return `${a}${ap === bp ? "" : ` ${ap}`} to ${b} ${bp}${rest}`;
+}
+
+const SectionHeading = ({ children }: { children: React.ReactNode }) => (
+  <h2 className="text-2xl sm:text-3xl font-black mb-6 leading-tight" style={{ color: "#0a0a0a" }}>{children}</h2>
+);
+
+const CheckIcon = ({ stroke }: { stroke: string }) => (
+  <svg className="w-4 h-4 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke={stroke} strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
+);
+
 export default function EventPage({ slug }: { slug: string }) {
-  const e = eventBySlug(slug);
+  const e: EventItem = eventBySlug(slug);
   const url = `${SITE_URL}/events/${e.slug}`;
   const upcoming = isUpcoming(e);
   const tone = textTone(e.accent);
-  const cta = upcoming
-    ? e.registrationUrl ? { href: e.registrationUrl, label: "Register Free" } : null
+  const embed = upcoming && Boolean(e.embedUrl);
+  const linkCta = upcoming
+    ? !embed && e.registrationUrl ? { href: e.registrationUrl, label: "Register Free" } : null
     : e.recordingUrl ? { href: e.recordingUrl, label: "Get the Recording" } : null;
+  const hasCta = embed || Boolean(linkCta);
   const badge = upcoming ? `${e.tag} · ${e.format.split(" · ")[0]}` : e.recordingUrl ? "Webinar Recording · On-Demand" : "Past Event";
   const schema = buildEventSchema({
     name: e.title,
@@ -43,124 +72,199 @@ export default function EventPage({ slug }: { slug: string }) {
     endDate: e.isoEndDateTime,
     image: e.bannerImage ? `${SITE_URL}${e.bannerImage}` : undefined,
   });
-  const embed = upcoming && e.embedUrl;
+
+  // The "Register now" button: opens the registration window, or links out, or (after the event) links the recording.
+  const Cta = ({ variant = "gold", className = "" }: { variant?: "gold" | "dark"; className?: string }) =>
+    embed ? (
+      <RegisterButton href={e.registrationUrl || e.embedUrl} variant={variant} className={className} />
+    ) : linkCta ? (
+      <a href={linkCta.href} target="_blank" rel="noopener noreferrer" className={`btn-dark px-8 py-4 text-base font-bold inline-flex items-center gap-2 ${className}`}>
+        {linkCta.label}
+        <Arrow />
+      </a>
+    ) : null;
+
+  const topics = e.topics.length > 0;
+  const ctaBand = (heading: string, text: string) =>
+    hasCta && (
+      <section className="py-12 px-4 border-t" style={{ borderColor: "#E8E2D9", backgroundColor: "#F8F6F2" }}>
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-2xl font-black mb-2" style={{ color: "#0a0a0a" }}>{heading}</h2>
+          <p className="text-sm mb-6" style={{ color: "#52525B" }}>{text}</p>
+          <Cta variant="dark" />
+        </div>
+      </section>
+    );
 
   return (
     <InnerLayout>
       <JsonLd data={schema} />
-      <section className="relative pt-32 pb-12 px-4 overflow-hidden" style={{ backgroundColor: "#F8F6F2" }}>
+      {embed && <RegistrationModal e={e} />}
+
+      <section className="relative pt-32 pb-14 px-4 overflow-hidden" style={{ backgroundColor: "#F8F6F2" }}>
         <div aria-hidden="true" style={{ position: "absolute", top: "-140px", left: "-160px", width: "650px", height: "650px", borderRadius: "50%", background: `radial-gradient(circle, ${rgba(e.accent, 0.22)} 0%, ${rgba(e.accent, 0.08)} 40%, transparent 68%)`, filter: "blur(55px)", pointerEvents: "none" }} />
         <div aria-hidden="true" style={{ position: "absolute", top: "-100px", right: "-160px", width: "600px", height: "600px", borderRadius: "50%", background: "radial-gradient(circle, rgba(139,92,246,0.18) 0%, rgba(124,58,237,0.07) 40%, transparent 68%)", filter: "blur(55px)", pointerEvents: "none" }} />
 
-        <div className="relative z-10 max-w-6xl mx-auto">
+        <div className="relative z-10 max-w-5xl mx-auto">
           <Breadcrumbs items={[{ label: "Events", href: "/events" }, { label: e.breadcrumbLabel, href: `/events/${e.slug}` }]} />
 
           {e.bannerImage && (
-            <div className="relative w-full overflow-hidden rounded-2xl border shadow-lg mb-10" style={{ borderColor: "#E8E2D9", aspectRatio: "1024 / 262" }}>
-              <Image src={e.bannerImage} alt={`${e.title} banner`} fill priority sizes="(min-width: 1152px) 1152px, 100vw" className="object-cover" />
+            <div className="relative w-full overflow-hidden rounded-2xl border shadow-lg mb-10" style={{ borderColor: "#E8E2D9", aspectRatio: "1200 / 307" }}>
+              <Image src={e.bannerImage} alt={`${e.title} banner`} fill priority quality={90} sizes="(min-width: 1024px) 1024px, 100vw" className="object-cover" />
             </div>
           )}
 
-          <span className="inline-flex items-center gap-2 text-xs font-bold px-3 py-1.5 rounded-full mb-6" style={{ backgroundColor: rgba(e.accent, 0.12), color: tone, border: `1px solid ${rgba(e.accent, 0.3)}` }}>
+          <span className="inline-flex items-center gap-2 text-xs font-bold px-3 py-1.5 rounded-full mb-5" style={{ backgroundColor: rgba(e.accent, 0.12), color: tone, border: `1px solid ${rgba(e.accent, 0.3)}` }}>
             {upcoming && <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ backgroundColor: e.accent }} />}
             {badge}
           </span>
 
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black mb-6 leading-tight max-w-4xl" style={{ color: "#0a0a0a" }}>
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black mb-8 leading-tight max-w-4xl" style={{ color: "#0a0a0a" }}>
             {e.title}
           </h1>
 
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 mb-8 text-sm font-semibold" style={{ color: "#3D3D3D" }}>
-            <span className="inline-flex items-center gap-2">
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke={tone} strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
-              {e.longDate}
-            </span>
-            <span className="inline-flex items-center gap-2">
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke={tone} strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-              {e.time}
-            </span>
-            <span className="inline-flex items-center gap-2">
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke={tone} strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M15 10l4.55-2.28A1 1 0 0121 8.62v6.76a1 1 0 01-1.45.9L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
-              {e.format}
-            </span>
-          </div>
-
-          {upcoming && (
-            <div className="mb-2">
-              <AddToCalendar e={e} size="md" />
+          {/* Date, time and place: the part of the page that has to stand out. */}
+          <div className="rounded-3xl p-6 sm:p-8 shadow-xl" style={{ backgroundColor: "#0B0B1A", border: `1px solid ${rgba(e.accent, 0.4)}` }}>
+            <div className="grid gap-6 sm:grid-cols-3">
+              {[
+                { label: "Date", value: fullDate(e.isoDate), icon: "M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" },
+                { label: "Time", value: timeRange(e.time), icon: "M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" },
+                { label: "Where", value: e.whereText || e.format, icon: "M15 10l4.55-2.28A1 1 0 0121 8.62v6.76a1 1 0 01-1.45.9L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" },
+              ].map((r, i) => (
+                <div key={r.label} className={i === 2 ? "sm:col-span-1" : ""}>
+                  <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] mb-2" style={{ color: e.accent }}>
+                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d={r.icon} /></svg>
+                    {r.label}
+                  </p>
+                  <p className={`font-black leading-snug ${i === 2 ? "text-base sm:text-lg" : "text-xl sm:text-2xl"}`} style={{ color: "#ffffff" }}>{r.value}</p>
+                </div>
+              ))}
             </div>
-          )}
+            {(upcoming || hasCta) && (
+              <div className="mt-8 pt-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6" style={{ borderTop: "1px solid rgba(255,255,255,0.12)" }}>
+                {upcoming ? (
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-[0.15em] mb-3" style={{ color: "rgba(255,255,255,0.6)" }}>Starts in</p>
+                    <Countdown startIso={e.isoStartDateTime} endIso={e.isoEndDateTime} variant="dark" />
+                  </div>
+                ) : <span />}
+                <Cta variant="gold" className="w-full lg:w-auto" />
+              </div>
+            )}
+          </div>
         </div>
       </section>
 
       <section className="py-14 px-4 border-t" style={{ borderColor: "#E8E2D9", backgroundColor: "#ffffff" }}>
-        <div className={`max-w-6xl mx-auto grid gap-10 lg:gap-12 items-start ${embed ? "lg:grid-cols-12" : ""}`}>
-          <div className={embed ? "lg:col-span-6" : "max-w-3xl mx-auto w-full"}>
-            {/* A blank line in the description starts a new paragraph. */}
-            <div className="mb-10 space-y-4">
-              {paragraphs(e.longDescription).map((para) => (
-                <p key={para} className="text-base sm:text-lg leading-relaxed" style={{ color: "#52525B" }}>{para}</p>
-              ))}
-            </div>
-
-            {e.topics.length > 0 && (
-              <div className="mb-10">
-                <h2 className="text-2xl font-black mb-5" style={{ color: "#0a0a0a" }}>What you&apos;ll learn</h2>
-                <ul className="grid sm:grid-cols-2 gap-3">
-                  {e.topics.map((t) => (
-                    <li key={t} className="flex items-start gap-3 rounded-xl p-4 border text-sm font-semibold" style={{ backgroundColor: "#F8F6F2", borderColor: "#E8E2D9", color: "#3D3D3D" }}>
-                      <svg className="w-4 h-4 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke={tone} strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
-                      {t}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-
-            {e.speakerName && (
-              <div>
-                <h2 className="text-2xl font-black mb-5" style={{ color: "#0a0a0a" }}>Your speaker</h2>
-                <div className="rounded-2xl border p-6 flex flex-col sm:flex-row gap-5" style={{ backgroundColor: "#F8F6F2", borderColor: "#E8E2D9" }}>
-                  {e.speakerPhoto && (
-                    <div className="relative w-24 h-24 rounded-2xl overflow-hidden shrink-0 border-2 border-white shadow-md" style={{ backgroundColor: rgba(e.accent, 0.15) }}>
-                      <Image src={e.speakerPhoto} alt={e.speakerName} fill sizes="96px" className="object-cover" />
-                    </div>
-                  )}
-                  <div>
-                    <p className="text-lg font-black" style={{ color: "#0a0a0a" }}>{e.speakerName}</p>
-                    {e.speakerRole && <p className="text-sm font-semibold mb-3" style={{ color: tone }}>{e.speakerRole}</p>}
-                    <div className="space-y-3">
-                      {paragraphs(e.speakerBio).map((p) => (
-                        <p key={p} className="text-sm leading-relaxed" style={{ color: "#52525B" }}>{p}</p>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
+        <div className="max-w-4xl mx-auto">
+          {/* A blank line in the description starts a new paragraph. */}
+          <div className="space-y-4">
+            {paragraphs(e.longDescription).map((para) => (
+              <p key={para} className="text-base sm:text-lg leading-relaxed" style={{ color: "#52525B" }}>{para}</p>
+            ))}
           </div>
-
-          {embed && (
-            <div id="register" className="lg:col-span-6 lg:sticky lg:top-24 scroll-mt-24">
-              <RegistrationEmbed src={e.embedUrl} title="Register for the webinar" />
-            </div>
-          )}
         </div>
       </section>
 
-      {cta && !embed && (
-        <section className="py-16 px-4 border-t" style={{ borderColor: "#E8E2D9", backgroundColor: "#F8F6F2" }}>
-          <div className="max-w-2xl mx-auto text-center rounded-2xl border p-10" style={{ backgroundColor: "#ffffff", borderColor: "#E8E2D9" }}>
-            <h2 className="text-2xl font-black mb-3" style={{ color: "#0a0a0a" }}>{upcoming ? "Save your seat" : "Watch the recording"}</h2>
-            <p className="text-sm mb-8" style={{ color: "#52525B" }}>
-              {upcoming
-                ? `Live on ${e.longDate}, ${e.time}. Register and we'll send the joining link straight to your inbox.`
-                : <>Held live on {e.longDate}. Get the recording and we&apos;ll send it straight to your inbox.</>}
-            </p>
-            <a href={cta.href} target="_blank" rel="noopener noreferrer" className="btn-dark px-8 py-4 text-base font-bold inline-flex items-center gap-2">
-              {cta.label}
-              <Arrow />
-            </a>
+      {topics && (
+        <section className="py-14 px-4 border-t" style={{ borderColor: "#E8E2D9", backgroundColor: "#F8F6F2" }}>
+          <div className="max-w-4xl mx-auto">
+            <SectionHeading>{e.topicsHeading || "What you'll learn"}</SectionHeading>
+            <ol className="grid sm:grid-cols-2 gap-4">
+              {e.topics.map((t, i) => (
+                <li key={t} className="flex items-start gap-4 rounded-2xl p-5 border bg-white" style={{ borderColor: "#E8E2D9" }}>
+                  <span className="shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-sm font-black" style={{ backgroundColor: rgba(e.accent, 0.25), color: "#0a0a0a" }}>{i + 1}</span>
+                  <span className="text-sm sm:text-base font-semibold leading-snug" style={{ color: "#1f1f1f" }}>{t}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      )}
+
+      {e.audience.length > 0 && (
+        <section className="py-14 px-4 border-t" style={{ borderColor: "#E8E2D9", backgroundColor: "#ffffff" }}>
+          <div className="max-w-4xl mx-auto">
+            <SectionHeading>{e.audienceHeading || "Who it's for"}</SectionHeading>
+            <ul className="space-y-3">
+              {e.audience.map((line) => {
+                const [who, ...rest] = line.split(": ");
+                return (
+                  <li key={line} className="flex items-start gap-3 text-base sm:text-lg" style={{ color: "#3D3D3D" }}>
+                    <CheckIcon stroke={tone} />
+                    <span>{rest.length ? <><strong style={{ color: "#0a0a0a" }}>{who}:</strong> {rest.join(": ")}</> : line}</span>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      {e.giveawayText && (
+        <section className="py-14 px-4 border-t" style={{ borderColor: "#E8E2D9", backgroundColor: "#F8F6F2" }}>
+          <div className="max-w-4xl mx-auto rounded-3xl p-8 sm:p-10 border text-center" style={{ background: `linear-gradient(135deg, ${rgba(e.accent, 0.22)}, rgba(167,139,250,0.2))`, borderColor: rgba(e.accent, 0.4) }}>
+            <p className="text-3xl mb-3" aria-hidden="true">🎁</p>
+            <h2 className="text-2xl sm:text-3xl font-black mb-3" style={{ color: "#0a0a0a" }}>{e.giveawayHeading || "A free resource for everyone who joins"}</h2>
+            <p className="text-base sm:text-lg leading-relaxed max-w-2xl mx-auto" style={{ color: "#3D3D3D" }}>{e.giveawayText}</p>
+          </div>
+        </section>
+      )}
+
+      {ctaBand(upcoming ? "Ready to save your seat?" : "Watch the recording", upcoming ? `Live on ${fullDate(e.isoDate)}, ${timeRange(e.time)}. Seats are limited.` : `Held live on ${e.longDate}. Get the recording and we'll send it straight to your inbox.`)}
+
+      {e.speakerName && (
+        <section className="py-14 px-4 border-t" style={{ borderColor: "#E8E2D9", backgroundColor: "#ffffff" }}>
+          <div className="max-w-4xl mx-auto">
+            <SectionHeading>Your speaker</SectionHeading>
+            <div className="rounded-3xl border p-6 sm:p-8 flex flex-col sm:flex-row gap-6 sm:gap-8" style={{ backgroundColor: "#F8F6F2", borderColor: "#E8E2D9" }}>
+              {e.speakerPhoto && (
+                <div className="relative w-40 sm:w-48 shrink-0 aspect-[4/5] rounded-2xl overflow-hidden shadow-md self-center sm:self-start" style={{ backgroundColor: "#D9D9D9" }}>
+                  <Image src={e.speakerPhoto} alt={e.speakerName} fill sizes="192px" className="object-cover" />
+                </div>
+              )}
+              <div>
+                <p className="text-2xl font-black" style={{ color: "#0a0a0a" }}>{e.speakerName}</p>
+                {e.speakerRole && <p className="text-sm font-bold mb-4" style={{ color: tone }}>{e.speakerRole}</p>}
+                <div className="space-y-3">
+                  {paragraphs(e.speakerBio).map((p) => (
+                    <p key={p} className="text-sm sm:text-base leading-relaxed" style={{ color: "#52525B" }}>{p}</p>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {ctaBand(upcoming ? "Join Tejas live" : "Watch the recording", upcoming ? "One hour. The exact setup behind 200+ meetings a month." : "Catch up whenever it suits you.")}
+
+      {e.videos.length > 0 && (
+        <section className="py-16 px-4" style={{ backgroundColor: "#0B0B1A" }}>
+          <div className="max-w-4xl mx-auto">
+            <h2 className="text-3xl sm:text-4xl font-black mb-2" style={{ color: "#ffffff" }}>{e.videosHeading || "Watch in action"}</h2>
+            {e.videosSubheading && <p className="text-base mb-8" style={{ color: "rgba(255,255,255,0.65)" }}>{e.videosSubheading}</p>}
+            <div className="grid gap-4 sm:grid-cols-3">
+              {e.videos.map((v) => (
+                <a
+                  key={v.url}
+                  href={v.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center gap-4 rounded-2xl p-5 border transition-colors hover:border-[#F97316]"
+                  style={{ backgroundColor: "#171A3C", borderColor: "rgba(255,255,255,0.12)" }}
+                >
+                  <span className="shrink-0 w-14 h-14 rounded-full flex items-center justify-center transition-transform group-hover:scale-105" style={{ backgroundColor: "#FF5A1F" }}>
+                    <svg className="w-6 h-6" fill="#ffffff" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+                  </span>
+                  <span>
+                    <span className="block text-sm font-black" style={{ color: "#ffffff" }}>{v.title}</span>
+                    {v.subtitle && <span className="block text-xs mt-0.5" style={{ color: "rgba(255,255,255,0.65)" }}>{v.subtitle}</span>}
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </span>
+                </a>
+              ))}
+            </div>
           </div>
         </section>
       )}

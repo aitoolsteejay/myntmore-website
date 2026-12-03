@@ -8,7 +8,6 @@ import { buildBreadcrumbSchema, buildCollectionPageSchema, SITE_URL } from "@/li
 import { EVENTS, isUpcoming, type EventItem } from "@/lib/events-data";
 import { textTone } from "@/lib/colors";
 import FrameBreaker from "../components/FrameBreaker";
-import AddToCalendar from "@/components/events/AddToCalendar";
 import { OG_BASE, ogImages } from "@/lib/og";
 import { withPageSeo } from "@/lib/page-seo";
 
@@ -78,11 +77,6 @@ function EventCard({ e, past }: { e: EventItem; past?: boolean }) {
           <span className="text-xs" style={{ color: "#71675E" }}>{past ? `Held ${e.displayDate}` : <>{e.displayDate} &middot; {e.time}</>}</span>
           <span className="text-xs font-bold shrink-0" style={{ color: textTone(e.accent) }}>{past ? "Watch the recording" : "Details"} &rarr;</span>
         </div>
-        {!past && (
-          <div className="relative z-10 mt-4 pt-4 border-t" style={{ borderColor: "#E8E2D9" }}>
-            <AddToCalendar e={e} size="sm" />
-          </div>
-        )}
       </div>
     </div>
   );
@@ -105,10 +99,7 @@ function FeaturedEventCard({ e }: { e: EventItem }) {
           <Link href={`/events/${e.slug}`} className="after:absolute after:inset-0 after:content-['']">{e.title}</Link>
         </h2>
         <p className="text-sm sm:text-base leading-relaxed mb-5 max-w-3xl" style={{ color: "#52525B" }}>{e.description}</p>
-        <div className="relative z-10 flex flex-wrap items-center gap-4">
-          <AddToCalendar e={e} />
-          <span className="text-sm font-bold" style={{ color: tone }}>Register &amp; details &rarr;</span>
-        </div>
+        <span className="text-sm font-black" style={{ color: tone }}>Register &amp; details &rarr;</span>
       </div>
     </div>
   );

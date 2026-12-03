@@ -709,6 +709,22 @@ export default config({
         description: fields.text({ label: "Full description (the event page)", multiline: true, validation: { isRequired: true } }),
         topics: fields.array(fields.text({ label: "Topic" }), { label: "\"What we'll cover\" topics", itemLabel: (props) => props.value }),
         registrationUrl: fields.text({ label: "Registration link", description: "Shown as the \"Register Free\" button until the event ends. Required to switch on the pop-up." }),
+        topicsHeading: fields.text({ label: "Topics heading (default: What you'll learn)" }),
+        audienceHeading: fields.text({ label: "\"Who it's for\" heading (optional)" }),
+        audience: fields.array(fields.text({ label: "Audience line (e.g. Founders: Fill your pipeline without waiting on referrals)" }), { label: "\"Who it's for\" lines", itemLabel: (props) => props.value }),
+        giveawayHeading: fields.text({ label: "Giveaway heading (optional)" }),
+        giveawayText: fields.text({ label: "Giveaway text", multiline: true }),
+        videosHeading: fields.text({ label: "Videos heading (optional)" }),
+        videosSubheading: fields.text({ label: "Videos sub-heading (optional)" }),
+        videos: fields.array(
+          fields.object({
+            title: fields.text({ label: "Title", validation: { isRequired: true } }),
+            subtitle: fields.text({ label: "Small line under the title" }),
+            url: fields.text({ label: "Link (opens in a new tab, e.g. an Instagram reel)", validation: { isRequired: true } }),
+          }),
+          { label: "Videos", itemLabel: (props) => props.fields.title.value }
+        ),
+        whereText: fields.text({ label: "\"Where\" line (e.g. Live online. Register to get your joining link.)" }),
         embedUrl: fields.text({ label: "Embedded registration page (optional)", description: "A registration page (e.g. the Zoho Webinar link) shown inline on the event page until the event ends. Leave empty to show only the Register button." }),
         bannerImage: fields.text({ label: "Banner image (optional, e.g. /events/my-banner.png)", description: "Shown across the top of the event page." }),
         speakerName: fields.text({ label: "Speaker name (optional)" }),
