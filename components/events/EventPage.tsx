@@ -122,9 +122,17 @@ export default function EventPage({ slug }: { slug: string }) {
             {badge}
           </span>
 
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black mb-8 leading-tight max-w-4xl" style={{ color: "#0a0a0a" }}>
-            {e.title}
-          </h1>
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 mb-8">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black leading-tight max-w-3xl" style={{ color: "#0a0a0a" }}>
+              {e.title}
+            </h1>
+            {upcoming && (
+              <div className="rounded-2xl p-5 border bg-white shrink-0 self-start lg:self-center" style={{ borderColor: "#E8E2D9" }}>
+                <p className="text-xs font-bold uppercase tracking-[0.15em] mb-3" style={{ color: tone }}>Starts in</p>
+                <Countdown startIso={e.isoStartDateTime} endIso={e.isoEndDateTime} variant="light" />
+              </div>
+            )}
+          </div>
 
           {/* Date, time and place: three separate tiles that have to stand out, then the countdown and the button. */}
           <div className="grid sm:grid-cols-[1.2fr_1fr_1.5fr] rounded-2xl border overflow-hidden sm:divide-x divide-y sm:divide-y-0" style={{ backgroundColor: rgba(e.accent, 0.1), borderColor: rgba(e.accent, 0.35), ["--tw-divide-opacity" as string]: 1 }}>
@@ -142,16 +150,8 @@ export default function EventPage({ slug }: { slug: string }) {
               </div>
             ))}
           </div>
-          {(upcoming || hasCta) && (
-            <div className="mt-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-              {upcoming ? (
-                <div className="rounded-2xl p-5 border bg-white inline-block" style={{ borderColor: "#E8E2D9" }}>
-                  <p className="text-xs font-bold uppercase tracking-[0.15em] mb-3" style={{ color: tone }}>Starts in</p>
-                  <Countdown startIso={e.isoStartDateTime} endIso={e.isoEndDateTime} variant="light" />
-                </div>
-              ) : <span />}
-              <Cta variant="gold" className="w-full lg:w-auto" />
-            </div>
+          {!upcoming && hasCta && (
+            <div className="mt-4"><Cta variant="gold" className="w-full lg:w-auto" /></div>
           )}
         </div>
       </section>
