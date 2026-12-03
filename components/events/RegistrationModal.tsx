@@ -40,7 +40,7 @@ export default function RegistrationModal({ e }: { e: EventItem }) {
   return (
     <div className="fixed inset-0 z-[70] flex items-center justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-label="Register for the webinar">
       <div className="fixed inset-0 bg-black/60 backdrop-blur-[2px]" onClick={() => setOpen(false)} aria-hidden="true" />
-      <div className="relative w-full max-w-[545px] my-auto">
+      <div className="relative w-fit max-w-full my-auto">
         <button
           type="button"
           onClick={() => setOpen(false)}
@@ -54,7 +54,7 @@ export default function RegistrationModal({ e }: { e: EventItem }) {
         </button>
 
         {registered ? (
-          <div role="status" className="rounded-2xl bg-white border shadow-2xl px-8 py-12 text-center" style={{ borderColor: "#E8E2D9" }}>
+          <div role="status" className="rounded-2xl bg-white border shadow-2xl px-8 py-12 text-center w-[min(94vw,560px)]" style={{ borderColor: "#E8E2D9" }}>
             <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-5" style={{ backgroundColor: "rgba(34,197,94,0.12)", border: "2px solid rgba(34,197,94,0.35)" }}>
               <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="#16A34A" strokeWidth={2.5} aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
@@ -71,7 +71,7 @@ export default function RegistrationModal({ e }: { e: EventItem }) {
             </button>
           </div>
         ) : (
-          <RegistrationEmbed src={e.embedUrl} title="Register for the webinar" onDone={() => setRegistered(true)} />
+          <RegistrationEmbed src={e.embedUrl} title="Register for the webinar" onDone={() => setRegistered(true)} maxScale={1.75} />
         )}
       </div>
     </div>

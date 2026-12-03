@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
 // Shows only the registration form of an embedded Zoho Webinar registration page (onDone fires after a successful
 // registration, so the caller can show its own thank-you). Zoho lays the page out as
@@ -13,22 +13,19 @@ const CROP = { x: 655, y: 383, w: 545, h: 590 }; // the form column inside that 
 
 const HEADER_H = 84; // the strip at the top of the crop covered by our own header (hides Zoho's pop-up edge)
 
-export default function RegistrationEmbed({ src, title, onDone }: { src: string; title: string; onDone?: () => void }) {
-  const box = useRef<HTMLDivElement>(null);
+export default function RegistrationEmbed({ src, title, onDone, maxScale = 1 }: { src: string; title: string; onDone?: () => void; maxScale?: number }) {
   const [scale, setScale] = useState(1);
-  // The first load is the form; a later load means Zoho redirected after a registration.
+  // The first load is the form; a later load means Zoho moved on to its post-registration page.
   const [loads, setLoads] = useState(0);
   const done = loads > 1;
 
+  // Fit the form to the window: as large as maxScale allows, never wider or taller than the screen.
   useEffect(() => {
-    const el = box.current;
-    if (!el) return;
-    const fit = () => setScale(Math.min(1, el.clientWidth / CROP.w));
+    const fit = () => setScale(Math.min(maxScale, (window.innerWidth * 0.94) / CROP.w, (window.innerHeight - 40) / CROP.h));
     fit();
-    const ro = new ResizeObserver(fit);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
+    window.addEventListener("resize", fit);
+    return () => window.removeEventListener("resize", fit);
+  }, [maxScale]);
 
   // Zoho moves the frame to its post-registration page once a registration goes through.
   useEffect(() => {
@@ -37,7 +34,7 @@ export default function RegistrationEmbed({ src, title, onDone }: { src: string;
   }, [done]);
 
   return (
-    <div ref={box} className="w-full max-w-[545px] mx-auto">
+    <div className="mx-auto" style={{ width: CROP.w * scale }}>
       <div className="relative overflow-hidden rounded-2xl border shadow-lg bg-[#F5F7FB]" style={{ borderColor: "#E8E2D9", height: CROP.h * scale }}>
         <iframe
           onLoad={() => setLoads((n) => n + 1)}

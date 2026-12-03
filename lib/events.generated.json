@@ -132,22 +132,25 @@
     "giveawayHeading": "Attend live, unlock a surprise!",
     "giveawayText": "Join us live and take home a free interactive playbook. The details are a surprise, but it's built to get you more replies, faster!",
     "videosHeading": "Watch Tejas in action",
-    "videosSubheading": "Three short videos of Tejas.",
+    "videosSubheading": "Three short videos of Tejas. Tap one to watch it on Instagram.",
     "videos": [
       {
-        "title": "Watch Tejas in action",
-        "subtitle": "Short video, part 1",
-        "url": "https://www.instagram.com/reel/Df9-0VoteQn/"
+        "title": "18 tips to kill it at cold emailing",
+        "subtitle": "Watch on Instagram",
+        "url": "https://www.instagram.com/reel/Df9-0VoteQn/",
+        "image": "/events/tejas-reel-1.jpg"
       },
       {
-        "title": "Watch Tejas in action",
-        "subtitle": "Short video, part 2",
-        "url": "https://www.instagram.com/reel/Dfr2Wm_teNK/"
+        "title": "I spend $700/month to get 60+ meetings",
+        "subtitle": "Watch on Instagram",
+        "url": "https://www.instagram.com/reel/Dfr2Wm_teNK/",
+        "image": "/events/tejas-reel-2.jpg"
       },
       {
-        "title": "Watch Tejas in action",
-        "subtitle": "Short video, part 3",
-        "url": "https://www.instagram.com/reel/DfH6FzKT4Mf/"
+        "title": "15+ years of cold email: my mistakes",
+        "subtitle": "Watch on Instagram",
+        "url": "https://www.instagram.com/reel/DfH6FzKT4Mf/",
+        "image": "/events/tejas-reel-3.jpg"
       }
     ],
     "whereText": "Live online. Register to get your joining link and add the event to your calendar in one click.",

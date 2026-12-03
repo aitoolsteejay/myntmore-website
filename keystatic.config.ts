@@ -721,6 +721,7 @@ export default config({
             title: fields.text({ label: "Title", validation: { isRequired: true } }),
             subtitle: fields.text({ label: "Small line under the title" }),
             url: fields.text({ label: "Link (opens in a new tab, e.g. an Instagram reel)", validation: { isRequired: true } }),
+            image: fields.text({ label: "Preview image (portrait, e.g. /events/my-reel.jpg)" }),
           }),
           { label: "Videos", itemLabel: (props) => props.fields.title.value }
         ),

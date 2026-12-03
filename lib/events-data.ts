@@ -31,7 +31,7 @@ export interface EventItem {
   giveawayText: string;
   videosHeading: string; // short videos (e.g. Instagram reels) that open the link in a new tab
   videosSubheading: string;
-  videos: { title: string; subtitle: string; url: string }[];
+  videos: { title: string; subtitle: string; url: string; image?: string }[];
   whereText: string; // the "Where" line in the date, time and place block
   embedUrl: string; // optional: a registration page shown inline on the event page (e.g. the Zoho Webinar page)
   bannerImage: string; // optional banner shown at the top of the event page

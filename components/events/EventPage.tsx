@@ -25,6 +25,10 @@ const Arrow = () => (
   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
 );
 
+// The banner's yellow to white to lilac wash, used as the background of the highlighted sections.
+const WASH = "linear-gradient(100deg,#FBE7A0 0%,#FFF6DA 26%,#FFFFFF 48%,#EFE3FC 74%,#D9BDF7 100%)";
+const WASH_REVERSE = "linear-gradient(280deg,#FBE7A0 0%,#FFF6DA 26%,#FFFFFF 48%,#EFE3FC 74%,#D9BDF7 100%)";
+
 const paragraphs = (text: string) => text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
 
 // "2026-12-12" -> "Saturday, 12th December 2026"
@@ -123,35 +127,33 @@ export default function EventPage({ slug }: { slug: string }) {
             {e.title}
           </h1>
 
-          {/* Date, time and place: the part of the page that has to stand out. */}
-          <div className="rounded-3xl p-6 sm:p-8 shadow-xl" style={{ backgroundColor: "#0B0B1A", border: `1px solid ${rgba(e.accent, 0.4)}` }}>
-            <div className="grid gap-6 sm:grid-cols-3">
-              {[
-                { label: "Date", value: fullDate(e.isoDate), icon: "M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" },
-                { label: "Time", value: timeRange(e.time), icon: "M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" },
-                { label: "Where", value: e.whereText || e.format, icon: "M15 10l4.55-2.28A1 1 0 0121 8.62v6.76a1 1 0 01-1.45.9L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" },
-              ].map((r, i) => (
-                <div key={r.label} className={i === 2 ? "sm:col-span-1" : ""}>
-                  <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] mb-2" style={{ color: e.accent }}>
-                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d={r.icon} /></svg>
-                    {r.label}
-                  </p>
-                  <p className={`font-black leading-snug ${i === 2 ? "text-base sm:text-lg" : "text-xl sm:text-2xl"}`} style={{ color: "#ffffff" }}>{r.value}</p>
-                </div>
-              ))}
-            </div>
-            {(upcoming || hasCta) && (
-              <div className="mt-8 pt-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6" style={{ borderTop: "1px solid rgba(255,255,255,0.12)" }}>
-                {upcoming ? (
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-[0.15em] mb-3" style={{ color: "rgba(255,255,255,0.6)" }}>Starts in</p>
-                    <Countdown startIso={e.isoStartDateTime} endIso={e.isoEndDateTime} variant="dark" />
-                  </div>
-                ) : <span />}
-                <Cta variant="gold" className="w-full lg:w-auto" />
+          {/* Date, time and place: three separate tiles that have to stand out, then the countdown and the button. */}
+          <div className="grid gap-4 sm:grid-cols-[1.25fr_1fr_1.5fr]">
+            {[
+              { label: "Date", value: fullDate(e.isoDate), icon: "M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" },
+              { label: "Time", value: timeRange(e.time), icon: "M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" },
+              { label: "Where", value: e.whereText || e.format, icon: "M15 10l4.55-2.28A1 1 0 0121 8.62v6.76a1 1 0 01-1.45.9L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" },
+            ].map((r, i) => (
+              <div key={r.label} className="rounded-2xl p-5 border" style={{ backgroundColor: rgba(e.accent, 0.13), borderColor: rgba(e.accent, 0.4) }}>
+                <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] mb-2" style={{ color: tone }}>
+                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d={r.icon} /></svg>
+                  {r.label}
+                </p>
+                <p className={`font-black leading-snug ${i === 2 ? "text-base sm:text-lg" : "text-xl sm:text-2xl"}`} style={{ color: "#0a0a0a" }}>{r.value}</p>
               </div>
-            )}
+            ))}
           </div>
+          {(upcoming || hasCta) && (
+            <div className="mt-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+              {upcoming ? (
+                <div className="rounded-2xl p-5 border bg-white inline-block" style={{ borderColor: "#E8E2D9" }}>
+                  <p className="text-xs font-bold uppercase tracking-[0.15em] mb-3" style={{ color: tone }}>Starts in</p>
+                  <Countdown startIso={e.isoStartDateTime} endIso={e.isoEndDateTime} variant="light" />
+                </div>
+              ) : <span />}
+              <Cta variant="gold" className="w-full lg:w-auto" />
+            </div>
+          )}
         </div>
       </section>
 
@@ -167,7 +169,7 @@ export default function EventPage({ slug }: { slug: string }) {
       </section>
 
       {topics && (
-        <section className="py-14 px-4 border-t" style={{ borderColor: "#E8E2D9", backgroundColor: "#F8F6F2" }}>
+        <section className="py-14 px-4 border-t" style={{ borderColor: "#E8E2D9", background: WASH }}>
           <div className="max-w-4xl mx-auto">
             <SectionHeading>{e.topicsHeading || "What you'll learn"}</SectionHeading>
             <ol className="grid sm:grid-cols-2 gap-4">
@@ -183,16 +185,20 @@ export default function EventPage({ slug }: { slug: string }) {
       )}
 
       {e.audience.length > 0 && (
-        <section className="py-14 px-4 border-t" style={{ borderColor: "#E8E2D9", backgroundColor: "#ffffff" }}>
+        <section className="py-14 px-4 border-t" style={{ borderColor: "#E8E2D9", background: WASH_REVERSE }}>
           <div className="max-w-4xl mx-auto">
             <SectionHeading>{e.audienceHeading || "Who it's for"}</SectionHeading>
-            <ul className="space-y-3">
+            <ul className="grid sm:grid-cols-2 gap-4">
               {e.audience.map((line) => {
                 const [who, ...rest] = line.split(": ");
                 return (
-                  <li key={line} className="flex items-start gap-3 text-base sm:text-lg" style={{ color: "#3D3D3D" }}>
-                    <CheckIcon stroke={tone} />
-                    <span>{rest.length ? <><strong style={{ color: "#0a0a0a" }}>{who}:</strong> {rest.join(": ")}</> : line}</span>
+                  <li key={line} className="flex items-start gap-4 rounded-2xl p-5 border bg-white" style={{ borderColor: "#E8E2D9" }}>
+                    <span className="shrink-0 w-8 h-8 rounded-full flex items-center justify-center" style={{ backgroundColor: rgba(e.accent, 0.25) }}>
+                      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="#0a0a0a" strokeWidth={3} aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
+                    </span>
+                    <span className="text-sm sm:text-base leading-snug" style={{ color: "#3D3D3D" }}>
+                      {rest.length ? <><strong className="font-black" style={{ color: "#0a0a0a" }}>{who}:</strong> {rest.join(": ")}</> : line}
+                    </span>
                   </li>
                 );
               })}
@@ -240,26 +246,34 @@ export default function EventPage({ slug }: { slug: string }) {
       {ctaBand(upcoming ? "Join Tejas live" : "Watch the recording", upcoming ? "One hour. The exact setup behind 200+ meetings a month." : "Catch up whenever it suits you.")}
 
       {e.videos.length > 0 && (
-        <section className="py-16 px-4" style={{ backgroundColor: "#0B0B1A" }}>
+        <section className="py-16 px-4 border-t" style={{ borderColor: "#E8E2D9", background: WASH }}>
           <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl sm:text-4xl font-black mb-2" style={{ color: "#ffffff" }}>{e.videosHeading || "Watch in action"}</h2>
-            {e.videosSubheading && <p className="text-base mb-8" style={{ color: "rgba(255,255,255,0.65)" }}>{e.videosSubheading}</p>}
-            <div className="grid gap-4 sm:grid-cols-3">
+            <h2 className="text-3xl sm:text-4xl font-black mb-2 leading-tight" style={{ color: "#0a0a0a" }}>{e.videosHeading || "Watch in action"}</h2>
+            {e.videosSubheading && <p className="text-base mb-8" style={{ color: "#52525B" }}>{e.videosSubheading}</p>}
+            <div className="grid gap-6 sm:grid-cols-3 justify-items-center">
               {e.videos.map((v) => (
                 <a
                   key={v.url}
                   href={v.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center gap-4 rounded-2xl p-5 border transition-colors hover:border-[#F97316]"
-                  style={{ backgroundColor: "#171A3C", borderColor: "rgba(255,255,255,0.12)" }}
+                  className="group relative block w-full max-w-[280px] rounded-2xl border overflow-hidden bg-white shadow-lg transition-transform duration-300 hover:-translate-y-1 hover:shadow-xl"
+                  style={{ borderColor: "#E8E2D9", aspectRatio: "9 / 16" }}
                 >
-                  <span className="shrink-0 w-14 h-14 rounded-full flex items-center justify-center transition-transform group-hover:scale-105" style={{ backgroundColor: "#FF5A1F" }}>
-                    <svg className="w-6 h-6" fill="#ffffff" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+                  {v.image && <Image src={v.image} alt={v.title} fill sizes="280px" className="object-cover" />}
+                  <span className="absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-black/35 to-transparent" aria-hidden="true" />
+                  <span className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/75 to-transparent" aria-hidden="true" />
+                  <span className="absolute inset-0 flex items-center justify-center">
+                    <span className="w-16 h-16 rounded-full flex items-center justify-center backdrop-blur-sm transition-transform duration-300 group-hover:scale-110" style={{ backgroundColor: "rgba(0,0,0,0.5)", border: "2px solid rgba(255,255,255,0.8)" }}>
+                      <svg className="w-7 h-7 ml-0.5" fill="#ffffff" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+                    </span>
                   </span>
-                  <span>
-                    <span className="block text-sm font-black" style={{ color: "#ffffff" }}>{v.title}</span>
-                    {v.subtitle && <span className="block text-xs mt-0.5" style={{ color: "rgba(255,255,255,0.65)" }}>{v.subtitle}</span>}
+                  <span className="absolute inset-x-0 bottom-0 p-4">
+                    <span className="block text-sm font-black leading-snug mb-2" style={{ color: "#ffffff" }}>{v.title}</span>
+                    <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full" style={{ backgroundColor: "#F5B731", color: "#0a0a0a" }}>
+                      {v.subtitle || "Watch on Instagram"}
+                      <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3} aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M7 17L17 7M9 7h8v8" /></svg>
+                    </span>
                     <span className="sr-only"> (opens in a new tab)</span>
                   </span>
                 </a>
