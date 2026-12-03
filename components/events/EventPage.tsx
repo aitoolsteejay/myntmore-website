@@ -27,7 +27,6 @@ const Arrow = () => (
 
 // The banner's yellow to white to lilac wash, used as the background of the highlighted sections.
 const WASH = "linear-gradient(100deg,#FBE7A0 0%,#FFF6DA 26%,#FFFFFF 48%,#EFE3FC 74%,#D9BDF7 100%)";
-const WASH_REVERSE = "linear-gradient(280deg,#FBE7A0 0%,#FFF6DA 26%,#FFFFFF 48%,#EFE3FC 74%,#D9BDF7 100%)";
 
 const paragraphs = (text: string) => text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
 
@@ -128,18 +127,18 @@ export default function EventPage({ slug }: { slug: string }) {
           </h1>
 
           {/* Date, time and place: three separate tiles that have to stand out, then the countdown and the button. */}
-          <div className="grid gap-4 sm:grid-cols-[1.25fr_1fr_1.5fr]">
+          <div className="grid sm:grid-cols-[1.2fr_1fr_1.5fr] rounded-2xl border overflow-hidden sm:divide-x divide-y sm:divide-y-0" style={{ backgroundColor: rgba(e.accent, 0.1), borderColor: rgba(e.accent, 0.35), ["--tw-divide-opacity" as string]: 1 }}>
             {[
               { label: "Date", value: fullDate(e.isoDate), icon: "M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" },
               { label: "Time", value: timeRange(e.time), icon: "M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" },
               { label: "Where", value: e.whereText || e.format, icon: "M15 10l4.55-2.28A1 1 0 0121 8.62v6.76a1 1 0 01-1.45.9L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" },
-            ].map((r, i) => (
-              <div key={r.label} className="rounded-2xl p-5 border" style={{ backgroundColor: rgba(e.accent, 0.13), borderColor: rgba(e.accent, 0.4) }}>
-                <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] mb-2" style={{ color: tone }}>
-                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d={r.icon} /></svg>
+            ].map((r) => (
+              <div key={r.label} className="px-5 py-4" style={{ borderColor: rgba(e.accent, 0.35) }}>
+                <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] mb-1.5" style={{ color: tone }}>
+                  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d={r.icon} /></svg>
                   {r.label}
                 </p>
-                <p className={`font-black leading-snug ${i === 2 ? "text-base sm:text-lg" : "text-xl sm:text-2xl"}`} style={{ color: "#0a0a0a" }}>{r.value}</p>
+                <p className="text-sm sm:text-[15px] font-medium leading-snug" style={{ color: "#1f1f1f" }}>{r.value}</p>
               </div>
             ))}
           </div>
@@ -169,7 +168,7 @@ export default function EventPage({ slug }: { slug: string }) {
       </section>
 
       {topics && (
-        <section className="py-14 px-4 border-t" style={{ borderColor: "#E8E2D9", background: WASH }}>
+        <section className="py-14 px-4 border-t" style={{ borderColor: "#E8E2D9", backgroundColor: "#FAF8F4" }}>
           <div className="max-w-4xl mx-auto">
             <SectionHeading>{e.topicsHeading || "What you'll learn"}</SectionHeading>
             <ol className="grid sm:grid-cols-2 gap-4">
@@ -185,7 +184,7 @@ export default function EventPage({ slug }: { slug: string }) {
       )}
 
       {e.audience.length > 0 && (
-        <section className="py-14 px-4 border-t" style={{ borderColor: "#E8E2D9", background: WASH_REVERSE }}>
+        <section className="py-14 px-4 border-t" style={{ borderColor: "#E8E2D9", backgroundColor: "#FAF8F4" }}>
           <div className="max-w-4xl mx-auto">
             <SectionHeading>{e.audienceHeading || "Who it's for"}</SectionHeading>
             <ul className="grid sm:grid-cols-2 gap-4">
@@ -263,11 +262,6 @@ export default function EventPage({ slug }: { slug: string }) {
                   {v.image && <Image src={v.image} alt={v.title} fill sizes="280px" className="object-cover" />}
                   <span className="absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-black/35 to-transparent" aria-hidden="true" />
                   <span className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/75 to-transparent" aria-hidden="true" />
-                  <span className="absolute inset-0 flex items-center justify-center">
-                    <span className="w-16 h-16 rounded-full flex items-center justify-center backdrop-blur-sm transition-transform duration-300 group-hover:scale-110" style={{ backgroundColor: "rgba(0,0,0,0.5)", border: "2px solid rgba(255,255,255,0.8)" }}>
-                      <svg className="w-7 h-7 ml-0.5" fill="#ffffff" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
-                    </span>
-                  </span>
                   <span className="absolute inset-x-0 bottom-0 p-4">
                     <span className="block text-sm font-black leading-snug mb-2" style={{ color: "#ffffff" }}>{v.title}</span>
                     <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full" style={{ backgroundColor: "#F5B731", color: "#0a0a0a" }}>
