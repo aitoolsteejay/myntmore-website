@@ -277,11 +277,17 @@ export default function Navbar() {
             )}
           </div>
 
+          <div className="lg:hidden flex items-center gap-1">
+          {registerEvent && (
+            <button type="button" onClick={openRegistration} className="btn-dark px-4 py-2 text-sm font-semibold whitespace-nowrap">
+              Register now
+            </button>
+          )}
           <button
             ref={mobileToggleRef}
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
-            className="lg:hidden p-3.5 rounded-lg transition-colors"
+            className="p-3.5 rounded-lg transition-colors"
             style={{ color: "#52525B" }}
             onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.backgroundColor = "#EDE9E4"; }}
             onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.backgroundColor = "transparent"; }}
@@ -295,6 +301,7 @@ export default function Navbar() {
               <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
             )}
           </button>
+          </div>
         </div>
       </nav>
 
@@ -392,17 +399,13 @@ export default function Navbar() {
             Contact
           </Link>
 
-          <div className="pt-3 pb-1">
-            {registerEvent ? (
-              <button type="button" onClick={() => { setMobileOpen(false); openRegistration(); }} className="btn-dark w-full py-3 text-sm font-semibold text-center block">
-                Register now
-              </button>
-            ) : (
+          {!registerEvent && (
+            <div className="pt-3 pb-1">
               <Link href={ctaHref} onClick={() => setMobileOpen(false)} className="btn-dark w-full py-3 text-sm font-semibold text-center block">
                 {ctaLabel}
               </Link>
-            )}
-          </div>
+            </div>
+          )}
         </div>
       </div>
     </header>

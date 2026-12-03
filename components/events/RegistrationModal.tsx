@@ -13,15 +13,27 @@ export const OPEN_REGISTRATION = "myntmore:open-registration";
 export default function RegistrationModal({ e }: { e: EventItem }) {
   const [open, setOpen] = useState(false);
   const [registered, setRegistered] = useState(false);
+  // The form is loaded in the background shortly after the page is ready, so the window opens instantly.
+  const [armed, setArmed] = useState(false);
+  const [embedKey, setEmbedKey] = useState(0);
+
+  useEffect(() => {
+    const arm = () => setArmed(true);
+    const t = window.setTimeout(arm, 600);
+    return () => window.clearTimeout(t);
+  }, []);
 
   useEffect(() => {
     const onOpen = () => {
+      // After a finished registration the frame sits on Zoho's last page, so start a fresh form.
+      if (registered) setEmbedKey((k) => k + 1);
       setRegistered(false);
+      setArmed(true);
       setOpen(true);
     };
     window.addEventListener(OPEN_REGISTRATION, onOpen);
     return () => window.removeEventListener(OPEN_REGISTRATION, onOpen);
-  }, []);
+  }, [registered]);
 
   useEffect(() => {
     if (!open) return;
@@ -35,10 +47,11 @@ export default function RegistrationModal({ e }: { e: EventItem }) {
     };
   }, [open]);
 
-  if (!open) return null;
+  if (!armed) return null;
 
   return (
-    <div className="fixed inset-0 z-[70] flex items-center justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-label="Register for the webinar">
+    <div className={`fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-4 overflow-y-auto ${open ? "" : "invisible pointer-events-none"}`} aria-hidden={!open}
+ role="dialog" aria-modal="true" aria-label="Register for the webinar">
       <div className="fixed inset-0 bg-black/60 backdrop-blur-[2px]" onClick={() => setOpen(false)} aria-hidden="true" />
       <div className="relative w-fit max-w-full my-auto">
         <button
@@ -70,9 +83,10 @@ export default function RegistrationModal({ e }: { e: EventItem }) {
               Close
             </button>
           </div>
-        ) : (
-          <RegistrationEmbed src={e.embedUrl} title="Register for the webinar" onDone={() => setRegistered(true)} maxScale={1.75} />
-        )}
+        ) : null}
+        <div className={registered ? "hidden" : ""}>
+          <RegistrationEmbed key={embedKey} src={e.embedUrl} title="Register for the webinar" onDone={() => setRegistered(true)} maxScale={1.75} />
+        </div>
       </div>
     </div>
   );
