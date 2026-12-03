@@ -9,9 +9,11 @@ import { useEffect, useState } from "react";
 // touched: submission, saving and the redirect afterwards are all Zoho's own settings.
 const DESKTOP = { pageW: 1200, pageH: 1000, crop: { x: 655, y: 383, w: 545, h: 590 } }; // two-column layout, form on the right
 // Phones: Zoho decides by the device, not the frame width, to serve its single-column phone page (details first, form
-// at the bottom). That page is rendered at a fixed 390px width in a tall frame and cropped to the form at the bottom
-// (the tall frame also keeps Zoho's fixed "Register Now" bar out of the crop). The window then scrolls on the phone.
-const PHONE = { pageW: 390, pageH: 2300, crop: { x: 0, y: 1150, w: 390, h: 905 } };
+// at the bottom). That page is rendered at a fixed 390px width and the frame is only as tall as the form window plus
+// the 1150px of details above it, which our window clips away. Zoho's own page then has a little scroll range left,
+// so a swipe on the form scrolls it natively (a taller frame would leave nothing to scroll, and Zoho blocks the
+// swipe from reaching our window).
+const PHONE = { pageW: 390, y: 1150, maxH: 905 };
 
 const HEADER_H = 84; // the strip at the top of the desktop crop covered by our own header (hides Zoho's pop-up edge)
 const PHONE_TITLE_H = 44; // our own title row above the phone crop
@@ -24,14 +26,19 @@ export default function RegistrationEmbed({ src, title, onDone, maxScale = 1 }: 
   // The first load is the form; a later load means Zoho moved on to its post-registration page.
   const [loads, setLoads] = useState(0);
   const done = loads > 1;
-  const { pageW, pageH, crop: CROP } = phone ? PHONE : DESKTOP;
+  // Measured once: the on-screen keyboard shrinks the window while typing and must not resize the frame.
+  const [vh] = useState(() => (typeof window !== "undefined" ? window.innerHeight : 800));
+  const phoneCropH = Math.min(PHONE.maxH, Math.max(520, (vh - 24 - PHONE_TITLE_H) / scale));
+  const { pageW, pageH, crop: CROP } = phone
+    ? { pageW: PHONE.pageW, pageH: PHONE.y + phoneCropH, crop: { x: 0, y: PHONE.y, w: PHONE.pageW, h: phoneCropH } }
+    : DESKTOP;
 
   // Fit the form to the window: as large as maxScale allows, never wider or taller than the screen.
   useEffect(() => {
     const fit = () => {
       const ph = isPhone();
       setPhone(ph);
-      const c = (ph ? PHONE : DESKTOP).crop;
+      const c = ph ? { w: PHONE.pageW, h: 0 } : DESKTOP.crop;
       if (ph) {
         setScale(Math.min(1.2, (window.innerWidth - 24) / c.w));
         return;
