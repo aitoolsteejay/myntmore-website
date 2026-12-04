@@ -28,6 +28,12 @@ const Arrow = () => (
 // The banner's yellow to white to lilac wash, used as the background of the highlighted sections.
 const WASH = "linear-gradient(100deg,#FBE7A0 0%,#FFF6DA 26%,#FFFFFF 48%,#EFE3FC 74%,#D9BDF7 100%)";
 
+// The look of the Myntmore client reports: a soft lavender to cream wash, white and pastel cards, a gradient number
+// badge with a small uppercase label above a bold heading.
+const SOFT = "linear-gradient(160deg,#F1ECFC 0%,#F9F6F1 52%,#FDEFE2 100%)";
+const BADGE = "linear-gradient(135deg,#B79CF2 0%,#F5A98E 100%)";
+const PASTELS = ["#EAE3FB", "#DDE7FB", "#FDE4D8", "#FBDDDA", "#FBEBC4", "#E6E0FA"];
+
 const paragraphs = (text: string) => text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
 
 // "2026-12-12" -> "Saturday, 12th December 2026"
@@ -48,12 +54,14 @@ function timeRange(time: string) {
   return `${a}${ap === bp ? "" : ` ${ap}`} to ${b} ${bp}${rest}`;
 }
 
-const SectionHeading = ({ children }: { children: React.ReactNode }) => (
-  <h2 className="text-2xl sm:text-3xl font-black mb-6 leading-tight" style={{ color: "#0a0a0a" }}>{children}</h2>
-);
-
-const CheckIcon = ({ stroke }: { stroke: string }) => (
-  <svg className="w-4 h-4 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke={stroke} strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
+const SectionHead = ({ n, label, children }: { n: string; label: string; children: React.ReactNode }) => (
+  <div className="mb-8">
+    <p className="inline-flex items-center gap-2.5 mb-4">
+      <span className="w-8 h-8 rounded-lg flex items-center justify-center text-[11px] font-black text-white" style={{ background: BADGE }}>{n}</span>
+      <span className="text-[11px] font-bold uppercase tracking-[0.16em]" style={{ color: "#6B6480" }}>{label}</span>
+    </p>
+    <h2 className="text-3xl sm:text-4xl font-black leading-tight" style={{ color: "#0a0a0a" }}>{children}</h2>
+  </div>
 );
 
 export default function EventPage({ slug }: { slug: string }) {
@@ -88,11 +96,17 @@ export default function EventPage({ slug }: { slug: string }) {
     ) : null;
 
   const topics = e.topics.length > 0;
+  // Sections are numbered in the order they appear: outcomes, reels, audience, giveaway, speaker.
+  let k = 0;
+  const nTopics = topics ? String(++k).padStart(2, "0") : "";
+  const nVideos = e.videos.length > 0 ? String(++k).padStart(2, "0") : "";
+  const nAudience = e.audience.length > 0 ? String(++k).padStart(2, "0") : "";
+  const nSpeaker = e.speakerName ? String(++k).padStart(2, "0") : "";
   const ctaBand = (heading: string, text: string) =>
     hasCta && (
-      <section className="py-12 px-4 border-t" style={{ borderColor: "#E8E2D9", backgroundColor: "#F8F6F2" }}>
+      <section className="py-14 px-4 border-t" style={{ borderColor: "#E8E2D9", background: SOFT }}>
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-2xl font-black mb-2" style={{ color: "#0a0a0a" }}>{heading}</h2>
+          <h2 className="text-2xl sm:text-3xl font-black mb-2" style={{ color: "#0a0a0a" }}>{heading}</h2>
           <p className="text-sm mb-6" style={{ color: "#52525B" }}>{text}</p>
           <Cta variant="dark" />
         </div>
@@ -122,31 +136,27 @@ export default function EventPage({ slug }: { slug: string }) {
             {badge}
           </span>
 
-          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 mb-8">
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black leading-tight max-w-3xl" style={{ color: "#0a0a0a" }}>
-              {e.title}
-            </h1>
-            {upcoming && (
-              <div className="rounded-2xl p-5 border bg-white shrink-0 self-start lg:self-center" style={{ borderColor: "#E8E2D9" }}>
-                <p className="text-xs font-bold uppercase tracking-[0.15em] mb-3" style={{ color: tone }}>Starts in</p>
-                <Countdown startIso={e.isoStartDateTime} endIso={e.isoEndDateTime} variant="light" />
-              </div>
-            )}
-          </div>
+          {/* The banner already carries the title; the h1 stays for search engines and screen readers. */}
+          <h1 className="sr-only">{e.title}</h1>
 
-          {/* Date, time and place: three separate tiles that have to stand out, then the countdown and the button. */}
-          <div className="grid sm:grid-cols-[1.2fr_1fr_1.5fr] rounded-2xl border overflow-hidden sm:divide-x divide-y sm:divide-y-0" style={{ backgroundColor: rgba(e.accent, 0.1), borderColor: rgba(e.accent, 0.35), ["--tw-divide-opacity" as string]: 1 }}>
+          {/* Date, time, countdown and place in one strip. */}
+          <div className={`grid gap-px rounded-2xl border overflow-hidden ${upcoming ? "sm:grid-cols-2 lg:grid-cols-[1.15fr_0.95fr_1.3fr_1.5fr]" : "sm:grid-cols-[1.15fr_0.95fr_1.5fr]"}`} style={{ backgroundColor: rgba(e.accent, 0.35), borderColor: rgba(e.accent, 0.35) }}>
             {[
               { label: "Date", value: fullDate(e.isoDate), icon: "M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" },
               { label: "Time", value: timeRange(e.time), icon: "M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" },
+              ...(upcoming ? [{ label: "Starts in", value: null, icon: "M13 10V3L4 14h7v7l9-11h-7z" }] : []),
               { label: "Where", value: e.whereText || e.format, icon: "M15 10l4.55-2.28A1 1 0 0121 8.62v6.76a1 1 0 01-1.45.9L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" },
             ].map((r) => (
-              <div key={r.label} className="px-5 py-4" style={{ borderColor: rgba(e.accent, 0.35) }}>
+              <div key={r.label} className="px-5 py-4" style={{ backgroundColor: "#FAF3E1" }}>
                 <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] mb-1.5" style={{ color: tone }}>
                   <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d={r.icon} /></svg>
                   {r.label}
                 </p>
-                <p className="text-sm sm:text-[15px] font-medium leading-snug" style={{ color: "#1f1f1f" }}>{r.value}</p>
+                {r.value === null ? (
+                  <Countdown startIso={e.isoStartDateTime} endIso={e.isoEndDateTime} variant="light" mid />
+                ) : (
+                  <p className="text-sm sm:text-[15px] font-medium leading-snug" style={{ color: "#1f1f1f" }}>{r.value}</p>
+                )}
               </div>
             ))}
           </div>
@@ -168,14 +178,15 @@ export default function EventPage({ slug }: { slug: string }) {
       </section>
 
       {topics && (
-        <section className="py-14 px-4 border-t" style={{ borderColor: "#E8E2D9", backgroundColor: "#FAF8F4" }}>
-          <div className="max-w-4xl mx-auto">
-            <SectionHeading>{e.topicsHeading || "What you'll learn"}</SectionHeading>
-            <ol className="grid sm:grid-cols-2 gap-4">
+        <section className="py-16 px-4 border-t" style={{ borderColor: "#E8E2D9", background: SOFT }}>
+          <div className="max-w-5xl mx-auto">
+            <SectionHead n={nTopics} label="What you'll learn">{e.topicsHeading || "What you'll learn"}</SectionHead>
+            <ol className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {e.topics.map((t, i) => (
-                <li key={t} className="flex items-start gap-4 rounded-2xl p-5 border bg-white" style={{ borderColor: "#E8E2D9" }}>
-                  <span className="shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-sm font-black" style={{ backgroundColor: rgba(e.accent, 0.25), color: "#0a0a0a" }}>{i + 1}</span>
-                  <span className="text-sm sm:text-base font-semibold leading-snug" style={{ color: "#1f1f1f" }}>{t}</span>
+                <li key={t} className="rounded-2xl p-6 border border-white/80 shadow-sm" style={{ backgroundColor: PASTELS[i % PASTELS.length] }}>
+                  <p className="text-4xl font-black leading-none tabular-nums" style={{ color: "#1F1B3D" }}>{String(i + 1).padStart(2, "0")}</p>
+                  <span className="block h-1 w-12 rounded-full mt-3 mb-4" style={{ background: BADGE }} aria-hidden="true" />
+                  <p className="text-[15px] font-semibold leading-snug" style={{ color: "#1F1B3D" }}>{t}</p>
                 </li>
               ))}
             </ol>
@@ -183,72 +194,11 @@ export default function EventPage({ slug }: { slug: string }) {
         </section>
       )}
 
-      {e.audience.length > 0 && (
-        <section className="py-14 px-4 border-t" style={{ borderColor: "#E8E2D9", backgroundColor: "#FAF8F4" }}>
-          <div className="max-w-4xl mx-auto">
-            <SectionHeading>{e.audienceHeading || "Who it's for"}</SectionHeading>
-            <ul className="grid sm:grid-cols-2 gap-4">
-              {e.audience.map((line) => {
-                const [who, ...rest] = line.split(": ");
-                return (
-                  <li key={line} className="flex items-start gap-4 rounded-2xl p-5 border bg-white" style={{ borderColor: "#E8E2D9" }}>
-                    <span className="shrink-0 w-8 h-8 rounded-full flex items-center justify-center" style={{ backgroundColor: rgba(e.accent, 0.25) }}>
-                      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="#0a0a0a" strokeWidth={3} aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
-                    </span>
-                    <span className="text-sm sm:text-base leading-snug" style={{ color: "#3D3D3D" }}>
-                      {rest.length ? <><strong className="font-black" style={{ color: "#0a0a0a" }}>{who}:</strong> {rest.join(": ")}</> : line}
-                    </span>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        </section>
-      )}
-
-      {e.giveawayText && (
-        <section className="py-14 px-4 border-t" style={{ borderColor: "#E8E2D9", backgroundColor: "#F8F6F2" }}>
-          <div className="max-w-4xl mx-auto rounded-3xl p-8 sm:p-10 border text-center" style={{ background: `linear-gradient(135deg, ${rgba(e.accent, 0.22)}, rgba(167,139,250,0.2))`, borderColor: rgba(e.accent, 0.4) }}>
-            <p className="text-3xl mb-3" aria-hidden="true">🎁</p>
-            <h2 className="text-2xl sm:text-3xl font-black mb-3" style={{ color: "#0a0a0a" }}>{e.giveawayHeading || "A free resource for everyone who joins"}</h2>
-            <p className="text-base sm:text-lg leading-relaxed max-w-2xl mx-auto" style={{ color: "#3D3D3D" }}>{e.giveawayText}</p>
-          </div>
-        </section>
-      )}
-
-      {ctaBand(upcoming ? "Ready to save your seat?" : "Watch the recording", upcoming ? `Live on ${fullDate(e.isoDate)}, ${timeRange(e.time)}. Seats are limited.` : `Held live on ${e.longDate}. Get the recording and we'll send it straight to your inbox.`)}
-
-      {e.speakerName && (
-        <section className="py-14 px-4 border-t" style={{ borderColor: "#E8E2D9", backgroundColor: "#ffffff" }}>
-          <div className="max-w-4xl mx-auto">
-            <SectionHeading>Your speaker</SectionHeading>
-            <div className="rounded-3xl border p-6 sm:p-8 flex flex-col sm:flex-row gap-6 sm:gap-8" style={{ backgroundColor: "#F8F6F2", borderColor: "#E8E2D9" }}>
-              {e.speakerPhoto && (
-                <div className="relative w-40 sm:w-48 shrink-0 aspect-[4/5] rounded-2xl overflow-hidden shadow-md self-center sm:self-start" style={{ backgroundColor: "#D9D9D9" }}>
-                  <Image src={e.speakerPhoto} alt={e.speakerName} fill sizes="192px" className="object-cover" />
-                </div>
-              )}
-              <div>
-                <p className="text-2xl font-black" style={{ color: "#0a0a0a" }}>{e.speakerName}</p>
-                {e.speakerRole && <p className="text-sm font-bold mb-4" style={{ color: tone }}>{e.speakerRole}</p>}
-                <div className="space-y-3">
-                  {paragraphs(e.speakerBio).map((p) => (
-                    <p key={p} className="text-sm sm:text-base leading-relaxed" style={{ color: "#52525B" }}>{p}</p>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
-
-      {ctaBand(upcoming ? "Join Tejas live" : "Watch the recording", upcoming ? "One hour. The exact setup behind 200+ meetings a month." : "Catch up whenever it suits you.")}
-
       {e.videos.length > 0 && (
         <section className="py-16 px-4 border-t" style={{ borderColor: "#E8E2D9", background: WASH }}>
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl sm:text-4xl font-black mb-2 leading-tight" style={{ color: "#0a0a0a" }}>{e.videosHeading || "Watch in action"}</h2>
-            {e.videosSubheading && <p className="text-base mb-8" style={{ color: "#52525B" }}>{e.videosSubheading}</p>}
+          <div className="max-w-5xl mx-auto">
+            <SectionHead n={nVideos} label="See Tejas in action">{e.videosHeading || "Watch in action"}</SectionHead>
+            {e.videosSubheading && <p className="text-base -mt-4 mb-8" style={{ color: "#52525B" }}>{e.videosSubheading}</p>}
             <div className="grid gap-6 sm:grid-cols-3 justify-items-center">
               {e.videos.map((v) => (
                 <a
@@ -276,6 +226,72 @@ export default function EventPage({ slug }: { slug: string }) {
           </div>
         </section>
       )}
+
+      {e.audience.length > 0 && (
+        <section className="py-16 px-4 border-t" style={{ borderColor: "#E8E2D9", background: SOFT }}>
+          <div className="max-w-5xl mx-auto">
+            <SectionHead n={nAudience} label="Who it's for">{e.audienceHeading || "Who it's for"}</SectionHead>
+            <ul className="flex flex-wrap justify-center gap-4">
+              {e.audience.map((line, i) => {
+                const [who, ...rest] = line.split(": ");
+                return (
+                  <li key={line} className="w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.7rem)] rounded-2xl p-6 border bg-white shadow-sm" style={{ borderColor: "#ECE6F5" }}>
+                    <span className="w-10 h-10 rounded-xl flex items-center justify-center mb-4" style={{ backgroundColor: PASTELS[(i + 2) % PASTELS.length] }}>
+                      <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="#1F1B3D" strokeWidth={2.5} aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
+                    </span>
+                    {rest.length ? (
+                      <>
+                        <p className="text-[11px] font-bold uppercase tracking-[0.16em] mb-1.5" style={{ color: "#6B6480" }}>{who}</p>
+                        <p className="text-[15px] font-semibold leading-snug" style={{ color: "#1F1B3D" }}>{rest.join(": ")}</p>
+                      </>
+                    ) : (
+                      <p className="text-[15px] font-semibold leading-snug" style={{ color: "#1F1B3D" }}>{line}</p>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      {e.giveawayText && (
+        <section className="py-16 px-4 border-t" style={{ borderColor: "#E8E2D9", backgroundColor: "#ffffff" }}>
+          <div className="max-w-5xl mx-auto rounded-3xl p-8 sm:p-12 border text-center shadow-sm" style={{ background: "linear-gradient(135deg,#FBEBC4 0%,#FDE4D8 45%,#EAE3FB 100%)", borderColor: "rgba(255,255,255,0.9)" }}>
+            <span className="w-14 h-14 rounded-2xl bg-white shadow-sm flex items-center justify-center mx-auto mb-5 text-3xl" aria-hidden="true">🎁</span>
+            <p className="inline-block text-[11px] font-bold uppercase tracking-[0.16em] px-3 py-1.5 rounded-full bg-white/80 mb-4" style={{ color: "#6B6480" }}>Bonus for everyone who joins live</p>
+            <h2 className="text-3xl sm:text-4xl font-black mb-4 leading-tight" style={{ color: "#0a0a0a" }}>{e.giveawayHeading || "A free resource for everyone who joins"}</h2>
+            <p className="text-base sm:text-lg leading-relaxed max-w-2xl mx-auto font-medium" style={{ color: "#1F1B3D" }}>{e.giveawayText}</p>
+          </div>
+        </section>
+      )}
+
+      {ctaBand(upcoming ? "Ready to save your seat?" : "Watch the recording", upcoming ? `Live on ${fullDate(e.isoDate)}, ${timeRange(e.time)}. Seats are limited.` : `Held live on ${e.longDate}. Get the recording and we'll send it straight to your inbox.`)}
+
+      {e.speakerName && (
+        <section className="py-14 px-4 border-t" style={{ borderColor: "#E8E2D9", backgroundColor: "#ffffff" }}>
+          <div className="max-w-5xl mx-auto">
+            <SectionHead n={nSpeaker} label="Your speaker">{e.speakerName}</SectionHead>
+            <div className="rounded-3xl border p-6 sm:p-8 flex flex-col sm:flex-row gap-6 sm:gap-8" style={{ background: SOFT, borderColor: "#ECE6F5" }}>
+              {e.speakerPhoto && (
+                <div className="relative w-40 sm:w-48 shrink-0 aspect-[4/5] rounded-2xl overflow-hidden shadow-md self-center sm:self-start" style={{ backgroundColor: "#D9D9D9" }}>
+                  <Image src={e.speakerPhoto} alt={e.speakerName} fill sizes="192px" className="object-cover" />
+                </div>
+              )}
+              <div>
+                {e.speakerRole && <p className="text-sm font-bold mb-4" style={{ color: tone }}>{e.speakerRole}</p>}
+                <div className="space-y-3">
+                  {paragraphs(e.speakerBio).map((p) => (
+                    <p key={p} className="text-sm sm:text-base leading-relaxed" style={{ color: "#52525B" }}>{p}</p>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {ctaBand(upcoming ? "Join Tejas live" : "Watch the recording", upcoming ? "One hour. The exact setup behind 200+ meetings a month." : "Catch up whenever it suits you.")}
 
       <section className="py-10 px-4 border-t text-center" style={{ borderColor: "#E8E2D9" }}>
         <Link href="/events" className="text-sm font-bold" style={{ color: tone }}>&larr; Back to all events</Link>

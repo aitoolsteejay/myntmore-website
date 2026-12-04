@@ -12,11 +12,13 @@ export default function Countdown({
   endIso,
   variant = "dark",
   compact = false,
+  mid = false,
 }: {
   startIso: string;
   endIso: string;
   variant?: "dark" | "light";
   compact?: boolean;
+  mid?: boolean;
 }) {
   const [now, setNow] = useState<number | null>(null);
 
@@ -58,14 +60,14 @@ export default function Countdown({
         <div key={label} className="flex items-center gap-1.5">
           <div className="text-center">
             <div
-              className={`rounded-lg font-black tabular-nums ${compact ? "px-1.5 py-1 text-xs min-w-[26px]" : "px-3 py-2 text-2xl sm:text-3xl min-w-[52px] sm:min-w-[64px]"}`}
+              className={`rounded-lg font-black tabular-nums ${compact ? "px-1.5 py-1 text-xs min-w-[26px]" : mid ? "px-2 py-1.5 text-lg min-w-[40px]" : "px-3 py-2 text-2xl sm:text-3xl min-w-[52px] sm:min-w-[64px]"}`}
               style={{ backgroundColor: boxBg, color: numColor }}
             >
               {value}
             </div>
-            <div className={`font-semibold uppercase tracking-wide ${compact ? "text-[8px] mt-0.5" : "text-[10px] mt-1"}`} style={{ color: labelColor }}>{label}</div>
+            <div className={`font-semibold uppercase tracking-wide ${compact ? "text-[8px] mt-0.5" : mid ? "text-[9px] mt-0.5" : "text-[10px] mt-1"}`} style={{ color: labelColor }}>{label}</div>
           </div>
-          {i < parts.length - 1 && <span className={`font-black ${compact ? "text-xs -mt-3" : "text-xl -mt-4"}`} style={{ color: labelColor }}>:</span>}
+          {i < parts.length - 1 && <span className={`font-black ${compact ? "text-xs -mt-3" : mid ? "text-base -mt-3" : "text-xl -mt-4"}`} style={{ color: labelColor }}>:</span>}
         </div>
       ))}
     </div>
