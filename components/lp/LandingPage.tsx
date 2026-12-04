@@ -6,7 +6,7 @@ import LpLayout from "@/app/lp/LpLayout";
 import Breadcrumbs from "@/app/components/Breadcrumbs";
 import JsonLd from "@/app/components/JsonLd";
 import SubmitButton from "@/app/components/SubmitButton";
-import { buildFaqSchema } from "@/lib/schema";
+import { buildFaqSchema, buildServiceSchema, ORGANIZATION_ID, SITE_URL } from "@/lib/schema";
 import FlowDiagram from "@/app/lp/FlowDiagram";
 import Faq from "@/app/lp/Faq";
 import { pageFaqsQA } from "@/lib/page-faqs";
@@ -603,6 +603,18 @@ export default function LandingPage({ data: d }: { data: LandingPageData }) {
   const faqItems = pageFaqsQA(`lp-${d.slug}`);
   return (
     <LpLayout>
+      <JsonLd
+        data={{
+          ...buildServiceSchema({
+            name: d.metaTitle,
+            description: d.metaDescription,
+            serviceType: "B2B lead generation",
+            url: `${SITE_URL}/lp/${d.slug}`,
+          }),
+          // The one Organization from the site-wide graph, not a second copy of it.
+          provider: { "@id": ORGANIZATION_ID },
+        }}
+      />
       <JsonLd data={buildFaqSchema(faqItems.map((f) => ({ question: f.q, answer: f.a })))} />
       <HeroSection d={d} />
       <StatsSection d={d} />

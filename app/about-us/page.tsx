@@ -7,7 +7,7 @@ import StatTicker from "../components/StatTicker";
 import LeadCaptureForm from "../components/LeadCaptureForm";
 import JsonLd from "../components/JsonLd";
 import Breadcrumbs from "../components/Breadcrumbs";
-import { SITE_URL, buildLocalBusinessSchema } from "@/lib/schema";
+import { SITE_URL, FOUNDER_ID, ORGANIZATION_ID } from "@/lib/schema";
 import { textTone } from "@/lib/colors";
 import { OG_BASE, ogImages } from "@/lib/og";
 import { withPageSeo } from "@/lib/page-seo";
@@ -50,14 +50,10 @@ export const metadata: Metadata = withPageSeo("/about-us", {
 const PERSON_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "Person",
+  "@id": FOUNDER_ID,
   name: "Tejas Jhaveri",
   jobTitle: "Founder",
-  worksFor: {
-    "@type": "Organization",
-    name: "Myntmore",
-    url: SITE_URL,
-    logo: `${SITE_URL}/logo.png`,
-  },
+  worksFor: { "@id": ORGANIZATION_ID },
   description: "Tejas Jhaveri is a TEDx speaker, angel investor, and B2B growth expert based in Mumbai, with over 10 years of B2B lead generation experience. He founded Myntmore in 2019 and has taught B2B growth methodologies at IIT and IIM.",
   sameAs: ["https://linkedin.com/in/tejasjhaveri", "https://youtube.com/@TJtheLeadGenExpert"],
 };
@@ -68,7 +64,7 @@ const ABOUT_SCHEMA = {
   name: "About Myntmore",
   description: "Myntmore is a Mumbai B2B outbound agency founded in 2019 by TEDx speaker Tejas Jhaveri: 12K+ meetings booked and $120M+ pipeline for 130+ B2B companies.",
   url: `${SITE_URL}/about-us`,
-  mainEntity: PERSON_SCHEMA,
+  mainEntity: { "@id": FOUNDER_ID },
   speakable: {
     "@type": "SpeakableSpecification",
     cssSelector: ["h1", ".speakable-lead"],
@@ -87,7 +83,6 @@ export default function AboutUs() {
     <InnerLayout>
       <JsonLd data={ABOUT_SCHEMA} />
       <JsonLd data={PERSON_SCHEMA} />
-      <JsonLd data={buildLocalBusinessSchema("https://www.myntmore.com/about-us")} />
       <section className="pt-32 pb-16 px-4" style={{ backgroundColor: "#F8F6F2" }}>
         <div className="max-w-4xl mx-auto">
           <Breadcrumbs items={[{ label: "About", href: "/about-us" }]} />

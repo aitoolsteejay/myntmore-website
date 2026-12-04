@@ -4,7 +4,7 @@ import InnerLayout from "../components/InnerLayout";
 import LeadCaptureForm from "../components/LeadCaptureForm";
 import Breadcrumbs from "../components/Breadcrumbs";
 import JsonLd from "../components/JsonLd";
-import { buildBreadcrumbSchema, buildServiceSchema, SITE_URL } from "@/lib/schema";
+import { buildServiceSchema, SITE_URL } from "@/lib/schema";
 import { OG_BASE, ogImages } from "@/lib/og";
 import { withPageSeo } from "@/lib/page-seo";
 import pageCopy from "@/content/page-copy/marketingAutomation.json";
@@ -13,10 +13,6 @@ import pageCopy from "@/content/page-copy/marketingAutomation.json";
 const copy = pageCopy;
 
 const PAGE_URL = `${SITE_URL}/marketing-automation`;
-const BREADCRUMBS = buildBreadcrumbSchema([
-  { name: copy.s01.t01, url: SITE_URL },
-  { name: copy.s01.t02, url: PAGE_URL },
-]);
 const SERVICE_SCHEMA = buildServiceSchema({
   name: "B2B Marketing Automation Services",
   description: "AI-powered marketing automation for B2B: outbound sequences, email automation, and lead nurturing that runs 24/7.",
@@ -65,7 +61,6 @@ export default function MarketingAutomation() {
   return (
     <InnerLayout>
       <JsonLd data={SERVICE_SCHEMA} />
-      <JsonLd data={BREADCRUMBS} />
       <section className="pt-32 pb-16 px-4" style={{ backgroundColor: "#F8F6F2" }}>
         <div className="max-w-4xl mx-auto">
           <Breadcrumbs items={[{ label: copy.s01.t11, href: "/marketing-automation" }]} />

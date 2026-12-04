@@ -57,6 +57,49 @@ export const organizationSchema: OrganizationSchema = {
   ],
 };
 
+// Stable @ids so every page can point at the one Organization / WebSite / founder instead of
+// redefining them. The graph below is rendered once, in app/layout.tsx, on every page.
+export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+export const WEBSITE_ID = `${SITE_URL}/#website`;
+export const LOGO_ID = `${SITE_URL}/#logo`;
+export const FOUNDER_ID = `${SITE_URL}/about-us#tejas-jhaveri`;
+
+// Site-wide Organization + WebSite graph. The Organization is also typed ProfessionalService (the
+// office is a real BKC, Mumbai address), and deliberately has no geo coordinates or SearchAction:
+// neither is a verified fact / working feature on this site.
+export const siteGraphSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["Organization", "ProfessionalService"],
+      "@id": ORGANIZATION_ID,
+      name: organizationSchema.name,
+      url: `${SITE_URL}/`,
+      logo: { "@type": "ImageObject", "@id": LOGO_ID, url: organizationSchema.logo, width: 2058, height: 1336 },
+      image: { "@id": LOGO_ID },
+      description: organizationSchema.description,
+      email: organizationSchema.email,
+      telephone: organizationSchema.telephone,
+      founder: { "@id": FOUNDER_ID },
+      address: organizationSchema.address,
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "sales",
+        email: organizationSchema.email,
+        telephone: organizationSchema.telephone,
+      },
+      sameAs: organizationSchema.sameAs,
+    },
+    {
+      "@type": "WebSite",
+      "@id": WEBSITE_ID,
+      name: "Myntmore",
+      url: `${SITE_URL}/`,
+      publisher: { "@id": ORGANIZATION_ID },
+    },
+  ],
+};
+
 // ProfessionalService (a LocalBusiness subtype, more specific and accurate
 // for an agency than generic LocalBusiness) for local-pack / "near me" and
 // city-qualified search relevance. Includes the telephone number shown on
@@ -245,17 +288,23 @@ export function buildWebsiteSchema() {
 export interface HowToStepInput {
   name: string;
   text: string;
+  /** Anchor of the step on the page (e.g. "#step-1"), when the page has one. */
+  url?: string;
 }
 
-export function buildHowToSchema(name: string, steps: HowToStepInput[]) {
+export function buildHowToSchema(name: string, steps: HowToStepInput[], extra: { description?: string; totalTime?: string } = {}) {
   return {
     "@context": "https://schema.org",
     "@type": "HowTo",
     name,
-    step: steps.map((s) => ({
+    ...(extra.description ? { description: extra.description } : {}),
+    ...(extra.totalTime ? { totalTime: extra.totalTime } : {}),
+    step: steps.map((s, i) => ({
       "@type": "HowToStep",
+      position: i + 1,
       name: s.name,
       text: s.text,
+      ...(s.url ? { url: s.url } : {}),
     })),
   };
 }
@@ -285,11 +334,7 @@ export function buildArticleSchema({ headline, description, url, datePublished, 
     dateModified,
     image: image ?? `${SITE_URL}/logo.png`,
     author: { "@type": "Organization", name: "Myntmore", url: SITE_URL, logo: `${SITE_URL}/logo.png` },
-    publisher: {
-      "@type": "Organization",
-      name: "Myntmore",
-      logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.png` },
-    },
+    publisher: { "@id": ORGANIZATION_ID },
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
     speakable: {
       "@type": "SpeakableSpecification",
@@ -484,3 +529,74 @@ export function buildWebPageSchema({ name, description, url, breadcrumb, speakab
   };
 }
 
+
+// /contact-us: a ContactPage whose main entity is the one Organization (by @id), so the address,
+// phone and email are stated once, in the site-wide graph.
+export function buildContactPageSchema({ name, description, url }: { name: string; description: string; url: string }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "@id": `${url}#webpage`,
+    url,
+    name,
+    description,
+    isPartOf: { "@id": WEBSITE_ID },
+    about: { "@id": ORGANIZATION_ID },
+    mainEntity: { "@id": ORGANIZATION_ID },
+  };
+}
+
+export interface ServiceCatalogItem {
+  name: string;
+  url: string;
+}
+
+// /services: CollectionPage -> Service -> OfferCatalog listing every service page.
+export function buildServicesCatalogSchema({
+  pageName,
+  url,
+  serviceName,
+  serviceType,
+  areaServed,
+  catalogName,
+  items,
+}: {
+  pageName: string;
+  url: string;
+  serviceName: string;
+  serviceType: string;
+  areaServed: string[];
+  catalogName: string;
+  items: ServiceCatalogItem[];
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: pageName,
+        isPartOf: { "@id": WEBSITE_ID },
+        mainEntity: { "@id": `${url}#service` },
+      },
+      {
+        "@type": "Service",
+        "@id": `${url}#service`,
+        name: serviceName,
+        serviceType,
+        url,
+        provider: { "@id": ORGANIZATION_ID },
+        areaServed,
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: catalogName,
+          itemListElement: items.map((item) => ({
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name: item.name, url: item.url },
+          })),
+        },
+      },
+    ],
+  };
+}

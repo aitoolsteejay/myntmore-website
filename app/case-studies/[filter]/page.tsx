@@ -4,7 +4,7 @@ import CaseStudiesClient from "../CaseStudiesClient";
 import { INDUSTRY_AUDIENCE, libraryCards } from "@/lib/case-study-library";
 import { CASE_STUDY_FILTERS, caseStudyFilterFromSlug } from "@/lib/case-study-filters";
 import JsonLd from "../../components/JsonLd";
-import { buildBreadcrumbSchema, buildCollectionPageSchema, SITE_URL } from "@/lib/schema";
+import { buildCollectionPageSchema, SITE_URL } from "@/lib/schema";
 import { OG_BASE, ogImages } from "@/lib/og";
 import { withPageSeo } from "@/lib/page-seo";
 
@@ -41,11 +41,6 @@ export default function FilteredCaseStudiesPage({ params }: Props) {
   if (!filter || filter === "All") notFound();
 
   const schema = [
-    buildBreadcrumbSchema([
-      { name: "Home", url: SITE_URL },
-      { name: "Case Studies", url: `${SITE_URL}/case-studies` },
-      { name: `${filter} Case Studies`, url: `${SITE_URL}/case-studies/${params.filter}` },
-    ]),
     buildCollectionPageSchema({
       name: `${filter} Case Studies & Client Results`,
       description: `Explore ${filter} case studies and campaign examples from Myntmore.`,

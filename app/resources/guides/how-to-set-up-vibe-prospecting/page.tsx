@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import JsonLd from "@/app/components/JsonLd";
-import { buildArticleSchema, SITE_URL } from "@/lib/schema";
+import { buildArticleSchema, buildHowToSchema, SITE_URL } from "@/lib/schema";
 import Link from "next/link";
 import { Check, ArrowRight, Camera, CalendarCheck, Mail } from "lucide-react";
 import InnerLayout from "@/app/components/InnerLayout";
@@ -46,21 +46,24 @@ export const metadata: Metadata = withPageSeo("/resources/guides/how-to-set-up-v
 interface SetupStep {
   title: string;
   detail: React.ReactNode;
+  // Plain-text version of `detail`, used for the HowTo structured data.
+  text: string;
 }
 
 const SETUP_STEPS: SetupStep[] = [
-  { title: copy.s01.t01, detail: <>{copy.s01.t02}<a href="https://claude.ai" target="_blank" rel="noopener noreferrer" className="link-subtle font-semibold" style={{ color: "#0a0a0a" }}>{copy.s01.t03}</a>.</> },
-  { title: copy.s01.t04, detail: copy.s01.t05 },
-  { title: copy.s01.t06, detail: copy.s01.t07 },
-  { title: copy.s01.t08, detail: null },
+  { title: copy.s01.t01, detail: <>{copy.s01.t02}<a href="https://claude.ai" target="_blank" rel="noopener noreferrer" className="link-subtle font-semibold" style={{ color: "#0a0a0a" }}>{copy.s01.t03}</a>.</>, text: `${copy.s01.t02}${copy.s01.t03}.` },
+  { title: copy.s01.t04, detail: copy.s01.t05, text: copy.s01.t05 },
+  { title: copy.s01.t06, detail: copy.s01.t07, text: copy.s01.t07 },
+  { title: copy.s01.t08, detail: null, text: copy.s01.t08 },
   {
     title: copy.s01.t09,
     detail: (
       <>{copy.s01.t10}<a href="https://www.vibeprospecting.ai/" target="_blank" rel="noopener noreferrer" className="link-subtle font-semibold" style={{ color: "#0a0a0a" }}>{copy.s01.t11}</a>{copy.s01.t12}</>
     ),
+    text: `${copy.s01.t10}${copy.s01.t11}${copy.s01.t12}`,
   },
-  { title: copy.s01.t13, detail: copy.s01.t14 },
-  { title: copy.s01.t15, detail: copy.s01.t16 },
+  { title: copy.s01.t13, detail: copy.s01.t14, text: copy.s01.t14 },
+  { title: copy.s01.t15, detail: copy.s01.t16, text: copy.s01.t16 },
 ];
 
 interface PromptEntry {
@@ -134,10 +137,18 @@ const ARTICLE_SCHEMA = buildArticleSchema({
   dateModified: "2026-11-14T12:09:59+05:30",
 });
 
+// HowTo schema for the 7-step setup shown on the page (each step has an #step-N anchor).
+const HOWTO_SCHEMA = buildHowToSchema(
+  "How to Set Up Vibe Prospecting on Claude",
+  SETUP_STEPS.map((st, i) => ({ name: st.title, text: st.text, url: `${SITE_URL}/resources/guides/how-to-set-up-vibe-prospecting#step-${i + 1}` })),
+  { description: "Connect the Vibe Prospecting connector in Claude in 7 steps so you can pull verified B2B leads into your chat.", totalTime: "PT5M" },
+);
+
 export default function VibeProspectingGuide() {
   return (
     <InnerLayout>
       <JsonLd data={ARTICLE_SCHEMA} />
+      <JsonLd data={HOWTO_SCHEMA} />
       {/* Hero */}
       <section className="pt-32 pb-14 px-4" style={{ backgroundColor: "#F8F6F2" }}>
         <div className="max-w-3xl mx-auto">
@@ -176,7 +187,7 @@ export default function VibeProspectingGuide() {
             <div className="rounded-2xl border p-5 sm:p-6" style={{ backgroundColor: "#ffffff", borderColor: "#E8E2D9" }}>
               <ol className="space-y-4">
                 {SETUP_STEPS.map((s, i) => (
-                  <li key={i} className="flex items-start gap-4">
+                  <li key={i} id={`step-${i + 1}`} className="flex items-start gap-4">
                     <span
                       className="flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-xs font-black mt-0.5"
                       style={{ backgroundColor: ACCENT_BG, color: textTone(ACCENT) }}

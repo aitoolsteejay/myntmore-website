@@ -4,18 +4,14 @@ import InnerLayout from "../../components/InnerLayout";
 import Breadcrumbs from "../../components/Breadcrumbs";
 import FadeIn from "../../components/FadeIn";
 import JsonLd from "../../components/JsonLd";
-import { buildBreadcrumbSchema, buildCollectionPageSchema, SITE_URL } from "@/lib/schema";
+import { buildCollectionPageSchema, SITE_URL } from "@/lib/schema";
 import { textTone } from "@/lib/colors";
 import { OG_BASE, ogImages } from "@/lib/og";
 import { withPageSeo } from "@/lib/page-seo";
 import newGuides from "@/lib/guide-index.generated.json";
 
+// No BreadcrumbList here: the visible <Breadcrumbs> row below already emits it.
 const GUIDES_PAGE_SCHEMA = [
-  buildBreadcrumbSchema([
-    { name: "Home", url: SITE_URL },
-    { name: "Resources", url: `${SITE_URL}/resources` },
-    { name: "Guides", url: `${SITE_URL}/resources/guides` },
-  ]),
   buildCollectionPageSchema({
     name: "Free B2B Growth Guides",
     description: "Free step-by-step guides on AI agents, Claude skills, and outbound systems for B2B founders.",

@@ -5,7 +5,7 @@ import FadeIn from "../components/FadeIn";
 import Breadcrumbs from "../components/Breadcrumbs";
 import JsonLd from "../components/JsonLd";
 import SubmitButton from "../components/SubmitButton";
-import { buildLocalBusinessSchema } from "@/lib/schema";
+import { buildContactPageSchema } from "@/lib/schema";
 import { LeadSourceField } from "../components/LeadSource";
 import { OG_BASE, ogImages } from "@/lib/og";
 import { withPageSeo } from "@/lib/page-seo";
@@ -46,7 +46,13 @@ const CONTACT_CARDS = copy.cards;
 export default function ContactUs() {
   return (
     <InnerLayout>
-      <JsonLd data={buildLocalBusinessSchema("https://www.myntmore.com/contact-us")} />
+      <JsonLd
+        data={buildContactPageSchema({
+          name: "Contact Myntmore | Book a Free B2B GTM Audit",
+          description: "Book a 30-minute strategy call or email the team. Myntmore audits your outreach, maps your ICP and replies within 24 hours.",
+          url: "https://www.myntmore.com/contact-us",
+        })}
+      />
       <section className="pt-32 pb-16 px-4" style={{ backgroundColor: "#F8F6F2" }}>
         <div className="max-w-4xl mx-auto text-center">
           <Breadcrumbs items={[{ label: "Contact", href: "/contact-us" }]} className="justify-center" />

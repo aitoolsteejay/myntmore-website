@@ -8,7 +8,7 @@ import JsonLd from "./components/JsonLd";
 import EventPopup from "./components/EventPopup";
 import ReelWidget from "./components/ReelWidget";
 import { LeadSourceCapture } from "./components/LeadSource";
-import { organizationSchema } from "@/lib/schema";
+import { siteGraphSchema } from "@/lib/schema";
 import { OG_BASE } from "@/lib/og";
 import "./globals.css";
 
@@ -100,7 +100,7 @@ export default function RootLayout({
           }}
         />
         <link rel="preconnect" href="https://www.googletagmanager.com" />
-        <JsonLd data={organizationSchema} />
+        <JsonLd data={siteGraphSchema} />
       </head>
       <body className="bg-background text-white antialiased">
         <a href="#main-content" className="skip-link">

@@ -56,7 +56,7 @@ import AskYourAI from "./components/AskYourAI";
 import CTABanner from "./components/CTABanner";
 import Footer from "./components/Footer";
 import JsonLd from "./components/JsonLd";
-import { buildFaqSchema, buildWebsiteSchema, buildLocalBusinessSchema } from "@/lib/schema";
+import { buildFaqSchema } from "@/lib/schema";
 import { FAQ_ITEMS } from "@/lib/faq-data";
 import { withPageSeo } from "@/lib/page-seo";
 
@@ -71,8 +71,6 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-background overflow-x-hidden">
       <JsonLd data={buildFaqSchema(FAQ_ITEMS)} />
-      <JsonLd data={buildWebsiteSchema()} />
-      <JsonLd data={buildLocalBusinessSchema()} />
       <Navbar />
       {/* Header and footer sit outside <main> (as in InnerLayout) so the
           skip link lands past the navigation. */}

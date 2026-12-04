@@ -7,7 +7,7 @@ import JsonLd from "@/app/components/JsonLd";
 import ArticleMeta from "@/app/components/ArticleMeta";
 import Faq from "@/app/lp/Faq";
 import Underline from "@/app/resources/guides/how-to-set-up-vibe-prospecting/Underline";
-import { buildArticleSchema, buildHowToSchema } from "@/lib/schema";
+import { buildArticleSchema, buildFaqSchema, buildHowToSchema } from "@/lib/schema";
 import { textTone } from "@/lib/colors";
 import { pageFaqs } from "@/lib/page-faqs";
 
@@ -46,11 +46,12 @@ export default function SetupGuide({ data: d, articleSchema }: { data: SetupGuid
     <InnerLayout>
       <JsonLd data={articleSchema} />
       <JsonLd data={howTo} />
+      {faqs.length > 0 && <JsonLd data={buildFaqSchema(faqs)} />}
 
       <section className="relative pt-32 pb-16 px-4 overflow-hidden" style={{ backgroundColor: "#F8F6F2" }}>
         <div aria-hidden="true" style={{ position: "absolute", top: "-160px", left: "-180px", width: 680, height: 680, borderRadius: "50%", background: "radial-gradient(circle,rgba(234,88,12,0.16),rgba(234,88,12,0.05) 42%,transparent 70%)", pointerEvents: "none" }} />
         <div className="relative z-10 max-w-4xl mx-auto">
-          <Breadcrumbs items={[{ label: "Resources", href: "/resources" }, { label: "Guides", href: "/resources/guides" }]} />
+          <Breadcrumbs items={[{ label: "Resources", href: "/resources" }, { label: "Guides", href: "/resources/guides" }, { label: `${d.h1Lead} ${d.h1Underlined}`, href: `/resources/guides/${d.slug}` }]} />
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border mb-6 hero-fade" style={{ borderColor: "rgba(234,88,12,0.3)", backgroundColor: "rgba(234,88,12,0.08)" }}>
             <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ backgroundColor: ACCENT }} />
             <span className="text-xs font-bold uppercase tracking-[0.15em]" style={{ color: textTone(ACCENT) }}>{d.badge}</span>

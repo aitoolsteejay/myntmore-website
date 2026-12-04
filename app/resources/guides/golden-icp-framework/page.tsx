@@ -100,7 +100,7 @@ export default function GoldenICPFrameworkGuide() {
         <div aria-hidden="true" style={{ position: "absolute", top: "-160px", left: "-180px", width: 680, height: 680, borderRadius: "50%", background: "radial-gradient(circle,rgba(245,183,49,0.24),rgba(245,183,49,0.07) 42%,transparent 70%)", filter: "blur(55px)" }} />
         <div aria-hidden="true" style={{ position: "absolute", top: "-120px", right: "-180px", width: 620, height: 620, borderRadius: "50%", background: "radial-gradient(circle,rgba(16,185,129,0.19),rgba(16,185,129,0.06) 42%,transparent 70%)", filter: "blur(55px)" }} />
         <div className="relative z-10 max-w-4xl mx-auto">
-          <Breadcrumbs items={[{ label: copy.s01.t28, href: "/resources" }, { label: copy.s01.t29, href: "/resources/guides" }]} />
+          <Breadcrumbs items={[{ label: copy.s01.t28, href: "/resources" }, { label: copy.s01.t29, href: "/resources/guides" }, { label: "The Golden ICP Framework for B2B Outbound", href: "/resources/guides/golden-icp-framework" }]} />
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border mb-6 hero-fade" style={{ borderColor: "rgba(217,119,6,0.3)", backgroundColor: "rgba(245,183,49,0.09)" }}>
             <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ backgroundColor: "#D97706" }} />
             <span className="text-xs font-bold uppercase tracking-[0.15em]" style={{ color: "#A14A08" }}>{copy.s01.t30}</span>

@@ -4,18 +4,13 @@ import InnerLayout from "../../components/InnerLayout";
 import Breadcrumbs from "../../components/Breadcrumbs";
 import FadeIn from "../../components/FadeIn";
 import JsonLd from "../../components/JsonLd";
-import { buildBreadcrumbSchema, buildCollectionPageSchema, SITE_URL } from "@/lib/schema";
+import { buildCollectionPageSchema, SITE_URL } from "@/lib/schema";
 import { textTone } from "@/lib/colors";
 import generatedTerms from "@/lib/glossary-index.generated.json";
 import { OG_BASE, ogImages } from "@/lib/og";
 import { withPageSeo } from "@/lib/page-seo";
 
 const GLOSSARY_PAGE_SCHEMA = [
-  buildBreadcrumbSchema([
-    { name: "Home", url: SITE_URL },
-    { name: "Resources", url: `${SITE_URL}/resources` },
-    { name: "Glossary", url: `${SITE_URL}/resources/glossary` },
-  ]),
   buildCollectionPageSchema({
     name: "B2B Outbound Glossary",
     description: "Plain-English definitions of terms and frameworks behind Myntmore's outbound systems.",

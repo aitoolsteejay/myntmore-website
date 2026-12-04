@@ -3,7 +3,7 @@ import InnerLayout from "../components/InnerLayout";
 import FadeIn from "../components/FadeIn";
 import Breadcrumbs from "../components/Breadcrumbs";
 import JsonLd from "../components/JsonLd";
-import { buildBreadcrumbSchema, buildServiceSchema, SITE_URL } from "@/lib/schema";
+import { buildServiceSchema, SITE_URL } from "@/lib/schema";
 import { OG_BASE, ogImages } from "@/lib/og";
 import { withPageSeo } from "@/lib/page-seo";
 import pageCopy from "@/content/page-copy/oneOnOneConsultation.json";
@@ -12,10 +12,6 @@ import pageCopy from "@/content/page-copy/oneOnOneConsultation.json";
 const copy = pageCopy;
 
 const CONSULTATION_SCHEMA = [
-  buildBreadcrumbSchema([
-    { name: "Home", url: SITE_URL },
-    { name: "1-on-1 Consultation", url: `${SITE_URL}/1-on-1-consultation` },
-  ]),
   buildServiceSchema({
     name: "1-on-1 B2B Growth Consultation & Free GTM Audit",
     description: "Free 30-minute growth consultation and outbound audit with Tejas Jhaveri. Review outbound messaging, deliverability, and ICP mapping.",

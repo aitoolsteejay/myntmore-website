@@ -3,6 +3,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Faq from "@/app/lp/Faq";
+import Breadcrumbs from "@/app/components/Breadcrumbs";
+import JsonLd from "@/app/components/JsonLd";
+import { buildFaqSchema } from "@/lib/schema";
 import FadeIn from "@/app/components/FadeIn";
 import StatTicker from "@/app/components/StatTicker";
 import InnerLayout from "@/app/components/InnerLayout";
@@ -622,6 +625,7 @@ export default function EducationGuideClient() {
         <span className="lp-float-icon lp-pop-in hidden sm:block text-3xl" aria-hidden="true" style={{ top: "32%", right: "7%", animationDelay: "0.9s", ["--lp-rot" as any]: "10deg" }}>💡</span>
         <span className="lp-float-icon lp-pop-in hidden sm:block text-2xl" aria-hidden="true" style={{ top: "64%", right: "10%", animationDelay: "2.2s", ["--lp-rot" as any]: "-6deg" }}>📚</span>
         <div className="relative z-10 mx-auto max-w-4xl text-center">
+          <Breadcrumbs items={[{ label: "Resources", href: "/resources" }, { label: "Guides", href: "/resources/guides" }, { label: "AI Quick-Start Guide", href: "/resources/guides/education-guide" }]} />
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border px-4 py-1.5 hero-fade" style={{ borderColor: "rgba(245,183,49,0.35)", backgroundColor: "rgba(245,183,49,0.07)" }}>
             <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: "#F5B731", animation: "lp-radar-ping 2.4s cubic-bezier(0.22,1,0.36,1) infinite" }} aria-hidden="true" />
             <span className="text-xs font-bold uppercase tracking-widest" style={{ color: "#A14A08" }}>{copy.EducationGuideClient_s01.t270}</span>
@@ -734,6 +738,7 @@ export default function EducationGuideClient() {
       </section>
 
       {/* ─── About this guide (accordion) ─────────────────────── */}
+      <JsonLd data={buildFaqSchema(ABOUT_FAQ.map((f) => ({ question: f.q, answer: f.a })))} />
       <Faq badge="Good to know" title={copy.EducationGuideClient_s03.t06} items={ABOUT_FAQ} />
     </div>
     </InnerLayout>
