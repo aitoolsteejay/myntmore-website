@@ -8,6 +8,7 @@ import RegisterButton from "@/components/events/RegisterButton";
 import RegistrationModal from "@/components/events/RegistrationModal";
 import { buildEventSchema, SITE_URL } from "@/lib/schema";
 import { textTone } from "@/lib/colors";
+import { jakarta } from "@/app/fonts/jakarta";
 import { eventBySlug, isUpcoming, type EventItem } from "@/lib/events-data";
 
 // One template for every event detail page (/events/<slug>). The text comes from content/events/<slug>.json,
@@ -60,7 +61,7 @@ const SectionHead = ({ n, label, children }: { n: string; label: string; childre
       <span className="w-8 h-8 rounded-lg flex items-center justify-center text-[11px] font-black text-white" style={{ background: BADGE }}>{n}</span>
       <span className="text-[11px] font-bold uppercase tracking-[0.16em]" style={{ color: "#6B6480" }}>{label}</span>
     </p>
-    <h2 className="text-3xl sm:text-4xl font-black leading-tight" style={{ color: "#0a0a0a" }}>{children}</h2>
+    <h2 className="text-3xl sm:text-4xl font-extrabold leading-tight" style={{ color: "#0a0a0a" }}>{children}</h2>
   </div>
 );
 
@@ -115,6 +116,7 @@ export default function EventPage({ slug }: { slug: string }) {
 
   return (
     <InnerLayout>
+      <div className={`${jakarta.variable} font-[family-name:var(--font-jakarta)] [word-spacing:0.08em] [&_h2]:tracking-[-0.01em]`}>
       <JsonLd data={schema} />
       {embed && <RegistrationModal e={e} />}
 
@@ -139,23 +141,25 @@ export default function EventPage({ slug }: { slug: string }) {
           {/* The banner already carries the title; the h1 stays for search engines and screen readers. */}
           <h1 className="sr-only">{e.title}</h1>
 
-          {/* Date, time, countdown and place in one strip. */}
-          <div className={`grid gap-px rounded-2xl border overflow-hidden ${upcoming ? "sm:grid-cols-2 lg:grid-cols-[1.15fr_0.95fr_1.3fr_1.5fr]" : "sm:grid-cols-[1.15fr_0.95fr_1.5fr]"}`} style={{ backgroundColor: rgba(e.accent, 0.35), borderColor: rgba(e.accent, 0.35) }}>
+          {/* Date, time, countdown and place in one card that has to stand out. */}
+          <div className={`grid gap-px rounded-3xl border overflow-hidden shadow-[0_18px_50px_-18px_rgba(120,80,10,0.35)] ${upcoming ? "sm:grid-cols-2 lg:grid-cols-[1.1fr_0.95fr_1.3fr_1.45fr]" : "sm:grid-cols-[1.1fr_0.95fr_1.45fr]"}`} style={{ backgroundColor: rgba(e.accent, 0.4), borderColor: rgba(e.accent, 0.55), borderWidth: 2 }}>
             {[
               { label: "Date", value: fullDate(e.isoDate), icon: "M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" },
               { label: "Time", value: timeRange(e.time), icon: "M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" },
               ...(upcoming ? [{ label: "Starts in", value: null, icon: "M13 10V3L4 14h7v7l9-11h-7z" }] : []),
               { label: "Where", value: e.whereText || e.format, icon: "M15 10l4.55-2.28A1 1 0 0121 8.62v6.76a1 1 0 01-1.45.9L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" },
             ].map((r) => (
-              <div key={r.label} className="px-5 py-4" style={{ backgroundColor: "#FAF3E1" }}>
-                <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] mb-1.5" style={{ color: tone }}>
-                  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d={r.icon} /></svg>
-                  {r.label}
+              <div key={r.label} className="px-5 py-5 bg-white">
+                <p className="flex items-center gap-2.5 mb-3">
+                  <span className="w-8 h-8 rounded-xl flex items-center justify-center shrink-0" style={{ backgroundColor: e.accent, color: "#0a0a0a" }}>
+                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2} aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d={r.icon} /></svg>
+                  </span>
+                  <span className="text-xs font-bold uppercase tracking-[0.14em]" style={{ color: "#8A5A00" }}>{r.label}</span>
                 </p>
                 {r.value === null ? (
                   <Countdown startIso={e.isoStartDateTime} endIso={e.isoEndDateTime} variant="light" mid />
                 ) : (
-                  <p className="text-sm sm:text-[15px] font-medium leading-snug" style={{ color: "#1f1f1f" }}>{r.value}</p>
+                  <p className={`font-bold leading-snug ${r.label === "Where" ? "text-[15px]" : "text-lg"}`} style={{ color: "#0a0a0a" }}>{r.value}</p>
                 )}
               </div>
             ))}
@@ -166,13 +170,17 @@ export default function EventPage({ slug }: { slug: string }) {
         </div>
       </section>
 
-      <section className="py-14 px-4 border-t" style={{ borderColor: "#E8E2D9", backgroundColor: "#ffffff" }}>
-        <div className="max-w-4xl mx-auto">
-          {/* A blank line in the description starts a new paragraph. */}
-          <div className="space-y-4">
-            {paragraphs(e.longDescription).map((para) => (
-              <p key={para} className="text-base sm:text-lg leading-relaxed" style={{ color: "#52525B" }}>{para}</p>
-            ))}
+      <section className="py-16 px-4 border-t" style={{ borderColor: "#E8E2D9", backgroundColor: "#ffffff" }}>
+        <div className="max-w-5xl mx-auto">
+          {/* A blank line in the description starts a new paragraph; the first one is the lead. */}
+          <div className="max-w-3xl space-y-5">
+            {paragraphs(e.longDescription).map((para, i) =>
+              i === 0 ? (
+                <p key={para} className="text-xl sm:text-[22px] font-semibold leading-snug pl-5 border-l-4" style={{ color: "#1F1B3D", borderColor: e.accent }}>{para}</p>
+              ) : (
+                <p key={para} className="text-[17px] sm:text-lg font-medium leading-8" style={{ color: "#3A3548" }}>{para}</p>
+              )
+            )}
           </div>
         </div>
       </section>
@@ -235,13 +243,13 @@ export default function EventPage({ slug }: { slug: string }) {
               {e.audience.map((line, i) => {
                 const [who, ...rest] = line.split(": ");
                 return (
-                  <li key={line} className="w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.7rem)] rounded-2xl p-6 border bg-white shadow-sm" style={{ borderColor: "#ECE6F5" }}>
-                    <span className="w-10 h-10 rounded-xl flex items-center justify-center mb-4" style={{ backgroundColor: PASTELS[(i + 2) % PASTELS.length] }}>
+                  <li key={line} className="w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.7rem)] rounded-2xl p-6 border border-white/80 shadow-sm" style={{ backgroundColor: PASTELS[i % PASTELS.length] }}>
+                    <span className="w-10 h-10 rounded-xl bg-white/80 flex items-center justify-center mb-4">
                       <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="#1F1B3D" strokeWidth={2.5} aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
                     </span>
                     {rest.length ? (
                       <>
-                        <p className="text-[11px] font-bold uppercase tracking-[0.16em] mb-1.5" style={{ color: "#6B6480" }}>{who}</p>
+                        <p className="text-xs font-bold uppercase tracking-[0.14em] mb-1.5" style={{ color: "#4B4466" }}>{who}</p>
                         <p className="text-[15px] font-semibold leading-snug" style={{ color: "#1F1B3D" }}>{rest.join(": ")}</p>
                       </>
                     ) : (
@@ -296,6 +304,7 @@ export default function EventPage({ slug }: { slug: string }) {
       <section className="py-10 px-4 border-t text-center" style={{ borderColor: "#E8E2D9" }}>
         <Link href="/events" className="text-sm font-bold" style={{ color: tone }}>&larr; Back to all events</Link>
       </section>
+      </div>
     </InnerLayout>
   );
 }
