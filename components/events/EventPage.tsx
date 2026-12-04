@@ -244,12 +244,9 @@ export default function EventPage({ slug }: { slug: string }) {
                 const [who, ...rest] = line.split(": ");
                 return (
                   <li key={line} className="w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.7rem)] rounded-2xl p-6 border border-white/80 shadow-sm" style={{ backgroundColor: PASTELS[i % PASTELS.length] }}>
-                    <span className="w-10 h-10 rounded-xl bg-white/80 flex items-center justify-center mb-4">
-                      <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="#1F1B3D" strokeWidth={2.5} aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
-                    </span>
                     {rest.length ? (
                       <>
-                        <p className="text-xs font-bold uppercase tracking-[0.14em] mb-1.5" style={{ color: "#4B4466" }}>{who}</p>
+                        <p className="text-xl font-extrabold mb-2" style={{ color: "#0a0a0a" }}>{who}</p>
                         <p className="text-[15px] font-semibold leading-snug" style={{ color: "#1F1B3D" }}>{rest.join(": ")}</p>
                       </>
                     ) : (
