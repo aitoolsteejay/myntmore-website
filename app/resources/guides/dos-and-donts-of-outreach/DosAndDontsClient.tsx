@@ -34,7 +34,7 @@ import FadeIn from "@/app/components/FadeIn";
 import JsonLd from "@/app/components/JsonLd";
 import AskYourAI from "@/app/components/AskYourAI";
 import NewsletterForm from "@/app/components/NewsletterForm";
-import { buildArticleSchema, SITE_URL } from "@/lib/schema";
+import { buildArticleSchema, FOUNDER_ID, SITE_URL } from "@/lib/schema";
 import { textTone } from "@/lib/colors";
 import pageCopy from "@/content/page-copy/guideDosAndDontsOfOutreach.json";
 
@@ -77,6 +77,21 @@ const ARTICLE_SCHEMA = buildArticleSchema({
   datePublished: "2026-09-18T12:00:00+05:30",
   dateModified: "2026-09-18T12:00:00+05:30",
 });
+
+// VideoObject for the embedded Loom walkthrough. Title, description, thumbnail, duration (203s) and
+// upload date are Loom's own metadata for this video (loom.com oEmbed), not invented values.
+const VIDEO_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  name: "AI Agents Powered B2B Lead Generation",
+  description:
+    "A walkthrough of how Myntmore built a B2B AI lead generation agent for LinkedIn: it learns your ideal customer profile, gathers and enriches data from LinkedIn Sales Navigator, scores companies, and sends connection requests with personalized notes, including voice notes.",
+  thumbnailUrl: "https://cdn.loom.com/sessions/thumbnails/143c7b6ae41242bbbad797539987d214-4880493f39c3a2f0.gif",
+  uploadDate: "2025-08-06T11:20:37Z",
+  duration: "PT3M23S",
+  embedUrl: "https://www.loom.com/embed/143c7b6ae41242bbbad797539987d214",
+  author: { "@id": FOUNDER_ID },
+};
 
 const AI_RESOURCES = [PAGE_URL, `${SITE_URL}/services/linkedin-outreach`, `${SITE_URL}/services/cold-email`];
 
@@ -803,6 +818,7 @@ export default function DosAndDontsClient() {
   return (
     <InnerLayout>
       <JsonLd data={ARTICLE_SCHEMA} />
+      <JsonLd data={VIDEO_SCHEMA} />
       <ReadingProgress />
 
       {/* Hero */}
