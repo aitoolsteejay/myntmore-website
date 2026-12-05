@@ -64,14 +64,17 @@ function timeRange(time: string) {
   return `${a}${ap === bp ? "" : ` ${ap}`} to ${b} ${bp}${rest}`;
 }
 
-const SectionHead = ({ n, label, children }: { n: string; label: string; children: React.ReactNode }) => (
+const SectionHead = ({ n, label, children, note }: { n: string; label: string; children: React.ReactNode; note?: React.ReactNode }) => (
   <FadeIn className="mb-9">
-    <p className="inline-flex items-center gap-2.5 mb-4">
+    <p className="flex w-fit items-center gap-2.5 mb-4">
       <span className="w-8 h-8 rounded-lg flex items-center justify-center text-[11px] font-black text-white" style={{ background: BADGE }}>{n}</span>
       <span className="text-[11px] font-bold uppercase tracking-[0.16em]" style={{ color: "#6B6480" }}>{label}</span>
     </p>
-    <h2 className="text-3xl sm:text-4xl font-black leading-tight" style={{ color: "#0a0a0a" }}>{children}</h2>
-    <Squiggle />
+    <div className="relative inline-block">
+      <h2 className="text-3xl sm:text-4xl font-black leading-tight" style={{ color: "#0a0a0a" }}>{children}</h2>
+      {note}
+    </div>
+    <div><Squiggle /></div>
   </FadeIn>
 );
 
@@ -261,8 +264,7 @@ export default function EventPage({ slug }: { slug: string }) {
         {e.videos.length > 0 && (
           <section className="relative py-16 px-4" style={{ background: WASH }}>
             <div className="relative max-w-5xl mx-auto">
-              <Note text="tap a reel to watch" className="right-6 top-2" delay={0.4} arrow="down-left" />
-              <SectionHead n={nVideos} label="See Tejas in action">{e.videosHeading || "Watch in action"}</SectionHead>
+              <SectionHead n={nVideos} label="See Tejas in action" note={<Note text="tap a reel to watch" className="left-full ml-8 -top-3" delay={0.4} arrow="down-left" />}>{e.videosHeading || "Watch in action"}</SectionHead>
               {e.videosSubheading && <p className="text-base -mt-5 mb-8" style={{ color: "#52525B" }}>{e.videosSubheading}</p>}
               <div className="grid gap-6 sm:grid-cols-3 justify-items-center">
                 {e.videos.map((v, i) => (

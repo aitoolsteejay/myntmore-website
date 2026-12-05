@@ -115,7 +115,12 @@ function WelcomeVideo({ src, poster, onFinish }: { src: string; poster: string; 
   }, []);
 
   return (
-    <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black" role="dialog" aria-modal="true" aria-label="Welcome video">
+    <div className="fixed inset-0 z-[80] flex items-center justify-center p-2 sm:p-4" role="dialog" aria-modal="true" aria-label="Welcome video">
+      <div className="fixed inset-0 bg-black/60 backdrop-blur-[2px]" aria-hidden="true" />
+      <div
+        className="relative overflow-hidden rounded-2xl border shadow-lg bg-black"
+        style={{ borderColor: "#E8E2D9", aspectRatio: "9 / 16", width: "min(calc(100vw - 16px), calc(min(88dvh, 720px) * 9 / 16))" }}
+      >
       <video
         ref={ref}
         src={src}
@@ -133,7 +138,7 @@ function WelcomeVideo({ src, poster, onFinish }: { src: string; poster: string; 
           setProgress(1);
           setEnded(true);
         }}
-        className="h-full w-full max-w-[min(100vw,calc(100dvh*9/16))] object-contain"
+        className="h-full w-full object-cover"
       />
 
       {/* A thin gold bar shows how far through the video is. */}
@@ -190,5 +195,6 @@ function WelcomeVideo({ src, poster, onFinish }: { src: string; poster: string; 
         </button>
       )}
     </div>
+      </div>
   );
 }
