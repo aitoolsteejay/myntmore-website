@@ -6,6 +6,8 @@ const REDIRECTS = [
   // 307 (temporary) regardless of intent, telling search engines and
   // caches these moves aren't permanent when they are.
   { source: "/founder-meeting", destination: "/book-a-call", permanent: true },
+  // First URL of the Enwil email booking page, before it moved under /calendar.
+  { source: "/enwil/email", destination: "/calendar/enwil-email", permanent: true },
   { source: "/about", destination: "/about-us", permanent: true },
   { source: "/contact", destination: "/contact-us", permanent: true },
   // Old booking thank-you page; bookings now share /thank-you (booking variant via ?booked=1).
