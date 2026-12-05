@@ -9,7 +9,7 @@
   "startTime": "12:00",
   "endTime": "13:00",
   "cardDescription": "How B2B companies use cold email and LinkedIn to build a predictable pipeline. One hour, the exact setup, messages and live campaigns behind 200+ meetings a month.",
-  "description": "We book 200+ meetings a month through cold email and LinkedIn. People ask us HOW all the time, so for ONE HOUR, we're going to show you EVERYTHING!\n\nNot the theory. The actual setup we use, the messages that get replies, the experiments that worked (and a few weird ones that worked even better), and the numbers behind all of it. We'll even open up our live campaigns so you can see exactly what's going on inside them.\n\nIf you're a founder, CXO, or lead sales or marketing, this is the stuff that turns outbound into a channel you can plan around. You'll walk away with a framework your team can start using on Monday, plus a free resource we've put together for everyone who joins. Seats are limited, so grab yours before they're gone.",
+  "description": "Our outbound playbook, opened up live.\nCold email and LinkedIn are how we fill calendars. For one hour, you see exactly how it runs.\n\nNot the theory. The actual setup we use, the messages that get replies, the experiments that worked (and a few weird ones that worked even better), and the numbers behind all of it. We'll even open up our live campaigns so you can see exactly what's going on inside them.\n\nIf you're a founder, CXO, or lead sales or marketing, this is the stuff that turns outbound into a channel you can plan around. You'll walk away with a framework your team can start using on Monday, plus a free resource we've put together for everyone who joins. Seats are limited, so grab yours before they're gone.",
   "topics": [
     "Book 200+ meetings a month by combining cold email and LinkedIn",
     "Set up and scale outreach safely across inboxes, accounts and markets",
@@ -37,14 +37,14 @@
   "topicsHeading": "Here's what you're getting out of this!",
   "audienceHeading": "Is this for you? Probably!",
   "audience": [
-    "Founders: Fill your pipeline without waiting on referrals",
-    "CXOs: Make growth predictable, without adding headcount",
-    "Enterprises: Give your teams an outbound system that scales",
+    "Founders: Stop being your own SDR. Fill your calendar without chasing referrals.",
+    "CXOs: See how outbound becomes a channel you can budget, track and trust.",
+    "Enterprises: Scale outreach across accounts and regions without burning your domains or your brand.",
     "Marketers: Turn campaigns into booked meetings",
     "Freshers & students: Learn the outreach skill every sales and growth team wants"
   ],
   "giveawayHeading": "Attend live, unlock a surprise!",
-  "giveawayText": "Join us live and take home a free interactive GTM playbook. The details are a surprise, but it's built to get you more replies, faster!",
+  "giveawayText": "Join us live and take home a free interactive GTM playbook. The details are a surprise, but it's built to help you fill your calendar the way we fill ours, every single month!",
   "videosHeading": "Watch Tejas in action",
   "videosSubheading": "Three short videos of Tejas. Tap one to watch it on Instagram.",
   "videos": [
@@ -67,5 +67,7 @@
       "image": "/events/tejas-reel-3.jpg"
     }
   ],
-  "whereText": "Live online. Register to get your joining link and add the event to your calendar in one click."
+  "whereText": "Live online. Register to get your joining link by email.",
+  "afterRegisterVideo": "/events/gtm-welcome.mp4",
+  "afterRegisterVideoPoster": "/events/gtm-welcome-poster.jpg"
 }

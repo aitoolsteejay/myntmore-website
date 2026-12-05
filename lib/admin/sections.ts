@@ -128,7 +128,7 @@ const TYPE_SECTIONS: Record<string, Rule[]> = {
     { title: "Description", match: ["cardDescription", "description", "whereText", "topics*"] },
     { title: "Who it's for, giveaway and videos", match: ["audience*", "giveaway*", "videos*"] },
     { title: "Banner and speaker", match: ["bannerImage", "speaker*"] },
-    { title: "Registration and pop-up", match: ["registrationUrl", "embedUrl", "recordingUrl", "showPopup", "popupMessage", "popupUrl"] },
+    { title: "Registration and pop-up", match: ["registrationUrl", "embedUrl", "afterRegisterVideo*", "recordingUrl", "showPopup", "popupMessage", "popupUrl"] },
   ],
   resourceGuides: [
     { title: "Top of the guide", match: ["title", "tag", "accent", "readTime", "excerpt", "intro"] },

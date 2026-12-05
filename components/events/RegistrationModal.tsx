@@ -1,15 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import RegistrationEmbed from "@/components/events/RegistrationEmbed";
-import AddToCalendar from "@/components/events/AddToCalendar";
 import type { EventItem } from "@/lib/events-data";
 
 export const OPEN_REGISTRATION = "myntmore:open-registration";
 
 // One per event page. Any "Register now" button (RegisterButton, the navbar) opens it by dispatching OPEN_REGISTRATION.
-// It shows the Zoho registration form in a window on the same page; after a registration it shows a thank-you with
-// the one "Add to Google Calendar" button.
+// It shows the Zoho registration form in a window on the same page. Once a registration goes through, the event's
+// welcome video (if it has one) plays full screen; its close button appears only when the video has finished, and
+// closing it returns to the event page.
 export default function RegistrationModal({ e }: { e: EventItem }) {
   const [open, setOpen] = useState(false);
   const [registered, setRegistered] = useState(false);
@@ -18,16 +18,17 @@ export default function RegistrationModal({ e }: { e: EventItem }) {
   const [embedKey, setEmbedKey] = useState(0);
 
   useEffect(() => {
-    const arm = () => setArmed(true);
-    const t = window.setTimeout(arm, 600);
+    const t = window.setTimeout(() => setArmed(true), 600);
     return () => window.clearTimeout(t);
   }, []);
 
   useEffect(() => {
     const onOpen = () => {
       // After a finished registration the frame sits on Zoho's last page, so start a fresh form.
-      if (registered) setEmbedKey((k) => k + 1);
-      setRegistered(false);
+      if (registered) {
+        setEmbedKey((k) => k + 1);
+        setRegistered(false);
+      }
       setArmed(true);
       setOpen(true);
     };
@@ -35,9 +36,10 @@ export default function RegistrationModal({ e }: { e: EventItem }) {
     return () => window.removeEventListener(OPEN_REGISTRATION, onOpen);
   }, [registered]);
 
+  // Escape closes the form, not the video (which has to be watched to the end).
   useEffect(() => {
     if (!open) return;
-    const onKey = (ev: KeyboardEvent) => ev.key === "Escape" && setOpen(false);
+    const onKey = (ev: KeyboardEvent) => ev.key === "Escape" && !registered && setOpen(false);
     document.addEventListener("keydown", onKey);
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -45,49 +47,148 @@ export default function RegistrationModal({ e }: { e: EventItem }) {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = prev;
     };
-  }, [open]);
+  }, [open, registered]);
+
+  const finish = useCallback(() => {
+    setOpen(false);
+  }, []);
 
   if (!armed) return null;
 
+  const video = e.afterRegisterVideo;
+  const showVideo = open && registered && Boolean(video);
+
   return (
-    <div className={`fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-4 overflow-y-auto ${open ? "" : "invisible pointer-events-none"}`} aria-hidden={!open}
- role="dialog" aria-modal="true" aria-label="Register for the webinar">
-      <div className="fixed inset-0 bg-black/60 backdrop-blur-[2px]" onClick={() => setOpen(false)} aria-hidden="true" />
-      <div className="relative w-fit max-w-full my-auto">
+    <>
+      <div
+        className={`fixed inset-0 z-[70] flex items-center justify-center p-2 sm:p-4 overflow-y-auto ${open && !showVideo ? "" : "invisible pointer-events-none"}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Register for the webinar"
+        aria-hidden={!open || showVideo}
+      >
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-[2px]" onClick={() => setOpen(false)} aria-hidden="true" />
+        <div className="relative w-fit max-w-full my-auto">
+          <button
+            type="button"
+            onClick={() => setOpen(false)}
+            aria-label="Close"
+            className="absolute top-1.5 right-1.5 sm:-top-3 sm:-right-3 z-30 w-9 h-9 flex items-center justify-center rounded-full shadow-lg"
+            style={{ backgroundColor: "#0a0a0a", color: "#ffffff" }}
+          >
+            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+          <RegistrationEmbed key={embedKey} src={e.embedUrl} title="Register for the webinar" open={open} onDone={() => (video ? setRegistered(true) : setOpen(false))} maxScale={1.75} />
+        </div>
+      </div>
+
+      {/* Starts fetching the video while the form is being filled in, so it plays at once afterwards. */}
+      {open && !registered && video && <video src={video} preload="auto" muted playsInline className="hidden" aria-hidden="true" />}
+
+      {showVideo && <WelcomeVideo src={video} poster={e.afterRegisterVideoPoster} onFinish={finish} />}
+    </>
+  );
+}
+
+// The full-screen video. It starts by itself; if the browser refuses sound without a tap it starts muted with an
+// "unmute" button, and if it refuses to start at all a play button is shown. The close button appears only once the
+// video has ended.
+function WelcomeVideo({ src, poster, onFinish }: { src: string; poster: string; onFinish: () => void }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [ended, setEnded] = useState(false);
+  const [muted, setMuted] = useState(false);
+  const [needsTap, setNeedsTap] = useState(false);
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    v.muted = false;
+    v.play().catch(() => {
+      // Sound not allowed without a tap: try muted, then fall back to a play button.
+      v.muted = true;
+      setMuted(true);
+      v.play().catch(() => setNeedsTap(true));
+    });
+  }, []);
+
+  return (
+    <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black" role="dialog" aria-modal="true" aria-label="Welcome video">
+      <video
+        ref={ref}
+        src={src}
+        poster={poster || undefined}
+        playsInline
+        preload="auto"
+        controlsList="nodownload noplaybackrate"
+        disablePictureInPicture
+        onContextMenu={(ev) => ev.preventDefault()}
+        onTimeUpdate={(ev) => {
+          const v = ev.currentTarget;
+          if (v.duration) setProgress(v.currentTime / v.duration);
+        }}
+        onEnded={() => {
+          setProgress(1);
+          setEnded(true);
+        }}
+        className="h-full w-full max-w-[min(100vw,calc(100dvh*9/16))] object-contain"
+      />
+
+      {/* A thin gold bar shows how far through the video is. */}
+      <div className="absolute inset-x-0 top-0 h-1 bg-white/15" aria-hidden="true">
+        <div className="h-full" style={{ width: `${progress * 100}%`, backgroundColor: "#F5B731", transition: "width 0.25s linear" }} />
+      </div>
+
+      {muted && !ended && !needsTap && (
         <button
           type="button"
-          onClick={() => setOpen(false)}
-          aria-label="Close"
-          className="absolute -top-3 -right-3 z-30 w-9 h-9 flex items-center justify-center rounded-full shadow-lg"
-          style={{ backgroundColor: "#0a0a0a", color: "#ffffff" }}
+          onClick={() => {
+            const v = ref.current;
+            if (v) v.muted = false;
+            setMuted(false);
+          }}
+          className="absolute bottom-6 left-1/2 -translate-x-1/2 px-5 py-3 rounded-full text-sm font-bold shadow-lg"
+          style={{ backgroundColor: "#F5B731", color: "#0a0a0a" }}
         >
-          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} aria-hidden="true">
+          Tap to turn the sound on
+        </button>
+      )}
+
+      {needsTap && !ended && (
+        <button
+          type="button"
+          aria-label="Play the video"
+          onClick={() => {
+            const v = ref.current;
+            if (!v) return;
+            v.muted = false;
+            setMuted(false);
+            setNeedsTap(false);
+            v.play().catch(() => setNeedsTap(true));
+          }}
+          className="absolute inset-0 flex items-center justify-center bg-black/40"
+        >
+          <span className="w-20 h-20 rounded-full flex items-center justify-center" style={{ backgroundColor: "#F5B731" }}>
+            <svg className="w-9 h-9 ml-1" fill="#0a0a0a" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+          </span>
+        </button>
+      )}
+
+      {ended && (
+        <button
+          type="button"
+          onClick={onFinish}
+          aria-label="Close the video"
+          className="absolute top-4 right-4 w-11 h-11 flex items-center justify-center rounded-full shadow-lg"
+          style={{ backgroundColor: "#F5B731", color: "#0a0a0a" }}
+        >
+          <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.8} aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
-
-        {registered ? (
-          <div role="status" className="rounded-2xl bg-white border shadow-2xl px-8 py-12 text-center w-[min(94vw,560px)]" style={{ borderColor: "#E8E2D9" }}>
-            <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-5" style={{ backgroundColor: "rgba(34,197,94,0.12)", border: "2px solid rgba(34,197,94,0.35)" }}>
-              <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="#16A34A" strokeWidth={2.5} aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-              </svg>
-            </div>
-            <h2 className="text-2xl font-black mb-2" style={{ color: "#0a0a0a" }}>Thank you, you&apos;re registered!</h2>
-            <p className="text-sm mb-1" style={{ color: "#52525B" }}>We&apos;ve emailed your joining link. See you live on</p>
-            <p className="text-base font-black mb-6" style={{ color: "#0a0a0a" }}>{e.longDate} &middot; {e.time}</p>
-            <div className="flex justify-center">
-              <AddToCalendar e={e} size="md" />
-            </div>
-            <button type="button" onClick={() => setOpen(false)} className="mt-6 text-sm font-bold underline" style={{ color: "#71675E" }}>
-              Close
-            </button>
-          </div>
-        ) : null}
-        <div className={registered ? "hidden" : ""}>
-          <RegistrationEmbed key={embedKey} src={e.embedUrl} title="Register for the webinar" onDone={() => setRegistered(true)} maxScale={1.75} />
-        </div>
-      </div>
+      )}
     </div>
   );
 }

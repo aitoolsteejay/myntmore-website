@@ -33,6 +33,8 @@ export interface EventItem {
   videosSubheading: string;
   videos: { title: string; subtitle: string; url: string; image?: string }[];
   whereText: string; // the "Where" line in the date, time and place block
+  afterRegisterVideo: string; // optional: a video (e.g. /events/welcome.mp4) played full screen once a registration goes through
+  afterRegisterVideoPoster: string;
   embedUrl: string; // optional: a registration page shown inline on the event page (e.g. the Zoho Webinar page)
   bannerImage: string; // optional banner shown at the top of the event page
   speakerName: string;

@@ -66,6 +66,8 @@ for (const f of fs.readdirSync(dir).filter((f) => f.endsWith(".json")).sort()) {
     videosSubheading: d.videosSubheading || "",
     videos: d.videos ?? [],
     whereText: d.whereText || "",
+    afterRegisterVideo: d.afterRegisterVideo || "",
+    afterRegisterVideoPoster: d.afterRegisterVideoPoster || "",
     bannerImage: d.bannerImage || "",
     speakerName: d.speakerName || "",
     speakerRole: d.speakerRole || "",

@@ -726,6 +726,8 @@ export default config({
           { label: "Videos", itemLabel: (props) => props.fields.title.value }
         ),
         whereText: fields.text({ label: "\"Where\" line (e.g. Live online. Register to get your joining link.)" }),
+        afterRegisterVideo: fields.text({ label: "Video after registering (optional, e.g. /events/welcome.mp4)", description: "Plays full screen right after someone registers. The close button appears only when it has finished." }),
+        afterRegisterVideoPoster: fields.text({ label: "Poster image for that video (optional, e.g. /events/welcome-poster.jpg)" }),
         embedUrl: fields.text({ label: "Embedded registration page (optional)", description: "A registration page (e.g. the Zoho Webinar link) shown inline on the event page until the event ends. Leave empty to show only the Register button." }),
         bannerImage: fields.text({ label: "Banner image (optional, e.g. /events/my-banner.png)", description: "Shown across the top of the event page." }),
         speakerName: fields.text({ label: "Speaker name (optional)" }),
