@@ -226,6 +226,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/events/five-point-webinar`, lastModified: lastMod("/events/five-point-webinar"), changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/events/gtm-engine-webinar`, lastModified: lastMod("/events/gtm-engine-webinar"), changeFrequency: "monthly", priority: 0.7 },
     // END generated: events
+    { url: `${base}/events/mentorship-program`, lastModified: lastMod("/events/mentorship-program"), changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/newsletter-subscribe`, lastModified: lastMod("/newsletter-subscribe"), changeFrequency: "monthly", priority: 0.7 },
     // Free tools
     { url: `${base}/tools/linkedin-optimizer`, lastModified: lastMod("/tools/linkedin-optimizer"), changeFrequency: "monthly", priority: 0.7 },

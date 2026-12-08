@@ -105,6 +105,29 @@ function FeaturedEventCard({ e }: { e: EventItem }) {
   );
 }
 
+// The mentorship program has no date, so it is not in the events list; it sits after the upcoming events.
+function MentorshipCard() {
+  const accent = "#7C3AED";
+  return (
+    <div className="group relative rounded-2xl border overflow-hidden transition-shadow duration-300 hover:shadow-xl" style={{ background: "linear-gradient(100deg,#FBE7A0 0%,#FFF6DA 30%,#FFFFFF 55%,#EFE3FC 100%)", borderColor: "#E8E2D9" }}>
+      <div className="h-1" style={{ background: `linear-gradient(90deg,${accent},#F5B731)` }} />
+      <div className="p-6 sm:p-8">
+        <div className="flex flex-wrap items-center gap-3 mb-3">
+          <span className="inline-flex text-xs font-bold px-2.5 py-1 rounded-full" style={{ backgroundColor: `${accent}1f`, color: accent }}>Mentorship Program</span>
+          <span className="text-xs font-semibold" style={{ color: "#71675E" }}>1-on-1 video &middot; 3 sessions of 60 min &middot; $180</span>
+        </div>
+        <h2 className="text-xl sm:text-2xl font-black mb-2 leading-snug" style={{ color: "#0a0a0a" }}>
+          <Link href="/events/mentorship-program" className="after:absolute after:inset-0 after:content-['']">Build a system that books 200+ meetings a month, with TJ</Link>
+        </h2>
+        <p className="text-sm sm:text-base leading-relaxed mb-5 max-w-3xl" style={{ color: "#52525B" }}>
+          Three one-on-one sessions with Tejas Jhaveri on cold email, LinkedIn outreach, GTM and scaling your business, plus free access to Myntmore&apos;s tools and resources.
+        </p>
+        <span className="text-sm font-black" style={{ color: accent }}>See the program &amp; book &rarr;</span>
+      </div>
+    </div>
+  );
+}
+
 export default function EventsPage() {
   const upcoming = EVENTS.filter(isUpcoming);
   const past = EVENTS.filter((e) => !isUpcoming(e));
@@ -155,6 +178,7 @@ export default function EventsPage() {
                     {upcoming.filter((e) => !e.bannerImage).map((e) => <EventCard key={e.slug} e={e} />)}
                   </div>
                 )}
+                <MentorshipCard />
               </div>
             </FadeIn>
           ) : (
@@ -176,6 +200,7 @@ export default function EventsPage() {
               </div>
             </FadeIn>
           )}
+          {upcoming.length === 0 && <div className="mt-8"><MentorshipCard /></div>}
           {past.length > 0 && (
             <div className={upcoming.length > 0 ? "mt-16" : "mt-12"}>
               <h2 className="text-2xl font-black mb-6" style={{ color: "#0a0a0a" }}>Past events and recordings</h2>

@@ -18,21 +18,21 @@ import { eventBySlug, isUpcoming, type EventItem } from "@/lib/events-data";
 // embedded registration page) or goes to the registration link; afterwards the recording link replaces it.
 
 // "#8b5cf6" + 0.22 -> "rgba(139,92,246,0.22)", for the soft background glow in the event's colour.
-const rgba = (hex: string, a: number) => {
+export const rgba = (hex: string, a: number) => {
   const n = parseInt(hex.slice(1), 16);
   return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
 };
 
-const Arrow = () => (
+export const Arrow = () => (
   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
 );
 
 // The banner's yellow to white to lilac wash, used as the background of the highlighted sections.
-const WASH = "linear-gradient(100deg,#FBE7A0 0%,#FFF6DA 26%,#FFFFFF 48%,#EFE3FC 74%,#D9BDF7 100%)";
+export const WASH = "linear-gradient(100deg,#FBE7A0 0%,#FFF6DA 26%,#FFFFFF 48%,#EFE3FC 74%,#D9BDF7 100%)";
 
 // The look of the homepage reviews: white to tinted gradient cards with a coloured avatar, over the soft animated
 // backdrop. One entry per colour, cycled across the cards of a section.
-const CARDS = [
+export const CARDS = [
   { bg: "linear-gradient(135deg, #ffffff 0%, #fff1f2 100%)", border: "rgba(251,113,133,0.22)", label: "#be123c", avatar: "#E11D48" },
   { bg: "linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%)", border: "rgba(56,189,248,0.26)", label: "#0369a1", avatar: "#0369A1" },
   { bg: "linear-gradient(135deg, #ffffff 0%, #f5f3ff 100%)", border: "rgba(167,139,250,0.28)", label: "#6d28d9", avatar: "#7C3AED" },
@@ -40,14 +40,14 @@ const CARDS = [
   { bg: "linear-gradient(135deg, #ffffff 0%, #fffbeb 100%)", border: "rgba(251,191,36,0.32)", label: "#a14a08", avatar: "#A14A08" },
   { bg: "linear-gradient(135deg, #ffffff 0%, #fdf4ff 100%)", border: "rgba(232,121,249,0.24)", label: "#a21caf", avatar: "#C026D3" },
 ];
-const BADGE = "linear-gradient(135deg,#B79CF2 0%,#F5A98E 100%)";
+export const BADGE = "linear-gradient(135deg,#B79CF2 0%,#F5A98E 100%)";
 // Glass panels (no solid fill) so the animated backdrop shows through between the cards.
-const GLASS = { backgroundColor: "rgba(255,255,255,0.62)", borderColor: "rgba(232,226,217,0.9)" };
+export const GLASS = { backgroundColor: "rgba(255,255,255,0.62)", borderColor: "rgba(232,226,217,0.9)" };
 
-const paragraphs = (text: string) => text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+export const paragraphs = (text: string) => text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
 
 // "2026-12-12" -> "Saturday, 12th December 2026"
-function fullDate(iso: string) {
+export function fullDate(iso: string) {
   const d = new Date(`${iso}T00:00:00Z`);
   const day = d.getUTCDate();
   const suffix = day % 100 >= 11 && day % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][day % 10 > 3 ? 0 : day % 10];
@@ -64,7 +64,7 @@ function timeRange(time: string) {
   return `${a}${ap === bp ? "" : ` ${ap}`} to ${b} ${bp}${rest}`;
 }
 
-const SectionHead = ({ n, label, children, note }: { n: string; label: string; children: React.ReactNode; note?: React.ReactNode }) => (
+export const SectionHead = ({ n, label, children, note }: { n: string; label: string; children: React.ReactNode; note?: React.ReactNode }) => (
   <FadeIn className="mb-9">
     <p className="flex w-fit items-center gap-2.5 mb-4">
       <span className="w-8 h-8 rounded-lg flex items-center justify-center text-[11px] font-black text-white" style={{ background: BADGE }}>{n}</span>
@@ -79,14 +79,14 @@ const SectionHead = ({ n, label, children, note }: { n: string; label: string; c
 );
 
 // The yellow hand-drawn underline that draws itself in once its section scrolls into view.
-const Squiggle = ({ className = "" }: { className?: string }) => (
+export const Squiggle = ({ className = "" }: { className?: string }) => (
   <svg className={`ev-underline mt-2 ${className}`} width="200" height="12" viewBox="0 0 200 12" fill="none" aria-hidden="true">
     <path pathLength={1} d="M2 8 C 40 1, 78 12, 118 6 S 176 3, 198 7" stroke="#F5B731" strokeWidth="4" strokeLinecap="round" />
   </svg>
 );
 
 // A handwritten note with a hand-drawn arrow, as on the homepage hero. Desktop only; it writes itself in on load.
-const Note = ({ text, className = "", delay = 1.3, arrow = "down-left" }: { text: string; className?: string; delay?: number; arrow?: "down-left" | "down-right" | "down" }) => (
+export const Note = ({ text, className = "", delay = 1.3, arrow = "down-left" }: { text: string; className?: string; delay?: number; arrow?: "down-left" | "down-right" | "down" }) => (
   <div aria-hidden="true" className={`hidden lg:block absolute pointer-events-none select-none ${className}`} style={{ fontFamily: "var(--font-caveat), cursive" }}>
     <div className="ev-note">
       <p className="ev-write text-[26px] font-bold leading-none whitespace-nowrap" style={{ color: "#7C3AED", animationDelay: `${delay}s` }}>{text}</p>

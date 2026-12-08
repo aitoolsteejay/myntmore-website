@@ -25,7 +25,7 @@ const APPLY_SUBJECT = "Application – Freelance Video Editor";
 // Schema for Google for Jobs
 const JOB_SCHEMA = buildJobPostingSchema({
   title: "Freelance Video Editor",
-  description: "Myntmore is hiring a remote freelance video editor to edit content for founders, CEOs, CXOs and industry leaders across technology, healthcare, manufacturing and other sectors. You will edit 60 to 90 second videos for Instagram and LinkedIn and 5 to 10 minute YouTube videos, and design a thumbnail for every video. The work includes strong hooks, pacing, storytelling, B-roll, captions, text animations, transitions and motion graphics. Turnaround is 2 days for short-form and 4 days for long-form videos. Pay is per video, settled at the end of every month.",
+  description: "Myntmore is hiring a remote freelance video editor to edit content for founders, CEOs, CXOs and industry leaders across technology, healthcare, manufacturing and other sectors. You will edit 60 to 90 second videos for Instagram and LinkedIn and 5 to 8 minute YouTube videos, and design a thumbnail for every video. The work includes strong hooks, pacing, storytelling, B-roll, captions, text animations, transitions and motion graphics. Turnaround is 2 days for short-form and 4 days for long-form videos. Pay is per video, settled at the end of every month: ₹500 to ₹1,000 for short-form (60 to 90 seconds) and ₹1,000 to ₹1,500 for long-form (5 to 8 minutes).",
   url: "https://www.myntmore.com/careers/freelance-video-editor",
   datePosted: "2026-11-27T12:00:00+05:30",
   validThrough: "2027-02-28T23:59:59+05:30",
