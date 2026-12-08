@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     title: "Building a GTM Engine That Books 200+ Meetings a Month | Myntmore",
     description: "Free live webinar with Tejas Jhaveri on how B2B companies use cold email and LinkedIn to build a predictable pipeline. Dec 12, 2026 · 12:00 – 1:00 PM IST.",
     url: URL,
-    images: ogImages("/events/gtm-engine-webinar"),
+    images: [{"url":"/events/gtm-engine-webinar-og.jpg","width":1200,"height":630,"alt":"Building a GTM Engine That Books 200+ Meetings a Month"}],
   },
 };
 

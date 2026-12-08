@@ -69,6 +69,7 @@ for (const f of fs.readdirSync(dir).filter((f) => f.endsWith(".json")).sort()) {
     afterRegisterVideo: d.afterRegisterVideo || "",
     afterRegisterVideoPoster: d.afterRegisterVideoPoster || "",
     bannerImage: d.bannerImage || "",
+    ogImage: d.ogImage || "",
     speakerName: d.speakerName || "",
     speakerRole: d.speakerRole || "",
     speakerPhoto: d.speakerPhoto || "",
@@ -107,7 +108,7 @@ export const metadata: Metadata = {
     title: ${j(e.ogTitle)},
     description: ${j(e.ogDescription)},
     url: URL,
-    images: ogImages("/events/${e.slug}"),
+    images: ${e.ogImage ? j([{ url: e.ogImage, width: 1200, height: 630, alt: e.title }]) : `ogImages("/events/${e.slug}")`},
   },
 };
 

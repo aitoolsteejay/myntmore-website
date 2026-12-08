@@ -37,6 +37,7 @@ export interface EventItem {
   afterRegisterVideoPoster: string;
   embedUrl: string; // optional: a registration page shown inline on the event page (e.g. the Zoho Webinar page)
   bannerImage: string; // optional banner shown at the top of the event page
+  ogImage: string; // optional 1200x630 link-preview image (otherwise the generated Myntmore card)
   speakerName: string;
   speakerRole: string;
   speakerPhoto: string;

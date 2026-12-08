@@ -69,5 +69,6 @@
   ],
   "whereText": "Live online. Register to get your joining link by email.",
   "afterRegisterVideo": "/events/gtm-welcome.mp4",
-  "afterRegisterVideoPoster": "/events/gtm-welcome-poster.jpg"
+  "afterRegisterVideoPoster": "/events/gtm-welcome-poster.jpg",
+  "ogImage": "/events/gtm-engine-webinar-og.jpg"
 }

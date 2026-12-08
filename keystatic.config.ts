@@ -730,6 +730,7 @@ export default config({
         afterRegisterVideoPoster: fields.text({ label: "Poster image for that video (optional, e.g. /events/welcome-poster.jpg)" }),
         embedUrl: fields.text({ label: "Embedded registration page (optional)", description: "A registration page (e.g. the Zoho Webinar link) shown inline on the event page until the event ends. Leave empty to show only the Register button." }),
         bannerImage: fields.text({ label: "Banner image (optional, e.g. /events/my-banner.png)", description: "Shown across the top of the event page." }),
+        ogImage: fields.text({ label: "Link preview image (optional, 1200x630, e.g. /events/my-og.jpg)", description: "The picture shown when the page link is shared on LinkedIn, WhatsApp and so on. Leave empty for the standard Myntmore card." }),
         speakerName: fields.text({ label: "Speaker name (optional)" }),
         speakerRole: fields.text({ label: "Speaker role (e.g. Founder & CEO, Myntmore)" }),
         speakerPhoto: fields.text({ label: "Speaker photo (e.g. /tejas.png)" }),
