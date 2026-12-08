@@ -57,7 +57,8 @@ export default function EventPopup() {
   // "Register now" opens the event's own page on this site (its Register now button opens the form there). A custom
   // pop-up link, if one is set in the admin, goes first.
   const external = event.popupUrl;
-  const internalHref = `/events/${event.slug}`;
+  // Tagged so analytics (and the page's own source tracking) can tell that the visit came from the website pop-up.
+  const internalHref = `/events/${event.slug}?utm_source=myntmore_website&utm_medium=event_popup&utm_campaign=${event.slug}`;
   const tone = textTone(event.accent);
 
   return (

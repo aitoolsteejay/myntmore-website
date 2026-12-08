@@ -87,7 +87,7 @@ export const Squiggle = ({ className = "" }: { className?: string }) => (
 
 // A handwritten note with a hand-drawn arrow, as on the homepage hero. Desktop only; it writes itself in on load.
 export const Note = ({ text, className = "", delay = 1.3, arrow = "down-left" }: { text: string; className?: string; delay?: number; arrow?: "down-left" | "down-right" | "down" }) => (
-  <div aria-hidden="true" className={`hidden lg:block absolute pointer-events-none select-none ${className}`} style={{ fontFamily: "var(--font-caveat), cursive" }}>
+  <div aria-hidden="true" className={`hidden lg:block absolute z-10 pointer-events-none select-none ${className}`} style={{ fontFamily: "var(--font-caveat), cursive" }}>
     <div className="ev-note">
       <p className="ev-write text-[26px] font-bold leading-none whitespace-nowrap" style={{ color: "#7C3AED", animationDelay: `${delay}s` }}>{text}</p>
       <svg className={`mt-1 ${arrow === "down-right" ? "ml-auto" : ""}`} width="64" height="44" viewBox="0 0 64 44" fill="none" style={arrow === "down-right" ? { transform: "scaleX(-1)" } : undefined}>
@@ -261,10 +261,16 @@ export default function EventPage({ slug }: { slug: string }) {
           </section>
         )}
 
+        {topics && hasCta && (
+          <div className="relative px-4 pb-6 text-center">
+            <FadeIn><Cta variant="dark" /></FadeIn>
+          </div>
+        )}
+
         {e.videos.length > 0 && (
           <section className="relative py-16 px-4" style={{ background: WASH }}>
             <div className="relative max-w-5xl mx-auto">
-              <SectionHead n={nVideos} label="See Tejas in action" note={<Note text="tap a reel to watch" className="left-full ml-8 -top-3" delay={0.4} arrow="down-left" />}>{e.videosHeading || "Watch in action"}</SectionHead>
+              <SectionHead n={nVideos} label="Before we go live" note={<Note text="tap a reel to watch" className="left-full ml-8 -top-3" delay={0.4} arrow="down-left" />}>{e.videosHeading || "Watch in action"}</SectionHead>
               {e.videosSubheading && <p className="text-base -mt-5 mb-8" style={{ color: "#52525B" }}>{e.videosSubheading}</p>}
               <div className="grid gap-6 sm:grid-cols-3 justify-items-center">
                 {e.videos.map((v, i) => (
@@ -326,7 +332,7 @@ export default function EventPage({ slug }: { slug: string }) {
         {e.giveawayText && (
           <section className="relative py-14 px-4">
             <div className="relative max-w-5xl mx-auto">
-              <Note text="a free playbook, just for you" className="right-10 -top-12" delay={0.4} arrow="down-left" />
+              <Note text="a free playbook, just for you" className="right-10 -top-[72px]" delay={0.4} arrow="down-left" />
               <FadeIn>
                 <div className="rounded-3xl p-8 sm:p-12 border text-center shadow-sm" style={{ background: "linear-gradient(135deg,#FBEBC4 0%,#FDE4D8 45%,#EAE3FB 100%)", borderColor: "rgba(255,255,255,0.9)" }}>
                   <div className="flex justify-center mb-5"><span className="lp-icon-bob w-14 h-14 rounded-2xl bg-white shadow-sm flex items-center justify-center text-3xl" aria-hidden="true">🎁</span></div>
@@ -338,8 +344,6 @@ export default function EventPage({ slug }: { slug: string }) {
             </div>
           </section>
         )}
-
-        {ctaBand(upcoming ? "Ready to save your seat?" : "Watch the recording", upcoming ? `Live on ${fullDate(e.isoDate)}, ${timeRange(e.time)}. Seats are limited.` : `Held live on ${e.longDate}. Get the recording and we'll send it straight to your inbox.`)}
 
         {e.speakerName && (
           <section className="relative py-14 px-4">
