@@ -11,6 +11,10 @@ describe("recordingEmbedUrl", () => {
     expect(recordingEmbedUrl("https://www.loom.com/share/xyz")).toBe("https://www.loom.com/embed/xyz");
     expect(recordingEmbedUrl("https://vimeo.com/12345")).toBe("https://player.vimeo.com/video/12345");
   });
+  it("plays a Google Drive file through the Drive preview player", () => {
+    expect(recordingEmbedUrl("https://drive.google.com/file/d/1AbC_dEf/view?usp=sharing")).toBe("https://drive.google.com/file/d/1AbC_dEf/preview");
+    expect(recordingEmbedUrl("https://drive.google.com/open?id=1AbC_dEf")).toBe("https://drive.google.com/file/d/1AbC_dEf/preview");
+  });
   it("returns null for other links and bad input", () => {
     expect(recordingEmbedUrl("https://zfrmz.com/viRIcOyB23MftpLVyX4f")).toBeNull();
     expect(recordingEmbedUrl("")).toBeNull();
