@@ -5,6 +5,7 @@ import Breadcrumbs from "@/app/components/Breadcrumbs";
 import JsonLd from "@/app/components/JsonLd";
 import Countdown from "@/components/events/Countdown";
 import RegisterButton from "@/components/events/RegisterButton";
+import { recordingEmbedUrl } from "@/lib/recording-embed";
 import RegistrationModal from "@/components/events/RegistrationModal";
 import { buildEventSchema, SITE_URL } from "@/lib/schema";
 import { textTone } from "@/lib/colors";
@@ -118,10 +119,18 @@ export default function EventPage({ slug }: { slug: string }) {
     image: e.bannerImage ? `${SITE_URL}${e.bannerImage}` : undefined,
   });
 
+  // A past event whose recording can play on the page (e.g. a Fathom link) shows the player instead of sending people away.
+  const recordingEmbed = !upcoming && e.recordingUrl ? recordingEmbedUrl(e.recordingUrl) : null;
+
   // The "Register now" button: opens the registration window, or links out, or (after the event) links the recording.
   const Cta = ({ variant = "gold", className = "" }: { variant?: "gold" | "dark"; className?: string }) =>
     embed ? (
       <RegisterButton href={e.registrationUrl || e.embedUrl} variant={variant} className={className} />
+    ) : recordingEmbed ? (
+      <a href="#recording" className={`btn-dark px-8 py-4 text-base font-bold inline-flex items-center gap-2 ${className}`}>
+        Watch the Recording
+        <Arrow />
+      </a>
     ) : linkCta ? (
       <a href={linkCta.href} target="_blank" rel="noopener noreferrer" className={`btn-dark px-8 py-4 text-base font-bold inline-flex items-center gap-2 ${className}`}>
         {linkCta.label}
@@ -132,12 +141,14 @@ export default function EventPage({ slug }: { slug: string }) {
   const topics = e.topics.length > 0;
   // Sections are numbered in the order they appear: outcomes, reels, audience, giveaway, speaker.
   let k = 0;
+  const nRecording = recordingEmbed ? String(++k).padStart(2, "0") : "";
   const nTopics = topics ? String(++k).padStart(2, "0") : "";
   const nVideos = e.videos.length > 0 ? String(++k).padStart(2, "0") : "";
   const nAudience = e.audience.length > 0 ? String(++k).padStart(2, "0") : "";
   const nSpeaker = e.speakerName ? String(++k).padStart(2, "0") : "";
   const ctaBand = (heading: string, text: string) =>
-    hasCta && (
+    // Past events keep a single button (under the date card), so the closing bands only show before the event.
+    upcoming && hasCta && (
       <section className="relative py-14 px-4">
         <FadeIn className="max-w-3xl mx-auto text-center">
           <h2 className="text-2xl sm:text-3xl font-black mb-2" style={{ color: "#0a0a0a" }}>{heading}</h2>
@@ -238,6 +249,30 @@ export default function EventPage({ slug }: { slug: string }) {
           </div>
         </section>
 
+        {recordingEmbed && (
+          <section id="recording" className="relative py-14 px-4 scroll-mt-24">
+            <div className="max-w-5xl mx-auto">
+              <SectionHead n={nRecording} label="Full session">Watch the recording</SectionHead>
+              <FadeIn>
+                <div className="relative w-full overflow-hidden rounded-2xl border shadow-lg bg-black" style={{ borderColor: "#E8E2D9", aspectRatio: "16 / 9" }}>
+                  <iframe
+                    src={recordingEmbed}
+                    title={`${e.title}: recording`}
+                    loading="lazy"
+                    allow="fullscreen; picture-in-picture; autoplay"
+                    allowFullScreen
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    className="absolute inset-0 w-full h-full border-0"
+                  />
+                </div>
+              </FadeIn>
+              <p className="mt-3 text-sm text-center" style={{ color: "#52525B" }}>
+                Video not loading? <a href={e.recordingUrl} target="_blank" rel="noopener noreferrer" className="font-bold underline" style={{ color: tone }}>Open the recording in a new tab</a>.
+              </p>
+            </div>
+          </section>
+        )}
+
         {topics && (
           <section className="relative py-14 px-4">
             <div className="max-w-5xl mx-auto">
@@ -261,7 +296,7 @@ export default function EventPage({ slug }: { slug: string }) {
           </section>
         )}
 
-        {topics && hasCta && (
+        {topics && upcoming && hasCta && (
           <div className="relative px-4 pb-6 text-center">
             <FadeIn><Cta variant="dark" /></FadeIn>
           </div>
