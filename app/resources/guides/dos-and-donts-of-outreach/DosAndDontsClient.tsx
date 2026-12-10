@@ -86,9 +86,60 @@ const GUIDE_INDEX = [
   { href: "#interrupts", label: copy.DosAndDontsClient_s01.t02 },
   { href: "#channels", label: copy.DosAndDontsClient_s01.t03 },
   { href: "#subjects", label: copy.DosAndDontsClient_s01.t04 },
+  { href: "#holiday", label: "The December out-of-office trick" },
   { href: "#enrichment", label: copy.DosAndDontsClient_s01.t05 },
   { href: "#score", label: copy.DosAndDontsClient_s01.t06 },
 ];
+
+const SUBJECT_RULES = [
+  "all lowercase",
+  "3 to 6 words",
+  "short enough to read on a phone",
+  "matches the email, no clickbait",
+  "\u201cRe:\u201d only if it really is a reply",
+];
+
+const SPAM_WORDS: { group: string; chips: string[] }[] = [
+  { group: "Hype", chips: ["ROI", "guaranteed", "boost", "increase", "10x", "skyrocket"] },
+  { group: "Sales words", chips: ["free", "discount", "% off", "$$$", "cheap", "buy", "click here", "risk-free", "no obligation"] },
+  { group: "Fake urgency", chips: ["urgent", "act now", "last chance"] },
+  { group: "Pitch words", chips: ["demo", "proposal", "pitch"] },
+  { group: "Spam bait", chips: ["congratulations", "winner"] },
+  { group: "Formatting", chips: ["ALL CAPS", "exclamation marks", "broken merge tags like {{first_name}}"] },
+];
+
+const OOO_SECRETS = [
+  { key: "date", label: "back on 6 January", reveal: "This is your follow-up date." },
+  { key: "backup", label: "Rahul Mehta at rahul@examplecompany.com", reveal: "A free extra lead, if their role fits." },
+  { key: "phone", label: "+91 98XXX XXXXX", reveal: "Sometimes you get a direct line." },
+] as const;
+
+const OOO_STEPS = [
+  "Move every OOO reply into a separate list.",
+  "Note the return date next to each email.",
+  "Follow up 1\u20132 days after they\u2019re back.",
+  "Make it about them.",
+];
+
+const OOO_DATES = [
+  { label: "5 Jan", day: 5 },
+  { label: "6 Jan", day: 6 },
+  { label: "12 Jan", day: 12 },
+  { label: "19 Jan", day: 19 },
+];
+
+const OOO_DOS = [
+  ["Save every auto-reply", "Delete them"],
+  ["Note the return date", "Follow up while they\u2019re away"],
+  ["Contact the backup person if their role fits", "Send \u201cjust circling back\u201d"],
+  ["Wait until they\u2019re back", "Use a generic \u201chappy holidays\u201d opener"],
+];
+
+function ordinal(n: number) {
+  const v = n % 100;
+  if (v >= 11 && v <= 13) return `${n}th`;
+  return `${n}${["th", "st", "nd", "rd"][n % 10 < 4 ? n % 10 : 0]}`;
+}
 
 const MAKEOVER = {
   before: {
@@ -632,6 +683,97 @@ function SubjectLines() {
   );
 }
 
+/* ─── Interactive: decode an out-of-office reply ───────────────── */
+function OooDecoder() {
+  const [found, setFound] = useState<string[]>([]);
+  const toggle = (k: string) => setFound((f) => (f.includes(k) ? f : [...f, k]));
+  const secret = (k: (typeof OOO_SECRETS)[number]["key"]) => {
+    const item = OOO_SECRETS.find((x) => x.key === k)!;
+    const open = found.includes(k);
+    return (
+      <span className="inline">
+        <button
+          type="button"
+          aria-expanded={open}
+          onClick={() => toggle(k)}
+          className="font-black underline decoration-dotted underline-offset-4 cursor-pointer rounded px-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1"
+          style={{ color: T.ink, backgroundColor: open ? "rgba(245,183,49,0.35)" : T.amberSoft }}
+        >
+          {item.label}
+        </button>
+        {open && (
+          <span className="card-fade-up block my-2 rounded-xl px-3 py-2 text-[13px] font-bold not-italic" style={{ backgroundColor: T.doSoft, color: T.doText }}>
+            <Check className="inline w-3.5 h-3.5 mr-1.5 -mt-0.5" strokeWidth={3} />{item.reveal}
+          </span>
+        )}
+      </span>
+    );
+  };
+  return (
+    <div className="rounded-3xl overflow-hidden" style={{ backgroundColor: T.paper, border: `1px solid ${T.hairline}` }}>
+      <div className="flex items-center justify-between gap-3 px-5 py-3 border-b" style={{ borderColor: T.hairline, backgroundColor: T.bg }}>
+        <p className="text-xs font-bold uppercase tracking-[0.18em]" style={{ color: T.muted }}>Decode this out-of-office <span className="normal-case tracking-normal font-semibold">(example)</span></p>
+        <span aria-live="polite" className="text-xs font-black tabular-nums rounded-full px-3 py-1" style={{ backgroundColor: found.length === 3 ? T.doSoft : T.amberSoft, color: found.length === 3 ? T.doText : textTone(T.amber) }}>{found.length} of 3 secrets found.</span>
+      </div>
+      <div className="px-5 sm:px-6 py-5">
+        <p className="text-sm mb-4" style={{ color: T.muted }}><span className="font-bold" style={{ color: T.ink }}>Subject:</span> Automatic reply: quick one</p>
+        <p className="text-[15px] leading-8" style={{ color: T.ink2 }}>
+          Hi, I&rsquo;m out of office and {secret("date")}. For anything urgent, please contact {secret("backup")}. You can also reach me on {secret("phone")}.
+        </p>
+        <p className="text-sm mt-4" style={{ color: T.muted }}>Aarav Kapoor, Example Co.</p>
+        {found.length === 0 && <p className="text-xs mt-4 font-semibold" style={{ color: T.muted }}>Tap the highlighted bits.</p>}
+        {found.length === 3 && <p className="card-fade-up text-sm mt-4 font-bold" style={{ color: T.doText }}>All three found. One auto-reply, three things you didn&rsquo;t have before.</p>}
+      </div>
+    </div>
+  );
+}
+
+/* ─── Interactive: write the follow-up for a return date ───────── */
+function OooFollowUp() {
+  const [day, setDay] = useState(6);
+  const [copied, setCopied] = useState(false);
+  const msg = `Hi Aarav, saw you were back on the ${ordinal(day)}. Hope the break was good. Quick question about [topic]\u2026`;
+  async function copyMsg() {
+    try {
+      await navigator.clipboard.writeText(msg);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1400);
+    } catch {
+      /* clipboard unavailable, nothing to do */
+    }
+  }
+  return (
+    <div className="rounded-3xl overflow-hidden" style={{ backgroundColor: T.paper, border: `1px solid ${T.hairline}` }}>
+      <div className="px-5 py-3 border-b" style={{ borderColor: T.hairline, backgroundColor: T.bg }}>
+        <p className="text-xs font-bold uppercase tracking-[0.18em]" style={{ color: T.muted }}>Write the follow-up</p>
+      </div>
+      <div className="px-5 sm:px-6 py-5">
+        <p className="text-sm font-semibold mb-3" style={{ color: T.ink }}>Pick the return date from the auto-reply:</p>
+        <div className="flex flex-wrap gap-2 mb-5" role="group" aria-label="Return date">
+          {OOO_DATES.map((d) => {
+            const on = d.day === day;
+            return (
+              <button key={d.day} type="button" aria-pressed={on} onClick={() => setDay(d.day)} className="min-h-[44px] rounded-full px-4 text-sm font-bold cursor-pointer transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1" style={{ backgroundColor: on ? T.ink : "transparent", color: on ? "#fff" : T.ink, border: `1px solid ${on ? T.ink : T.hairline}` }}>{d.label}</button>
+            );
+          })}
+        </div>
+        <div className="flex items-start gap-3 rounded-2xl p-4" style={{ backgroundColor: T.doSoft }}>
+          <Mark kind="do" />
+          <p className="flex-1 text-[15px] leading-relaxed" style={{ color: T.doText }}>&ldquo;{msg}&rdquo;</p>
+          <button type="button" onClick={copyMsg} className="flex-shrink-0 inline-flex min-h-[44px] items-center gap-1.5 text-xs font-bold rounded-full px-4 py-2 bg-white cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1" style={{ color: T.ink, border: `1px solid ${T.hairline}` }}>
+            {copied ? <Check className="w-3.5 h-3.5" strokeWidth={3} style={{ color: T.doFill }} /> : <Copy className="w-3.5 h-3.5" strokeWidth={2.5} />}
+            {copied ? "Copied" : "Copy"}
+          </button>
+        </div>
+        <div className="flex items-start gap-3 rounded-2xl p-4 mt-3" style={{ backgroundColor: T.dontSoft }}>
+          <Mark kind="dont" />
+          <p className="text-[15px] leading-relaxed" style={{ color: T.dontText }}>&ldquo;Just circling back on my last email.&rdquo;</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /* ─── Interactive: enrich-a-lead demo ──────────────────────────── */
 function EnrichDemo() {
   const [shown, setShown] = useState(0);
@@ -933,6 +1075,79 @@ export default function DosAndDontsClient() {
           <FadeIn>
             <SectionHeader n="03" eyebrow="Cold email" accent={T.amber} title={copy.DosAndDontsClient_s02.t16} lede="Pulled from sequences that are running right now. Every one of them looks like a real email, not a broadcast." />
             <SubjectLines />
+
+            <div className="mt-12 sm:mt-16 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+              <div>
+                <h3 className="text-2xl font-black leading-tight tracking-tight mb-4" style={{ color: T.ink }}>The rules behind these lines</h3>
+                <ul className="flex flex-wrap gap-2">
+                  {SUBJECT_RULES.map((r) => (
+                    <li key={r} className="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold" style={{ backgroundColor: T.paper, border: `1px solid ${T.hairline}`, color: T.ink }}>
+                      <Check className="w-3.5 h-3.5" strokeWidth={3} style={{ color: T.doFill }} />{r}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h3 className="text-2xl font-black leading-tight tracking-tight mb-4" style={{ color: T.ink }}>Words that can send you to spam</h3>
+                <dl className="space-y-3">
+                  {SPAM_WORDS.map((g) => (
+                    <div key={g.group} className="flex flex-col sm:flex-row sm:items-start gap-1.5 sm:gap-3">
+                      <dt className="sm:w-28 flex-shrink-0 text-xs font-bold uppercase tracking-[0.14em] sm:pt-2" style={{ color: T.muted }}>{g.group}</dt>
+                      <dd className="flex flex-wrap gap-1.5">
+                        {g.chips.map((c) => (
+                          <span key={c} className="inline-flex items-center rounded-full px-3 py-1.5 text-[13px] font-semibold" style={{ backgroundColor: T.dontSoft, color: T.dontText }}>{c}</span>
+                        ))}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </div>
+          </FadeIn>
+        </div>
+      </section>
+
+      {/* Holiday special · out-of-office trick */}
+      <section id="holiday" className="py-14 sm:py-20 px-4 border-t scroll-mt-24" style={{ borderColor: T.hairline, backgroundColor: T.paper }}>
+        <div className="max-w-6xl mx-auto">
+          <FadeIn>
+            <SectionHeader
+              n="04"
+              eyebrow="Holiday special"
+              accent={T.gold}
+              title={<>Your best leads this December are the ones who &ldquo;replied&rdquo; with an out-of-office.</>}
+              lede="Send cold emails over Christmas and New Year, and you'll get a pile of auto-replies. Don't delete them. Each one hands you something you didn't have before."
+            />
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-start">
+              <OooDecoder />
+              <div className="rounded-3xl p-6 sm:p-7" style={{ backgroundColor: T.amberSoft, border: `1px solid ${T.amberBorder}` }}>
+                <p className="text-xs font-bold uppercase tracking-[0.18em] mb-4" style={{ color: textTone(T.amber) }}>What to do with it</p>
+                <ol className="space-y-3">
+                  {OOO_STEPS.map((st, i) => (
+                    <li key={st} className="flex items-start gap-3">
+                      <span className="flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-xs font-black" style={{ backgroundColor: T.ink, color: "#fff" }}>{i + 1}</span>
+                      <span className="text-[15px] leading-relaxed font-semibold" style={{ color: T.ink }}>{st}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+            <div className="mt-6 lg:mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-start">
+              <OooFollowUp />
+              <div className="rounded-3xl overflow-hidden" style={{ backgroundColor: T.paper, border: `1px solid ${T.hairline}` }}>
+                <div className="grid grid-cols-2 text-xs font-bold uppercase tracking-[0.18em] border-b" style={{ borderColor: T.hairline, backgroundColor: T.bg }}>
+                  <span className="px-5 py-3" style={{ color: T.doText }}>Do</span>
+                  <span className="px-5 py-3" style={{ color: T.dontText }}>Don&rsquo;t</span>
+                </div>
+                {OOO_DOS.map(([d, n], i) => (
+                  <div key={d} className={`grid grid-cols-2 ${i > 0 ? "border-t" : ""}`} style={{ borderColor: T.hairline }}>
+                    <div className="flex items-start gap-2.5 px-5 py-3.5"><Mark kind="do" /><span className="text-sm font-semibold" style={{ color: T.ink }}>{d}</span></div>
+                    <div className="flex items-start gap-2.5 px-5 py-3.5"><Mark kind="dont" /><span className="text-sm font-semibold" style={{ color: T.ink }}>{n}</span></div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <p className="mt-8 text-lg sm:text-xl font-black text-center" style={{ color: T.ink }}>The replies you collect in December are the meetings you book in January!</p>
           </FadeIn>
         </div>
       </section>
@@ -943,7 +1158,7 @@ export default function DosAndDontsClient() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
             <div className="lg:col-span-5">
               <FadeIn>
-                <SectionHeader n="04" eyebrow="The unglamorous part" accent={T.amber} title={copy.DosAndDontsClient_s02.t17} />
+                <SectionHeader n="05" eyebrow="The unglamorous part" accent={T.amber} title={copy.DosAndDontsClient_s02.t17} />
                 <p className="text-base leading-relaxed -mt-4" style={{ color: T.ink2 }}>{copy.DosAndDontsClient_s02.t18}<strong style={{ color: T.ink }}>{copy.DosAndDontsClient_s02.t19}</strong>{copy.DosAndDontsClient_s02.t20}</p>
                 <p className="text-xl font-black leading-snug mt-6 pl-5 border-l-2" style={{ color: T.ink, borderColor: T.amber }}>{copy.DosAndDontsClient_s02.t21}</p>
                 <div className="mt-8">
@@ -976,7 +1191,7 @@ export default function DosAndDontsClient() {
       <section className="py-14 sm:py-20 px-4 border-t" style={{ borderColor: T.hairline, backgroundColor: T.bg }}>
         <div className="max-w-6xl mx-auto">
           <FadeIn>
-            <SectionHeader n="05" eyebrow="Free tools" accent={T.green} title={copy.DosAndDontsClient_s02.t23} lede="No jargon, just what each one does and when to reach for it." />
+            <SectionHeader n="06" eyebrow="Free tools" accent={T.green} title={copy.DosAndDontsClient_s02.t23} lede="No jargon, just what each one does and when to reach for it." />
           </FadeIn>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {TOOLS.map((t, i) => (
@@ -1013,7 +1228,7 @@ export default function DosAndDontsClient() {
       <section id="score" className="py-14 sm:py-20 px-4 border-t scroll-mt-24" style={{ borderColor: T.hairline, backgroundColor: T.paper }}>
         <div className="max-w-4xl mx-auto">
           <FadeIn>
-            <SectionHeader n="06" eyebrow="Self-audit" title={copy.DosAndDontsClient_s02.t27} />
+            <SectionHeader n="07" eyebrow="Self-audit" title={copy.DosAndDontsClient_s02.t27} />
             <SelfAudit />
           </FadeIn>
 
