@@ -134,7 +134,7 @@ export default function EnwilCalendarClient({
                   <div>
                     <div className="text-xs text-[#71675E] font-medium">Duration</div>
                     <div className="text-sm font-bold text-[#0A0A0A] flex items-center justify-center gap-1 mt-1">
-                      <Clock className="w-3.5 h-3.5 text-[#D97706]" /> 30 Mins
+                      <Clock className="w-3.5 h-3.5 text-[#D97706]" /> 45 Mins
                     </div>
                   </div>
                   <div>
