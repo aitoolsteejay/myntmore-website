@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { caveat } from "@/app/fonts/caveat";
 import {
@@ -20,6 +21,7 @@ import {
   PenLine,
   Play,
   RotateCcw,
+  Smartphone,
   Smile,
   Sparkles,
   TrendingUp,
@@ -81,22 +83,55 @@ const ARTICLE_SCHEMA = buildArticleSchema({
 const AI_RESOURCES = [PAGE_URL, `${SITE_URL}/services/linkedin-outreach`, `${SITE_URL}/services/cold-email`];
 
 /* ─── Content ──────────────────────────────────────────────────── */
-const GUIDE_INDEX = [
+const GUIDE_INDEX: { href: string; label: string; festive?: boolean }[] = [
   { href: "#makeover", label: copy.DosAndDontsClient_s01.t01 },
   { href: "#interrupts", label: copy.DosAndDontsClient_s01.t02 },
   { href: "#channels", label: copy.DosAndDontsClient_s01.t03 },
   { href: "#subjects", label: copy.DosAndDontsClient_s01.t04 },
-  { href: "#holiday", label: "The December out-of-office trick" },
   { href: "#enrichment", label: copy.DosAndDontsClient_s01.t05 },
   { href: "#score", label: copy.DosAndDontsClient_s01.t06 },
+  { href: "#holiday", label: "The December out-of-office trick", festive: true },
 ];
 
-const SUBJECT_RULES = [
-  "all lowercase",
-  "3 to 6 words",
-  "short enough to read on a phone",
-  "matches the email, no clickbait",
-  "\u201cRe:\u201d only if it really is a reply",
+const SUBJECT_RULES: { kind: "text" | "icon"; visual: string | LucideIcon; label: string }[] = [
+  { kind: "text", visual: "aa", label: "All lowercase" },
+  { kind: "text", visual: "3\u20136", label: "Words" },
+  { kind: "icon", visual: Smartphone, label: "Short enough to read on a phone" },
+  { kind: "icon", visual: MailCheck, label: "Matches the email, no clickbait" },
+  { kind: "text", visual: "Re:", label: "\u201cRe:\u201d only if it really is a reply" },
+];
+
+const TJ_REELS: { title: string; url: string; image: string }[] = [
+  {
+    title: "I 5x\u2019d my LinkedIn meeting booking rate with video notes",
+    url: "https://www.instagram.com/reel/DgQAa9Dt9_V/?gwpx=MTdkZTh6M2xkdWZucw==",
+    image: "/guides/dos-and-donts-of-outreach/tejas-reel-1.jpg",
+  },
+  {
+    title: "Approach every cold call with a SEVAK mindset",
+    url: "https://www.instagram.com/reel/DgaMpX7TZAh/?dmpr=MTN4OWc0emRtMGVlNg==",
+    image: "/guides/dos-and-donts-of-outreach/tejas-reel-2.jpg",
+  },
+  {
+    title: "How a 25-person team got 400 meetings in a month",
+    url: "https://www.instagram.com/reel/DfubPKJNDKL/?knvt=N203MDI3ZG4xdzFn",
+    image: "/guides/dos-and-donts-of-outreach/tejas-reel-3.jpg",
+  },
+  {
+    title: "LinkedIn Outreach in Public - Part 2",
+    url: "https://www.instagram.com/reel/DehSLTaTaiR/?jplx=MTE2cGVrcDdzZWhqeA==",
+    image: "/guides/dos-and-donts-of-outreach/tejas-reel-4.jpg",
+  },
+  {
+    title: "Starting cold emailing from zero today",
+    url: "https://www.instagram.com/reel/Deb61fpzvum/?dmpr=MWsxOWtxczdxaDJ6ZQ==",
+    image: "/guides/dos-and-donts-of-outreach/tejas-reel-5.jpg",
+  },
+  {
+    title: "I made around $1M this year through memes",
+    url: "https://www.instagram.com/reel/DfFHojnzbeG/?avpt=ZHg5ZWE1dm00aXE5",
+    image: "/guides/dos-and-donts-of-outreach/tejas-reel-6.jpg",
+  },
 ];
 
 const SPAM_WORDS: { group: string; chips: string[] }[] = [
@@ -306,6 +341,32 @@ const DOS = [
   copy.DosAndDontsClient_s01.t102,
   copy.DosAndDontsClient_s01.t103,
 ];
+
+function FestiveTreeDetail() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 28 28"
+      className="w-6 h-6 flex-shrink-0 opacity-85 transition-opacity duration-200 group-hover:opacity-100"
+      fill="none"
+    >
+      {/* Muted gold star */}
+      <path
+        d="M14 2.2l.85 1.85 1.85.85-1.85.85L14 7.6l-.85-1.85-1.85-.85 1.85-.85L14 2.2z"
+        fill="#B68C32"
+      />
+      {/* Subtle sparkle dots */}
+      <circle cx="22.5" cy="7.5" r="1" fill="#B68C32" opacity="0.7" />
+      <circle cx="5.5" cy="10" r="0.85" fill="#B68C32" opacity="0.55" />
+      {/* Minimal evergreen silhouette */}
+      <path
+        d="M14 8.2L8.6 15h3.1l-4.1 5.3h12.8L16.3 15h3.1L14 8.2z"
+        fill="#1E5136"
+      />
+      <rect x="12.75" y="20.3" width="2.5" height="3.2" rx="0.6" fill="#7D5E24" />
+    </svg>
+  );
+}
 
 /* ─── Reading progress bar (sits just above the fixed navbar) ──── */
 function ReadingProgress() {
@@ -974,15 +1035,42 @@ export default function DosAndDontsClient() {
             <nav aria-label="In this guide" className="hero-fade-d3 lg:col-span-5 rounded-3xl p-2" style={{ backgroundColor: T.paper, border: `1px solid ${T.hairline}` }}>
               <p className="text-xs font-bold uppercase tracking-[0.18em] px-5 pt-4 pb-2" style={{ color: T.muted }}>{copy.DosAndDontsClient_s01.t137}</p>
               <ol>
-                {GUIDE_INDEX.map((item, i) => (
-                  <li key={item.href}>
-                    <a href={item.href} className="group flex items-center gap-3 sm:gap-4 px-4 sm:px-5 py-2.5 sm:py-3 rounded-2xl transition-colors duration-200 hover:bg-[#F8F6F2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1">
-                      <span className="text-sm font-black tabular-nums w-6" style={{ color: T.purple }}>{String(i + 1).padStart(2, "0")}</span>
-                      <span className="flex-1 text-[15px] font-semibold" style={{ color: T.ink }}>{item.label}</span>
-                      <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" strokeWidth={2} style={{ color: T.muted }} />
-                    </a>
-                  </li>
-                ))}
+                {GUIDE_INDEX.map((item, i) => {
+                  const num = String(i + 1).padStart(2, "0");
+                  if (item.festive) {
+                    return (
+                      <li key={item.href} className="mt-1.5">
+                        <a
+                          href={item.href}
+                          className="group flex items-center gap-3 sm:gap-4 px-4 sm:px-5 py-3 sm:py-3.5 rounded-2xl border border-[#CFE0D2] bg-[#EDF4EE] transition-colors duration-200 hover:bg-[#E4EFE6] hover:border-[#B6CEBA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5136] focus-visible:ring-offset-1"
+                        >
+                          <span className="text-sm font-black tabular-nums w-6 self-start pt-0.5" style={{ color: "#8C6A22" }}>{num}</span>
+                          <span className="flex-1 min-w-0">
+                            <span className="block text-[10px] font-bold uppercase tracking-[0.18em] mb-0.5" style={{ color: "#8C6A22" }}>
+                              A FESTIVE SPECIAL
+                            </span>
+                            <span className="block text-[15px] font-bold leading-snug" style={{ color: "#153D27" }}>
+                              {item.label}
+                            </span>
+                          </span>
+                          <span className="flex items-center gap-2 flex-shrink-0">
+                            <FestiveTreeDetail />
+                            <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" strokeWidth={2} style={{ color: "#153D27" }} />
+                          </span>
+                        </a>
+                      </li>
+                    );
+                  }
+                  return (
+                    <li key={item.href}>
+                      <a href={item.href} className="group flex items-center gap-3 sm:gap-4 px-4 sm:px-5 py-2.5 sm:py-3 rounded-2xl transition-colors duration-200 hover:bg-[#F8F6F2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1">
+                        <span className="text-sm font-black tabular-nums w-6" style={{ color: T.purple }}>{num}</span>
+                        <span className="flex-1 text-[15px] font-semibold" style={{ color: T.ink }}>{item.label}</span>
+                        <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" strokeWidth={2} style={{ color: T.muted }} />
+                      </a>
+                    </li>
+                  );
+                })}
               </ol>
             </nav>
           </div>
@@ -1076,27 +1164,46 @@ export default function DosAndDontsClient() {
             <SectionHeader n="03" eyebrow="Cold email" accent={T.amber} title={copy.DosAndDontsClient_s02.t16} lede="Pulled from sequences that are running right now. Every one of them looks like a real email, not a broadcast." />
             <SubjectLines />
 
-            <div className="mt-12 sm:mt-16 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+            <div className="mt-14 sm:mt-16 space-y-14 sm:space-y-16">
               <div>
-                <h3 className="text-2xl font-black leading-tight tracking-tight mb-4" style={{ color: T.ink }}>The rules behind these lines</h3>
-                <ul className="flex flex-wrap gap-2">
-                  {SUBJECT_RULES.map((r) => (
-                    <li key={r} className="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold" style={{ backgroundColor: T.paper, border: `1px solid ${T.hairline}`, color: T.ink }}>
-                      <Check className="w-3.5 h-3.5" strokeWidth={3} style={{ color: T.doFill }} />{r}
-                    </li>
-                  ))}
+                <h3 className="text-2xl font-black leading-tight tracking-tight mb-8" style={{ color: T.ink }}>The rules behind these lines</h3>
+                <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-6 gap-y-8 sm:gap-8 lg:gap-10">
+                  {SUBJECT_RULES.map((rule, idx) => {
+                    const Icon = rule.kind === "icon" ? (rule.visual as LucideIcon) : null;
+                    return (
+                      <li key={rule.label} className={idx === SUBJECT_RULES.length - 1 ? "col-span-2 sm:col-span-1" : undefined}>
+                        <div className="h-12 flex items-end mb-3" style={{ color: T.ink }}>
+                          {Icon ? (
+                            <Icon className="w-9 h-9 sm:w-10 sm:h-10" strokeWidth={1.6} aria-hidden="true" />
+                          ) : (
+                            <span className="text-4xl sm:text-[2.75rem] font-black tracking-tight leading-none tabular-nums">
+                              {rule.visual as string}
+                            </span>
+                          )}
+                        </div>
+                        <p className="text-sm sm:text-[15px] font-medium leading-snug" style={{ color: T.ink2 }}>
+                          {rule.label}
+                        </p>
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
+
               <div>
-                <h3 className="text-2xl font-black leading-tight tracking-tight mb-4" style={{ color: T.ink }}>Words that can send you to spam</h3>
-                <dl className="space-y-3">
-                  {SPAM_WORDS.map((g) => (
-                    <div key={g.group} className="flex flex-col sm:flex-row sm:items-start gap-1.5 sm:gap-3">
-                      <dt className="sm:w-28 flex-shrink-0 text-xs font-bold uppercase tracking-[0.14em] sm:pt-2" style={{ color: T.muted }}>{g.group}</dt>
-                      <dd className="flex flex-wrap gap-1.5">
-                        {g.chips.map((c) => (
-                          <span key={c} className="inline-flex items-center rounded-full px-3 py-1.5 text-[13px] font-semibold" style={{ backgroundColor: T.dontSoft, color: T.dontText }}>{c}</span>
-                        ))}
+                <h3 className="text-2xl font-black leading-tight tracking-tight mb-6" style={{ color: T.ink }}>Words that can send you to spam</h3>
+                <dl className="border-y" style={{ borderColor: T.hairline }}>
+                  {SPAM_WORDS.map((g, i) => (
+                    <div
+                      key={g.group}
+                      className={`grid grid-cols-1 md:grid-cols-[28%_1fr] gap-1.5 md:gap-8 py-4 sm:py-5 items-baseline ${i > 0 ? "border-t" : ""}`}
+                      style={{ borderColor: T.hairline }}
+                    >
+                      <dt className="text-sm sm:text-[15px] font-semibold leading-relaxed" style={{ color: T.ink }}>
+                        {g.group}
+                      </dt>
+                      <dd className="text-sm sm:text-[15px] leading-relaxed break-words" style={{ color: T.dontText }}>
+                        {g.chips.join(", ")}
                       </dd>
                     </div>
                   ))}
@@ -1107,12 +1214,111 @@ export default function DosAndDontsClient() {
         </div>
       </section>
 
-      {/* Holiday special · out-of-office trick */}
-      <section id="holiday" className="py-14 sm:py-20 px-4 border-t scroll-mt-24" style={{ borderColor: T.hairline, backgroundColor: T.paper }}>
+      {/* 04 · Enrichment */}
+      <section id="enrichment" className="py-14 sm:py-20 px-4 border-t scroll-mt-24" style={{ borderColor: T.hairline, backgroundColor: T.paper }}>
+        <div className="max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+            <div className="lg:col-span-5">
+              <FadeIn>
+                <SectionHeader n="04" eyebrow="The unglamorous part" accent={T.amber} title={copy.DosAndDontsClient_s02.t17} />
+                <p className="text-base leading-relaxed -mt-4" style={{ color: T.ink2 }}>{copy.DosAndDontsClient_s02.t18}<strong style={{ color: T.ink }}>{copy.DosAndDontsClient_s02.t19}</strong>{copy.DosAndDontsClient_s02.t20}</p>
+                <p className="text-xl font-black leading-snug mt-6 pl-5 border-l-2" style={{ color: T.ink, borderColor: T.amber }}>{copy.DosAndDontsClient_s02.t21}</p>
+                <div className="mt-8">
+                  <p className="text-xs font-bold uppercase tracking-[0.18em] mb-3" style={{ color: T.muted }}>{copy.DosAndDontsClient_s02.t22}</p>
+                  <ul className="flex flex-wrap gap-2">
+                    {ENRICHMENT_TOOLS.map((t) => (
+                      <li key={t.name} className="group relative">
+                        <span className="inline-flex text-sm font-bold px-3.5 py-2 rounded-full cursor-default transition-colors duration-200 group-hover:border-[#0a0a0a]" style={{ backgroundColor: T.paper, border: `1px solid ${T.hairline}`, color: T.ink }} tabIndex={0} aria-describedby={`tool-${t.name.replace(/[^a-z]/gi, "")}`}>
+                          {t.name}
+                        </span>
+                        <span id={`tool-${t.name.replace(/[^a-z]/gi, "")}`} role="tooltip" className="pointer-events-none absolute left-0 top-full mt-2 w-56 rounded-xl px-3 py-2 text-xs leading-relaxed opacity-0 translate-y-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-y-0 z-10" style={{ backgroundColor: "#FFFFFF", border: "1px solid #E8E2D9", color: "#3D3D3D", boxShadow: "0 8px 24px rgba(0,0,0,0.10)" }}>
+                          {t.body}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </FadeIn>
+            </div>
+            <div className="lg:col-span-7">
+              <FadeIn delay={120}>
+                <EnrichDemo />
+              </FadeIn>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 05 · Free tools */}
+      <section className="py-14 sm:py-20 px-4 border-t" style={{ borderColor: T.hairline, backgroundColor: T.bg }}>
+        <div className="max-w-6xl mx-auto">
+          <FadeIn>
+            <SectionHeader n="05" eyebrow="Free tools" accent={T.green} title={copy.DosAndDontsClient_s02.t23} lede="No jargon, just what each one does and when to reach for it." />
+          </FadeIn>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {TOOLS.map((t, i) => (
+              <FadeIn key={t.href} delay={i * 60}>
+                <Link
+                  href={t.href}
+                  className="group flex flex-col h-full rounded-3xl overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_18px_40px_rgba(0,0,0,0.10)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
+                  style={{ backgroundColor: `${t.accent}0D`, border: `1.5px solid ${t.accent}55` }}
+                >
+                  <div className="h-1.5" style={{ background: `linear-gradient(90deg,${t.accent},${t.accent}99)` }} />
+                  <div className="flex flex-col flex-1 p-5 sm:p-7">
+                    <div className="flex items-start justify-between gap-4 mb-4">
+                      <span className="flex-shrink-0 w-12 h-12 rounded-2xl flex items-center justify-center shadow-md transition-transform duration-300 group-hover:scale-105" style={{ backgroundColor: t.accent, color: "#ffffff" }}>
+                        <ArrowUpRight className="w-5 h-5" strokeWidth={2.5} />
+                      </span>
+                      <span className="text-xs font-black uppercase tracking-[0.18em] px-2.5 py-1 rounded-full" style={{ backgroundColor: T.paper, color: textTone(t.accent), border: `1px solid ${t.accent}55` }}>{copy.DosAndDontsClient_s02.t24}</span>
+                    </div>
+                    <h3 className="text-xl font-black leading-snug mb-2" style={{ color: T.ink }}>{t.name}</h3>
+                    <p className="text-[15px] leading-relaxed mb-5" style={{ color: T.ink2 }}>{t.plain}</p>
+                    <p className="text-sm leading-relaxed mt-auto pt-4 border-t" style={{ color: T.muted, borderColor: `${t.accent}33` }}>
+                      <span className="font-bold" style={{ color: T.ink }}>{copy.DosAndDontsClient_s02.t25}</span>{t.useCase}
+                    </p>
+                    <span className="mt-5 inline-flex items-center justify-center gap-2 self-start rounded-full px-5 py-2.5 text-sm font-bold text-white transition-transform duration-300 group-hover:translate-x-0.5" style={{ backgroundColor: textTone(t.accent), boxShadow: `0 6px 16px ${t.accent}55` }}>{copy.DosAndDontsClient_s02.t26}<ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" strokeWidth={2.5} />
+                    </span>
+                  </div>
+                </Link>
+              </FadeIn>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 06 · Self-audit */}
+      <section id="score" className="py-14 sm:py-20 px-4 border-t scroll-mt-24" style={{ borderColor: T.hairline, backgroundColor: T.paper }}>
+        <div className="max-w-4xl mx-auto">
+          <FadeIn>
+            <SectionHeader n="06" eyebrow="Self-audit" title={copy.DosAndDontsClient_s02.t27} />
+            <SelfAudit />
+          </FadeIn>
+
+          <div className="mt-10">
+            <AskYourAI resources={AI_RESOURCES} />
+          </div>
+
+          <FadeIn>
+            <div className="mt-6 rounded-3xl p-5 sm:p-8 grid grid-cols-1 md:grid-cols-[1fr_auto] gap-6 md:items-center" style={{ backgroundColor: T.amberSoft, border: `1px solid ${T.amberBorder}` }}>
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.18em] mb-2" style={{ color: textTone(T.amber) }}>{copy.DosAndDontsClient_s02.t28}</p>
+                <h3 className="text-2xl font-black leading-tight mb-2" style={{ color: T.ink }}>{copy.DosAndDontsClient_s03.t01}</h3>
+                <p className="text-sm leading-relaxed" style={{ color: T.muted }}>{copy.DosAndDontsClient_s03.t02}</p>
+              </div>
+              <div className="md:min-w-[20rem]">
+                <NewsletterForm inputId="dos-donts-newsletter-email" compact />
+              </div>
+            </div>
+          </FadeIn>
+        </div>
+      </section>
+
+      {/* 07 · Holiday special · out-of-office trick */}
+      <section id="holiday" className="py-14 sm:py-20 px-4 border-t scroll-mt-24" style={{ borderColor: T.hairline, backgroundColor: T.bg }}>
         <div className="max-w-6xl mx-auto">
           <FadeIn>
             <SectionHeader
-              n="04"
+              n="07"
               eyebrow="Holiday special"
               accent={T.gold}
               title={<>Your best leads this December are the ones who &ldquo;replied&rdquo; with an out-of-office.</>}
@@ -1152,102 +1358,54 @@ export default function DosAndDontsClient() {
         </div>
       </section>
 
-      {/* 04 · Enrichment */}
-      <section id="enrichment" className="py-14 sm:py-20 px-4 border-t scroll-mt-24" style={{ borderColor: T.hairline, backgroundColor: T.paper }}>
-        <div className="max-w-6xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-            <div className="lg:col-span-5">
-              <FadeIn>
-                <SectionHeader n="05" eyebrow="The unglamorous part" accent={T.amber} title={copy.DosAndDontsClient_s02.t17} />
-                <p className="text-base leading-relaxed -mt-4" style={{ color: T.ink2 }}>{copy.DosAndDontsClient_s02.t18}<strong style={{ color: T.ink }}>{copy.DosAndDontsClient_s02.t19}</strong>{copy.DosAndDontsClient_s02.t20}</p>
-                <p className="text-xl font-black leading-snug mt-6 pl-5 border-l-2" style={{ color: T.ink, borderColor: T.amber }}>{copy.DosAndDontsClient_s02.t21}</p>
-                <div className="mt-8">
-                  <p className="text-xs font-bold uppercase tracking-[0.18em] mb-3" style={{ color: T.muted }}>{copy.DosAndDontsClient_s02.t22}</p>
-                  <ul className="flex flex-wrap gap-2">
-                    {ENRICHMENT_TOOLS.map((t) => (
-                      <li key={t.name} className="group relative">
-                        <span className="inline-flex text-sm font-bold px-3.5 py-2 rounded-full cursor-default transition-colors duration-200 group-hover:border-[#0a0a0a]" style={{ backgroundColor: T.paper, border: `1px solid ${T.hairline}`, color: T.ink }} tabIndex={0} aria-describedby={`tool-${t.name.replace(/[^a-z]/gi, "")}`}>
-                          {t.name}
-                        </span>
-                        <span id={`tool-${t.name.replace(/[^a-z]/gi, "")}`} role="tooltip" className="pointer-events-none absolute left-0 top-full mt-2 w-56 rounded-xl px-3 py-2 text-xs leading-relaxed opacity-0 translate-y-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-y-0 z-10" style={{ backgroundColor: "#FFFFFF", border: "1px solid #E8E2D9", color: "#3D3D3D", boxShadow: "0 8px 24px rgba(0,0,0,0.10)" }}>
-                          {t.body}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </FadeIn>
+      {/* TJ's favourite reels (3 up, 3 below) */}
+      <section className="py-14 sm:py-20 px-4 border-t" style={{ borderColor: T.hairline, backgroundColor: T.paper }}>
+        <div className="max-w-5xl mx-auto">
+          <FadeIn className="mb-10">
+            <div className="flex items-center gap-3 mb-4">
+              <span aria-hidden="true" className="h-px w-8" style={{ backgroundColor: T.gold }} />
+              <span className="text-xs font-bold uppercase tracking-[0.18em]" style={{ color: textTone(T.amber) }}>Watch on Instagram</span>
             </div>
-            <div className="lg:col-span-7">
-              <FadeIn delay={120}>
-                <EnrichDemo />
-              </FadeIn>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 05 · Free tools */}
-      <section className="py-14 sm:py-20 px-4 border-t" style={{ borderColor: T.hairline, backgroundColor: T.bg }}>
-        <div className="max-w-6xl mx-auto">
-          <FadeIn>
-            <SectionHeader n="06" eyebrow="Free tools" accent={T.green} title={copy.DosAndDontsClient_s02.t23} lede="No jargon, just what each one does and when to reach for it." />
+            <h2 className="text-[1.75rem] sm:text-4xl font-black leading-tight tracking-tight max-w-3xl" style={{ color: T.ink }}>
+              We&rsquo;ve picked 6 of our favourite reels from TJ to give you a little head start. Dive in and see what clicks!
+            </h2>
           </FadeIn>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {TOOLS.map((t, i) => (
-              <FadeIn key={t.href} delay={i * 60}>
-                <Link
-                  href={t.href}
-                  className="group flex flex-col h-full rounded-3xl overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_18px_40px_rgba(0,0,0,0.10)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
-                  style={{ backgroundColor: `${t.accent}0D`, border: `1.5px solid ${t.accent}55` }}
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 justify-items-center">
+            {TJ_REELS.map((reel, i) => (
+              <FadeIn key={reel.url} delay={(i % 3) * 110} className="w-full flex justify-center">
+                <a
+                  href={reel.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group relative block w-full max-w-[280px] rounded-2xl border overflow-hidden bg-white shadow-lg transition-transform duration-300 hover:-translate-y-1.5 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
+                  style={{ borderColor: T.hairline, aspectRatio: "9 / 16" }}
                 >
-                  <div className="h-1.5" style={{ background: `linear-gradient(90deg,${t.accent},${t.accent}99)` }} />
-                  <div className="flex flex-col flex-1 p-5 sm:p-7">
-                    <div className="flex items-start justify-between gap-4 mb-4">
-                      <span className="flex-shrink-0 w-12 h-12 rounded-2xl flex items-center justify-center shadow-md transition-transform duration-300 group-hover:scale-105" style={{ backgroundColor: t.accent, color: "#ffffff" }}>
-                        <ArrowUpRight className="w-5 h-5" strokeWidth={2.5} />
-                      </span>
-                      <span className="text-xs font-black uppercase tracking-[0.18em] px-2.5 py-1 rounded-full" style={{ backgroundColor: T.paper, color: textTone(t.accent), border: `1px solid ${t.accent}55` }}>{copy.DosAndDontsClient_s02.t24}</span>
-                    </div>
-                    <h3 className="text-xl font-black leading-snug mb-2" style={{ color: T.ink }}>{t.name}</h3>
-                    <p className="text-[15px] leading-relaxed mb-5" style={{ color: T.ink2 }}>{t.plain}</p>
-                    <p className="text-sm leading-relaxed mt-auto pt-4 border-t" style={{ color: T.muted, borderColor: `${t.accent}33` }}>
-                      <span className="font-bold" style={{ color: T.ink }}>{copy.DosAndDontsClient_s02.t25}</span>{t.useCase}
-                    </p>
-                    <span className="mt-5 inline-flex items-center justify-center gap-2 self-start rounded-full px-5 py-2.5 text-sm font-bold text-white transition-transform duration-300 group-hover:translate-x-0.5" style={{ backgroundColor: textTone(t.accent), boxShadow: `0 6px 16px ${t.accent}55` }}>{copy.DosAndDontsClient_s02.t26}<ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" strokeWidth={2.5} />
+                  <Image
+                    src={reel.image}
+                    alt={reel.title}
+                    fill
+                    sizes="280px"
+                    className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                  />
+                  <span className="absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-black/35 to-transparent" aria-hidden="true" />
+                  <span className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/75 to-transparent" aria-hidden="true" />
+                  <span className="absolute inset-x-0 bottom-0 p-4">
+                    <span className="block text-sm font-black leading-snug mb-2" style={{ color: "#ffffff" }}>
+                      {reel.title}
                     </span>
-                  </div>
-                </Link>
+                    <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full" style={{ backgroundColor: T.gold, color: "#0a0a0a" }}>
+                      Watch on Instagram
+                      <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3} aria-hidden="true">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M7 17L17 7M9 7h8v8" />
+                      </svg>
+                    </span>
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </span>
+                </a>
               </FadeIn>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* 06 · Self-audit */}
-      <section id="score" className="py-14 sm:py-20 px-4 border-t scroll-mt-24" style={{ borderColor: T.hairline, backgroundColor: T.paper }}>
-        <div className="max-w-4xl mx-auto">
-          <FadeIn>
-            <SectionHeader n="07" eyebrow="Self-audit" title={copy.DosAndDontsClient_s02.t27} />
-            <SelfAudit />
-          </FadeIn>
-
-          <div className="mt-10">
-            <AskYourAI resources={AI_RESOURCES} />
-          </div>
-
-          <FadeIn>
-            <div className="mt-6 rounded-3xl p-5 sm:p-8 grid grid-cols-1 md:grid-cols-[1fr_auto] gap-6 md:items-center" style={{ backgroundColor: T.amberSoft, border: `1px solid ${T.amberBorder}` }}>
-              <div>
-                <p className="text-xs font-bold uppercase tracking-[0.18em] mb-2" style={{ color: textTone(T.amber) }}>{copy.DosAndDontsClient_s02.t28}</p>
-                <h3 className="text-2xl font-black leading-tight mb-2" style={{ color: T.ink }}>{copy.DosAndDontsClient_s03.t01}</h3>
-                <p className="text-sm leading-relaxed" style={{ color: T.muted }}>{copy.DosAndDontsClient_s03.t02}</p>
-              </div>
-              <div className="md:min-w-[20rem]">
-                <NewsletterForm inputId="dos-donts-newsletter-email" compact />
-              </div>
-            </div>
-          </FadeIn>
         </div>
       </section>
 
