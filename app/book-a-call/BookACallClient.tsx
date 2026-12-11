@@ -19,6 +19,7 @@ import InnerLayout from "../components/InnerLayout";
 import Breadcrumbs from "../components/Breadcrumbs";
 import FadeIn from "../components/FadeIn";
 import bookACall from "@/content/site-copy/book-a-call.json";
+import { warmZohoBookings } from "@/lib/zoho-preconnect";
 
 // The page's words are edited in the admin (Book a call page): content/site-copy/book-a-call.json.
 const copy = bookACall;
@@ -27,7 +28,15 @@ const FAQS = copy.faqs.map((f) => ({ q: f.question, a: f.answer }));
 export default function BookACallClient() {
   const router = useRouter();
   const [calendarLoaded, setCalendarLoaded] = useState(false);
+  const [slowLoad, setSlowLoad] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+
+  useEffect(() => {
+    warmZohoBookings();
+    if (calendarLoaded) return;
+    const t = window.setTimeout(() => setSlowLoad(true), 4000);
+    return () => window.clearTimeout(t);
+  }, [calendarLoaded]);
 
   // Listen to Zoho Bookings completion messages
   useEffect(() => {
@@ -283,15 +292,27 @@ export default function BookACallClient() {
                     {/* Direct Embedded Zoho Bookings Container */}
                     <div className="relative min-h-[750px] bg-white">
                       {!calendarLoaded && (
-                        <div className="absolute inset-0 flex flex-col items-center justify-center bg-white z-10 py-20">
+                        <div className="absolute inset-0 flex flex-col items-center justify-center bg-white z-10 py-20 px-4 text-center">
                           <div className="w-9 h-9 rounded-full border-2 border-[#E8E2D9] border-t-[#F5B731] animate-spin mb-3" />
                           <p className="text-xs text-[#71675E] font-medium">{copy.calendarLoading}</p>
+                          {slowLoad && (
+                            <a
+                              href={zohoExternalUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="mt-3 text-xs font-bold text-[#A14A08] hover:underline inline-flex items-center gap-1"
+                            >
+                              <span>{copy.calendarOpenTab}</span>
+                              <ExternalLink className="w-3.5 h-3.5" />
+                            </a>
+                          )}
                         </div>
                       )}
                       <iframe
                         src={zohoEmbedUrl}
                         width="100%"
                         height="780px"
+                        loading="eager"
                         title="Select a Date and Time - Zoho Bookings"
                         className="w-full border-0 block"
                         style={{
@@ -299,8 +320,7 @@ export default function BookACallClient() {
                           height: "780px",
                           border: "none",
                         }}
-                        allow="camera; microphone; autoplay; encrypted-media; fullscreen"
-                        allowFullScreen
+                        allow="fullscreen"
                         onLoad={() => setCalendarLoaded(true)}
                       />
                     </div>

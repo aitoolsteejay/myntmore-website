@@ -68,6 +68,27 @@ const T = {
   dontSoft: "rgba(185,28,28,0.10)",
 } as const;
 
+/* Scoped palette for Section 07 · December Holiday Special */
+const HOLIDAY = {
+  bg: "#DCE7DD",
+  bgAccent: "#E8EFE5",
+  pillBg: "#CEDDCE",
+  forest: "#436252",
+  forestDark: "#34563F",
+  sageBorder: "#BCCDBD",
+  headerTint: "#EEF4EE",
+  headerBorder: "#D7E3D8",
+  gold: "#C4AA72",
+  goldText: "#6E5520",
+  goldSoft: "#F4ECD8",
+  champagneBg: "#FAF6EC",
+  champagneBorder: "#D8C6A0",
+  warmWhite: "#FDFCF9",
+  lightText: "#F8F5ED",
+  secondary: "#59655B",
+  shadow: "0 4px 16px rgba(52, 86, 63, 0.05)",
+} as const;
+
 const PAGE_URL = `${SITE_URL}/resources/guides/dos-and-donts-of-outreach`;
 const TITLE = "Pattern Disruption: The Do's and Don'ts of Cold Outreach";
 const DESCRIPTION = "Why most outreach gets deleted without being read, how pattern disruption actually works, what to send on LinkedIn vs. cold email, what data enrichment is, and the free tools to build better outreach.";
@@ -744,6 +765,62 @@ function SubjectLines() {
   );
 }
 
+function FourPointSparkle({ className = "w-3.5 h-3.5", color = "currentColor" }: { className?: string; color?: string }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 20 20" className={className} fill="none">
+      <path
+        d="M10 1.5l1.8 5.2L17 8.5l-5.2 1.8L10 15.5l-1.8-5.2L3 8.5l5.2-1.8L10 1.5z"
+        fill={color}
+      />
+    </svg>
+  );
+}
+
+function HolidayDecorations() {
+  return (
+    <div aria-hidden="true" className="hidden xl:block pointer-events-none select-none">
+      {/* Top-left delicate pine branch & champagne-gold stars */}
+      <svg
+        viewBox="0 0 180 180"
+        className="absolute top-8 left-3 2xl:left-10 w-36 h-36 opacity-[0.11]"
+        fill="none"
+      >
+        <path
+          d="M18 22C52 48 86 78 122 118"
+          stroke={HOLIDAY.forestDark}
+          strokeWidth="1.4"
+          strokeLinecap="round"
+        />
+        <path
+          d="M42 40L26 62M42 40L64 30M64 60L46 84M64 60L88 48M88 83L70 106M88 83L112 72M108 103L94 124M108 103L132 95"
+          stroke={HOLIDAY.forestDark}
+          strokeWidth="1.2"
+          strokeLinecap="round"
+        />
+        <path d="M138 38l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5 2.5-7z" fill={HOLIDAY.gold} />
+        <path d="M40 120l1.8 5 5 1.8-5 1.8-1.8 5-1.8-5-5-1.8 5-1.8 1.8-5z" fill={HOLIDAY.gold} />
+      </svg>
+
+      {/* Bottom-right minimal Christmas tree outline & champagne-gold star */}
+      <svg
+        viewBox="0 0 180 210"
+        className="absolute bottom-10 right-3 2xl:right-10 w-36 h-44 opacity-[0.11]"
+        fill="none"
+      >
+        <path d="M90 14l2.8 7.5 7.5 2.8-7.5 2.8L90 34.6l-2.8-7.5-7.5-2.8 7.5-2.8L90 14z" fill={HOLIDAY.gold} />
+        <path
+          d="M90 42L60 88h18L50 132h22L44 174h92l-28-42h22L102 88h18L90 42z"
+          stroke={HOLIDAY.forestDark}
+          strokeWidth="1.3"
+          strokeLinejoin="round"
+        />
+        <path d="M90 174v20" stroke={HOLIDAY.forestDark} strokeWidth="1.5" strokeLinecap="round" />
+        <path d="M36 58l1.8 5 5 1.8-5 1.8-1.8 5-1.8-5-5-1.8 5-1.8 1.8-5z" fill={HOLIDAY.gold} />
+      </svg>
+    </div>
+  );
+}
+
 /* ─── Interactive: decode an out-of-office reply ───────────────── */
 function OooDecoder() {
   const [found, setFound] = useState<string[]>([]);
@@ -757,8 +834,8 @@ function OooDecoder() {
           type="button"
           aria-expanded={open}
           onClick={() => toggle(k)}
-          className="font-black underline decoration-dotted underline-offset-4 cursor-pointer rounded px-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1"
-          style={{ color: T.ink, backgroundColor: open ? "rgba(245,183,49,0.35)" : T.amberSoft }}
+          className="font-black underline decoration-dotted underline-offset-4 cursor-pointer rounded px-1 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#436252] focus-visible:ring-offset-1"
+          style={{ color: T.ink, backgroundColor: open ? "rgba(196, 170, 114, 0.34)" : HOLIDAY.goldSoft }}
         >
           {item.label}
         </button>
@@ -771,18 +848,27 @@ function OooDecoder() {
     );
   };
   return (
-    <div className="rounded-3xl overflow-hidden" style={{ backgroundColor: T.paper, border: `1px solid ${T.hairline}` }}>
-      <div className="flex items-center justify-between gap-3 px-5 py-3 border-b" style={{ borderColor: T.hairline, backgroundColor: T.bg }}>
-        <p className="text-xs font-bold uppercase tracking-[0.18em]" style={{ color: T.muted }}>Decode this out-of-office <span className="normal-case tracking-normal font-semibold">(example)</span></p>
-        <span aria-live="polite" className="text-xs font-black tabular-nums rounded-full px-3 py-1" style={{ backgroundColor: found.length === 3 ? T.doSoft : T.amberSoft, color: found.length === 3 ? T.doText : textTone(T.amber) }}>{found.length} of 3 secrets found.</span>
+    <div
+      className="rounded-3xl overflow-hidden transition-[border-color,box-shadow] duration-200 hover:border-[#9EB5A0] hover:shadow-[0_8px_24px_rgba(52,86,63,0.08)]"
+      style={{ backgroundColor: HOLIDAY.warmWhite, border: `1px solid ${HOLIDAY.sageBorder}`, boxShadow: HOLIDAY.shadow }}
+    >
+      <div className="flex items-center justify-between gap-3 px-5 py-3 border-b" style={{ borderColor: HOLIDAY.headerBorder, backgroundColor: HOLIDAY.headerTint }}>
+        <p className="text-xs font-bold uppercase tracking-[0.18em]" style={{ color: HOLIDAY.secondary }}>Decode this out-of-office <span className="normal-case tracking-normal font-semibold">(example)</span></p>
+        <span
+          aria-live="polite"
+          className="text-xs font-black tabular-nums rounded-full px-3 py-1"
+          style={{ backgroundColor: found.length === 3 ? T.doSoft : HOLIDAY.goldSoft, color: found.length === 3 ? T.doText : HOLIDAY.goldText }}
+        >
+          {found.length} of 3 secrets found.
+        </span>
       </div>
       <div className="px-5 sm:px-6 py-5">
-        <p className="text-sm mb-4" style={{ color: T.muted }}><span className="font-bold" style={{ color: T.ink }}>Subject:</span> Automatic reply: quick one</p>
+        <p className="text-sm mb-4" style={{ color: HOLIDAY.secondary }}><span className="font-bold" style={{ color: T.ink }}>Subject:</span> Automatic reply: quick one</p>
         <p className="text-[15px] leading-8" style={{ color: T.ink2 }}>
           Hi, I&rsquo;m out of office and {secret("date")}. For anything urgent, please contact {secret("backup")}. You can also reach me on {secret("phone")}.
         </p>
-        <p className="text-sm mt-4" style={{ color: T.muted }}>Aarav Kapoor, Example Co.</p>
-        {found.length === 0 && <p className="text-xs mt-4 font-semibold" style={{ color: T.muted }}>Tap the highlighted bits.</p>}
+        <p className="text-sm mt-4" style={{ color: HOLIDAY.secondary }}>Aarav Kapoor, Example Co.</p>
+        {found.length === 0 && <p className="text-xs mt-4 font-semibold" style={{ color: HOLIDAY.secondary }}>Tap the highlighted bits.</p>}
         {found.length === 3 && <p className="card-fade-up text-sm mt-4 font-bold" style={{ color: T.doText }}>All three found. One auto-reply, three things you didn&rsquo;t have before.</p>}
       </div>
     </div>
@@ -804,9 +890,12 @@ function OooFollowUp() {
     }
   }
   return (
-    <div className="rounded-3xl overflow-hidden" style={{ backgroundColor: T.paper, border: `1px solid ${T.hairline}` }}>
-      <div className="px-5 py-3 border-b" style={{ borderColor: T.hairline, backgroundColor: T.bg }}>
-        <p className="text-xs font-bold uppercase tracking-[0.18em]" style={{ color: T.muted }}>Write the follow-up</p>
+    <div
+      className="rounded-3xl overflow-hidden transition-[border-color,box-shadow] duration-200 hover:border-[#9EB5A0] hover:shadow-[0_8px_24px_rgba(52,86,63,0.08)]"
+      style={{ backgroundColor: HOLIDAY.warmWhite, border: `1px solid ${HOLIDAY.sageBorder}`, boxShadow: HOLIDAY.shadow }}
+    >
+      <div className="px-5 py-3 border-b" style={{ borderColor: HOLIDAY.headerBorder, backgroundColor: HOLIDAY.headerTint }}>
+        <p className="text-xs font-bold uppercase tracking-[0.18em]" style={{ color: HOLIDAY.secondary }}>Write the follow-up</p>
       </div>
       <div className="px-5 sm:px-6 py-5">
         <p className="text-sm font-semibold mb-3" style={{ color: T.ink }}>Pick the return date from the auto-reply:</p>
@@ -814,14 +903,27 @@ function OooFollowUp() {
           {OOO_DATES.map((d) => {
             const on = d.day === day;
             return (
-              <button key={d.day} type="button" aria-pressed={on} onClick={() => setDay(d.day)} className="min-h-[44px] rounded-full px-4 text-sm font-bold cursor-pointer transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1" style={{ backgroundColor: on ? T.ink : "transparent", color: on ? "#fff" : T.ink, border: `1px solid ${on ? T.ink : T.hairline}` }}>{d.label}</button>
+              <button
+                key={d.day}
+                type="button"
+                aria-pressed={on}
+                onClick={() => setDay(d.day)}
+                className="min-h-[44px] rounded-full px-4 text-sm font-bold cursor-pointer transition-colors duration-200 hover:bg-[#EEF4EE] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#436252] focus-visible:ring-offset-1"
+                style={{
+                  backgroundColor: on ? HOLIDAY.forest : "#FFFFFF",
+                  color: on ? HOLIDAY.lightText : T.ink2,
+                  border: `1px solid ${on ? HOLIDAY.forest : "#D3DDD4"}`,
+                }}
+              >
+                {d.label}
+              </button>
             );
           })}
         </div>
         <div className="flex items-start gap-3 rounded-2xl p-4" style={{ backgroundColor: T.doSoft }}>
           <Mark kind="do" />
           <p className="flex-1 text-[15px] leading-relaxed" style={{ color: T.doText }}>&ldquo;{msg}&rdquo;</p>
-          <button type="button" onClick={copyMsg} className="flex-shrink-0 inline-flex min-h-[44px] items-center gap-1.5 text-xs font-bold rounded-full px-4 py-2 bg-white cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1" style={{ color: T.ink, border: `1px solid ${T.hairline}` }}>
+          <button type="button" onClick={copyMsg} className="flex-shrink-0 inline-flex min-h-[44px] items-center gap-1.5 text-xs font-bold rounded-full px-4 py-2 bg-white cursor-pointer transition-colors duration-200 hover:bg-[#F5F7F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#436252] focus-visible:ring-offset-1" style={{ color: T.ink, border: `1px solid ${HOLIDAY.sageBorder}` }}>
             {copied ? <Check className="w-3.5 h-3.5" strokeWidth={3} style={{ color: T.doFill }} /> : <Copy className="w-3.5 h-3.5" strokeWidth={2.5} />}
             {copied ? "Copied" : "Copy"}
           </button>
@@ -1314,24 +1416,49 @@ export default function DosAndDontsClient() {
       </section>
 
       {/* 07 · Holiday special · out-of-office trick */}
-      <section id="holiday" className="py-14 sm:py-20 px-4 border-t scroll-mt-24" style={{ borderColor: T.hairline, backgroundColor: T.bg }}>
-        <div className="max-w-6xl mx-auto">
+      <section
+        id="holiday"
+        className="relative py-14 sm:py-20 px-4 border-y overflow-hidden scroll-mt-24"
+        style={{
+          borderColor: HOLIDAY.sageBorder,
+          backgroundColor: HOLIDAY.bg,
+          backgroundImage: `radial-gradient(ellipse 75% 60% at 50% 18%, ${HOLIDAY.bgAccent} 0%, ${HOLIDAY.bg} 72%)`,
+        }}
+      >
+        <HolidayDecorations />
+        <div className="relative z-10 max-w-6xl mx-auto">
           <FadeIn>
-            <SectionHeader
-              n="07"
-              eyebrow="Holiday special"
-              accent={T.gold}
-              title={<>Your best leads this December are the ones who &ldquo;replied&rdquo; with an out-of-office.</>}
-              lede="Send cold emails over Christmas and New Year, and you'll get a pile of auto-replies. Don't delete them. Each one hands you something you didn't have before."
-            />
+            <div className="mb-8 sm:mb-10">
+              <div
+                className="inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-bold uppercase tracking-[0.16em] mb-4"
+                style={{ backgroundColor: HOLIDAY.pillBg, color: HOLIDAY.forestDark }}
+              >
+                <FourPointSparkle className="w-3.5 h-3.5" color={HOLIDAY.forestDark} />
+                <span>07 &middot; Holiday special</span>
+              </div>
+              <h2 className="text-[1.75rem] sm:text-4xl font-black leading-tight tracking-tight" style={{ color: T.ink }}>
+                Your best leads <span style={{ color: HOLIDAY.forestDark }}>this December</span> are the ones who &ldquo;replied&rdquo; with an out-of-office.
+              </h2>
+              <p className="text-base sm:text-lg leading-relaxed mt-4 max-w-2xl" style={{ color: HOLIDAY.secondary }}>
+                Send cold emails over Christmas and New Year, and you&apos;ll get a pile of auto-replies. Don&apos;t delete them. Each one hands you something you didn&apos;t have before.
+              </p>
+            </div>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-start">
               <OooDecoder />
-              <div className="rounded-3xl p-6 sm:p-7" style={{ backgroundColor: T.amberSoft, border: `1px solid ${T.amberBorder}` }}>
-                <p className="text-xs font-bold uppercase tracking-[0.18em] mb-4" style={{ color: textTone(T.amber) }}>What to do with it</p>
+              <div
+                className="rounded-3xl p-6 sm:p-7 transition-[border-color,box-shadow] duration-200 hover:border-[#C4AA72] hover:shadow-[0_8px_24px_rgba(52,86,63,0.08)]"
+                style={{ backgroundColor: HOLIDAY.champagneBg, border: `1px solid ${HOLIDAY.champagneBorder}`, boxShadow: HOLIDAY.shadow }}
+              >
+                <p className="text-xs font-bold uppercase tracking-[0.18em] mb-4" style={{ color: HOLIDAY.forestDark }}>What to do with it</p>
                 <ol className="space-y-3">
                   {OOO_STEPS.map((st, i) => (
                     <li key={st} className="flex items-start gap-3">
-                      <span className="flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-xs font-black" style={{ backgroundColor: T.ink, color: "#fff" }}>{i + 1}</span>
+                      <span
+                        className="flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-xs font-black"
+                        style={{ backgroundColor: HOLIDAY.forest, color: HOLIDAY.lightText }}
+                      >
+                        {i + 1}
+                      </span>
                       <span className="text-[15px] leading-relaxed font-semibold" style={{ color: T.ink }}>{st}</span>
                     </li>
                   ))}
@@ -1340,31 +1467,51 @@ export default function DosAndDontsClient() {
             </div>
             <div className="mt-6 lg:mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-start">
               <OooFollowUp />
-              <div className="rounded-3xl overflow-hidden" style={{ backgroundColor: T.paper, border: `1px solid ${T.hairline}` }}>
-                <div className="grid grid-cols-2 text-xs font-bold uppercase tracking-[0.18em] border-b" style={{ borderColor: T.hairline, backgroundColor: T.bg }}>
+              <div
+                className="rounded-3xl overflow-hidden transition-[border-color,box-shadow] duration-200 hover:border-[#9EB5A0] hover:shadow-[0_8px_24px_rgba(52,86,63,0.08)]"
+                style={{ backgroundColor: T.paper, border: `1px solid ${HOLIDAY.sageBorder}`, boxShadow: HOLIDAY.shadow }}
+              >
+                <div className="grid grid-cols-2 text-xs font-bold uppercase tracking-[0.18em] border-b" style={{ borderColor: HOLIDAY.headerBorder, backgroundColor: HOLIDAY.headerTint }}>
                   <span className="px-5 py-3" style={{ color: T.doText }}>Do</span>
                   <span className="px-5 py-3" style={{ color: T.dontText }}>Don&rsquo;t</span>
                 </div>
                 {OOO_DOS.map(([d, n], i) => (
-                  <div key={d} className={`grid grid-cols-2 ${i > 0 ? "border-t" : ""}`} style={{ borderColor: T.hairline }}>
+                  <div key={d} className={`grid grid-cols-2 ${i > 0 ? "border-t" : ""}`} style={{ borderColor: "#E6EDE6" }}>
                     <div className="flex items-start gap-2.5 px-5 py-3.5"><Mark kind="do" /><span className="text-sm font-semibold" style={{ color: T.ink }}>{d}</span></div>
                     <div className="flex items-start gap-2.5 px-5 py-3.5"><Mark kind="dont" /><span className="text-sm font-semibold" style={{ color: T.ink }}>{n}</span></div>
                   </div>
                 ))}
               </div>
             </div>
-            <p className="mt-8 text-lg sm:text-xl font-black text-center" style={{ color: T.ink }}>The replies you collect in December are the meetings you book in January!</p>
+
+            <div
+              className="mt-8 sm:mt-10 rounded-3xl px-6 py-6 sm:px-10 sm:py-7 text-center"
+              style={{
+                backgroundColor: HOLIDAY.forest,
+                color: HOLIDAY.lightText,
+                border: "1px solid rgba(196, 170, 114, 0.28)",
+                boxShadow: "0 4px 16px rgba(52, 86, 63, 0.12)",
+              }}
+            >
+              <p className="inline-flex items-center justify-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.18em] mb-2" style={{ color: HOLIDAY.gold }}>
+                <FourPointSparkle className="w-3.5 h-3.5" color={HOLIDAY.gold} />
+                <span>A LITTLE DECEMBER REMINDER</span>
+              </p>
+              <p className="text-lg sm:text-xl font-black leading-snug" style={{ color: HOLIDAY.lightText }}>
+                The replies you collect in December are the meetings you book in January!
+              </p>
+            </div>
           </FadeIn>
         </div>
       </section>
 
       {/* TJ's favourite reels (3 up, 3 below) */}
-      <section className="py-14 sm:py-20 px-4 border-t" style={{ borderColor: T.hairline, backgroundColor: T.paper }}>
+      <section className="py-14 sm:py-20 px-4" style={{ backgroundColor: T.paper }}>
         <div className="max-w-5xl mx-auto">
           <FadeIn className="mb-10">
             <div className="flex items-center gap-3 mb-4">
               <span aria-hidden="true" className="h-px w-8" style={{ backgroundColor: T.gold }} />
-              <span className="text-xs font-bold uppercase tracking-[0.18em]" style={{ color: textTone(T.amber) }}>Watch on Instagram</span>
+              <span className="text-xs font-bold uppercase tracking-[0.18em]" style={{ color: textTone(T.amber) }}>A little scrolling that actually pays off!</span>
             </div>
             <h2 className="text-[1.75rem] sm:text-4xl font-black leading-tight tracking-tight max-w-3xl" style={{ color: T.ink }}>
               We&rsquo;ve picked 6 of our favourite reels from TJ to give you a little head start. Dive in and see what clicks!

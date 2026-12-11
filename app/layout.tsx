@@ -100,6 +100,9 @@ export default function RootLayout({
           }}
         />
         <link rel="preconnect" href="https://www.googletagmanager.com" />
+        <link rel="dns-prefetch" href="https://meetingwithteejay.zohobookings.com" />
+        <link rel="dns-prefetch" href="https://static.zohocdn.com" />
+        <link rel="dns-prefetch" href="https://us4-internaliplocation.zoho.com" />
         <JsonLd data={organizationSchema} />
       </head>
       <body className="bg-background text-white antialiased">

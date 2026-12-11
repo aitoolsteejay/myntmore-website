@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { getSiteSettings } from "@/lib/site-settings";
 import { EVENTS, isUpcoming } from "@/lib/events-data";
 import { OPEN_REGISTRATION } from "@/components/events/RegistrationModal";
+import { warmZohoBookings } from "@/lib/zoho-preconnect";
 
 const SERVICE_LINKS = [
   { label: "LinkedIn Outreach & Automation", href: "/services/linkedin-outreach" },
@@ -270,7 +271,13 @@ export default function Navbar() {
                 <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
               </button>
             ) : (
-              <Link href={ctaHref} className="btn-dark px-5 py-2.5 text-sm font-semibold inline-flex items-center gap-1.5">
+              <Link
+                href={ctaHref}
+                onMouseEnter={warmZohoBookings}
+                onFocus={warmZohoBookings}
+                onTouchStart={warmZohoBookings}
+                className="btn-dark px-5 py-2.5 text-sm font-semibold inline-flex items-center gap-1.5"
+              >
                 {ctaLabel}
                 <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
               </Link>
