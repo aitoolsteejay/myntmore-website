@@ -39,8 +39,7 @@ const TYPE_SECTIONS: Record<string, Rule[]> = {
   siteAbout: [
     { title: "Top of the page", match: ["badge", "heading", "lead"] },
     { title: "Figures strip", match: ["credentials"] },
-    { title: "Founder and story", match: ["photoAlt", "name", "nameLine", "linkedinButton", "linkedinUrl", "bio"] },
-    { title: "Philosophy and quote", match: ["philosophy*", "quote*"] },
+    { title: "Founder and story", match: ["founderBadge", "photoAlt", "name", "nameLine", "linkedinButton", "linkedinUrl", "bio"] },
     { title: "Expertise chips", match: ["expertise*"] },
     { title: "Closing section", match: ["cta*"] },
   ],

@@ -99,9 +99,13 @@ export default function AboutUs() {
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black mb-6 leading-tight hero-fade-d1" style={{ color: "#0a0a0a" }}>
             {copy.heading}
           </h1>
-          <p className="text-lg sm:text-xl leading-relaxed max-w-2xl hero-fade-d2 speakable-lead" style={{ color: "#52525B" }}>
-            {copy.lead}
-          </p>
+          <div className="space-y-4 max-w-2xl hero-fade-d2 speakable-lead">
+            {copy.lead.split(/\n\s*\n/).map((paragraph, i) => (
+              <p key={i} className="text-lg sm:text-xl leading-relaxed" style={{ color: "#52525B" }}>
+                <RichText text={paragraph} linkClassName="underline font-semibold hover:text-[#A14A08]" />
+              </p>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -109,7 +113,7 @@ export default function AboutUs() {
         <FadeIn><div className="max-w-4xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-6">
           {CREDENTIALS.map((c) => (
             <div key={c.stat} className="text-center">
-              <div className="text-3xl sm:text-4xl font-black mb-1" style={{ color: textTone(c.accent) }}><StatTicker value={c.stat} /></div>
+              <div className="text-3xl sm:text-4xl font-black mb-1 tabular-nums" style={{ color: textTone(c.accent) }}><StatTicker value={c.stat} delay={250} duration={1800} /></div>
               <div className="text-xs" style={{ color: "#71675E" }}>{c.label}</div>
             </div>
           ))}
@@ -117,49 +121,42 @@ export default function AboutUs() {
       </section>
 
       <section className="py-20 px-4">
-        <div className="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-
-          {/* Photo + name card */}
-          <div className="flex flex-col items-center lg:items-start gap-6">
-            <div className="relative w-72 h-80 sm:w-80 sm:h-96 rounded-2xl overflow-hidden border" style={{ backgroundColor: "#EDE9E4", borderColor: "#E8E2D9" }}>
-              <Image
-                src="/tejas.png"
-                alt={copy.photoAlt}
-                fill
-                className="object-cover object-top"
-                priority
-              />
-            </div>
-            <div>
-              <h2 className="text-2xl font-black mb-1" style={{ color: "#0a0a0a" }}>{copy.name}</h2>
-              <p className="text-sm mb-4" style={{ color: "#71675E" }}>{copy.nameLine}</p>
-              <a href={copy.linkedinUrl} target="_blank" rel="noopener noreferrer" className="btn-dark px-6 py-3 text-sm font-bold inline-flex items-center gap-2">
-                {copy.linkedinButton}
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
-              </a>
-            </div>
+        <div className="max-w-4xl mx-auto">
+          <div className="mb-8">
+            <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest px-3 py-1.5 rounded-full" style={{ backgroundColor: "#FEF9EC", color: "#A14A08", border: "1px solid rgba(245,183,49,0.3)" }}>
+              {copy.founderBadge}
+            </span>
           </div>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
 
-          {/* Bio + philosophy */}
-          <div className="space-y-6">
+            {/* Photo + name card */}
+            <div className="flex flex-col items-center lg:items-start gap-6">
+              <div className="relative w-72 h-80 sm:w-80 sm:h-96 rounded-2xl overflow-hidden border" style={{ backgroundColor: "#EDE9E4", borderColor: "#E8E2D9" }}>
+                <Image
+                  src="/tejas.png"
+                  alt={copy.photoAlt}
+                  fill
+                  className="object-cover object-top"
+                  priority
+                />
+              </div>
+              <div>
+                <h2 className="text-2xl font-black mb-1" style={{ color: "#0a0a0a" }}>{copy.name}</h2>
+                <p className="text-sm mb-4" style={{ color: "#71675E" }}>{copy.nameLine}</p>
+                <a href={copy.linkedinUrl} target="_blank" rel="noopener noreferrer" className="btn-dark px-6 py-3 text-sm font-bold inline-flex items-center gap-2">
+                  {copy.linkedinButton}
+                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+                </a>
+              </div>
+            </div>
+
+            {/* Bio */}
             <div>
               {copy.bio.map((paragraph, i) => (
                 <p key={i} className={`text-base leading-relaxed${i < copy.bio.length - 1 ? " mb-4" : ""}`} style={{ color: "#52525B" }}>
                   <RichText text={paragraph} linkClassName="underline font-semibold hover:text-[#A14A08]" />
                 </p>
               ))}
-            </div>
-            <div className="rounded-2xl border p-6" style={{ backgroundColor: "#ffffff", borderColor: "#E8E2D9" }}>
-              <h3 className="text-sm font-bold uppercase tracking-widest mb-3" style={{ color: "#A14A08" }}>{copy.philosophyHeading}</h3>
-              <p className="text-base leading-relaxed" style={{ color: "#3D3D3D" }}>
-                {copy.philosophy}
-              </p>
-            </div>
-            <div className="rounded-2xl p-6" style={{ backgroundColor: "#FEF9EC", border: "1px solid rgba(245,183,49,0.3)" }}>
-              <blockquote className="text-lg font-black leading-snug mb-3" style={{ color: "#0a0a0a" }}>
-                {copy.quote}
-              </blockquote>
-              <cite className="text-sm not-italic" style={{ color: "#71675E" }}>{copy.quoteBy}</cite>
             </div>
           </div>
         </div>
