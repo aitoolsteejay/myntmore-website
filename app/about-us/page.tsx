@@ -110,7 +110,7 @@ export default function AboutUs() {
       </section>
 
       <section className="py-12 px-4 border-y" style={{ backgroundColor: "#ffffff", borderColor: "#E8E2D9" }}>
-        <FadeIn><div className="max-w-4xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-6">
+        <FadeIn><div className="max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-6">
           {CREDENTIALS.map((c) => (
             <div key={c.stat} className="text-center">
               <div className="text-3xl sm:text-4xl font-black mb-1 tabular-nums" style={{ color: textTone(c.accent) }}><StatTicker value={c.stat} delay={250} duration={1800} /></div>
@@ -130,23 +130,25 @@ export default function AboutUs() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
 
             {/* Photo + name card */}
-            <div className="flex flex-col items-center lg:items-start gap-6">
-              <div className="relative w-72 h-80 sm:w-80 sm:h-96 rounded-2xl overflow-hidden border" style={{ backgroundColor: "#EDE9E4", borderColor: "#E8E2D9" }}>
-                <Image
-                  src="/tejas.png"
-                  alt={copy.photoAlt}
-                  fill
-                  className="object-cover object-top"
-                  priority
-                />
-              </div>
-              <div>
-                <h2 className="text-2xl font-black mb-1" style={{ color: "#0a0a0a" }}>{copy.name}</h2>
-                <p className="text-sm mb-4" style={{ color: "#71675E" }}>{copy.nameLine}</p>
-                <a href={copy.linkedinUrl} target="_blank" rel="noopener noreferrer" className="btn-dark px-6 py-3 text-sm font-bold inline-flex items-center gap-2">
-                  {copy.linkedinButton}
-                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
-                </a>
+            <div className="flex flex-col items-center lg:items-start">
+              <div className="w-72 sm:w-80 flex flex-col items-center text-center gap-6">
+                <div className="relative w-72 h-80 sm:w-80 sm:h-96 rounded-2xl overflow-hidden border" style={{ backgroundColor: "#EDE9E4", borderColor: "#E8E2D9" }}>
+                  <Image
+                    src="/tejas.png"
+                    alt={copy.photoAlt}
+                    fill
+                    className="object-cover object-top"
+                    priority
+                  />
+                </div>
+                <div className="flex flex-col items-center">
+                  <h2 className="text-2xl font-black mb-1" style={{ color: "#0a0a0a" }}>{copy.name}</h2>
+                  <p className="text-sm mb-4" style={{ color: "#71675E" }}>{copy.nameLine}</p>
+                  <a href={copy.linkedinUrl} target="_blank" rel="noopener noreferrer" className="btn-dark px-6 py-3 text-sm font-bold inline-flex items-center gap-2">
+                    {copy.linkedinButton}
+                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+                  </a>
+                </div>
               </div>
             </div>
 
