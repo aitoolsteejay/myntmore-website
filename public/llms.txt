@@ -90,6 +90,7 @@ AI-powered tools. Each explains, before sign-up, how your details and input are 
 - [Cold Email Inbox & Domain Calculator](https://www.myntmore.com/tools/cold-email-inbox-calculator): Domains, inboxes, emails per inbox per day and go-live date for a target sending volume, using about 30 sends per inbox per day, 4 inboxes per domain and 14 to 21 days of warm-up.
 - [ICP Builder](https://www.myntmore.com/tools/icp-builder): Define an ideal customer profile from firmographics and signals.
 - [LinkedIn Profile Optimizer](https://www.myntmore.com/tools/linkedin-optimizer): Audit and improve a founder or seller LinkedIn profile.
+- [Prospect Research Tool](https://www.myntmore.com/tools/prospect-research): Get 10 companies that match your ideal customer with a recent, dated buying signal, who to contact and how to open.
 - [DM Angle Generator](https://www.myntmore.com/tools/dm-angle-generator): Generate psychology-aligned DM opening angles for outreach.
 - [Battle Card Generator](https://www.myntmore.com/tools/battle-card-generator): Build competitive battle cards for sales conversations.
 - [Case Study Generator](https://www.myntmore.com/tools/case-study-generator): Turn client results into a structured case study.

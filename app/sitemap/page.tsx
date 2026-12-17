@@ -204,6 +204,7 @@ const GROUPS: SitemapGroup[] = [
     links: [
       { label: "All Free Tools", href: "/resources/tools" },
       { label: "LinkedIn Profile Optimizer", href: "/tools/linkedin-optimizer" },
+      { label: "Prospect Research Tool", href: "/tools/prospect-research" },
       { label: "DM Angle Generator", href: "/tools/dm-angle-generator" },
       { label: "ROI Calculator", href: "/tools/roi-calculator" },
       { label: "Cold Email ROI Calculator", href: "/tools/cold-email-roi-calculator" },

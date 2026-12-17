@@ -230,6 +230,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/newsletter-subscribe`, lastModified: lastMod("/newsletter-subscribe"), changeFrequency: "monthly", priority: 0.7 },
     // Free tools
     { url: `${base}/tools/linkedin-optimizer`, lastModified: lastMod("/tools/linkedin-optimizer"), changeFrequency: "monthly", priority: 0.7 },
+    { url: `${base}/tools/prospect-research`, lastModified: lastMod("/tools/prospect-research"), changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/tools/dm-angle-generator`, lastModified: lastMod("/tools/dm-angle-generator"), changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/tools/roi-calculator`, lastModified: lastMod("/tools/roi-calculator"), changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/tools/cold-email-roi-calculator`, lastModified: lastMod("/tools/cold-email-roi-calculator"), changeFrequency: "monthly", priority: 0.7 },

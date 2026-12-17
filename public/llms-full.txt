@@ -296,6 +296,7 @@ Client names are withheld under confidentiality agreements. Overview: https://ww
 ## Free tools
 These tools generate output with an AI model and can be wrong; each explains how your details and input are used before you sign up.
 - [Free LinkedIn Profile Optimizer & AI Audit](https://www.myntmore.com/tools/linkedin-optimizer): Free LinkedIn profile optimizer: an AI audit of your headline and About section, then rewrites that turn profile visitors into replies.
+- [Free Prospect Research Tool: 10 Ready Buyers](https://www.myntmore.com/tools/prospect-research): Enter your company and get ten companies that match your ideal customer and show a recent buying signal, each with a dated source for every answer.
 - [Free DM Angle Generator for B2B Outreach](https://www.myntmore.com/tools/dm-angle-generator): Free AI tool that generates 5 psychology-aligned DM opening angles for your outreach, tailored to your industry, ICP role, and offer.
 - [LinkedIn Outreach ROI Calculator (Free)](https://www.myntmore.com/tools/roi-calculator): Free LinkedIn outreach ROI calculator: enter connection requests, acceptance, reply and close rates to see meetings, pipeline and revenue. Cold email too.
 - [Cold Email ROI Calculator (Free, 2026 Benchmarks)](https://www.myntmore.com/tools/cold-email-roi-calculator): Free cold email ROI calculator: enter your sends, reply and close rates, or start from 2026 benchmarks, and see meetings, pipeline and ROI calculate live.

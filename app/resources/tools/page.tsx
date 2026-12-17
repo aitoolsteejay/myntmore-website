@@ -44,6 +44,8 @@ export const metadata: Metadata = withPageSeo("/resources/tools", {
     "b2b lead generation tools",
     "linkedin growth tools",
     "sales prospecting tools",
+    "prospect research tool",
+    "find b2b prospects with buying signals",
   ],
   alternates: { canonical: "https://www.myntmore.com/resources/tools" },
   openGraph: {
@@ -56,6 +58,16 @@ export const metadata: Metadata = withPageSeo("/resources/tools", {
 });
 
 const FREE_TOOLS = [
+  {
+    title: copy.s01.t46,
+    desc: copy.s01.t47,
+    href: "/tools/prospect-research",
+    icon: "🔎",
+    cta: copy.s01.t48,
+    accentColor: "#EA580C",
+    accentBg: "rgba(234,88,12,0.1)",
+    hoverClass: "card-hover-orange",
+  },
   {
     title: copy.s01.t01,
     desc: copy.s01.t02,

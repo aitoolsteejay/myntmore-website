@@ -65,6 +65,12 @@ export const TOOLS_REGISTRY: Record<string, ToolInfo> = {
     href: "/tools/posting-rhythm-builder",
     tagline: "A consistent LinkedIn cadence built around your life",
   },
+  "prospect-research": {
+    slug: "prospect-research",
+    name: "Prospect Research Tool",
+    href: "/tools/prospect-research",
+    tagline: "10 companies ready to buy, with who to contact and why now",
+  },
   "roi-calculator": {
     slug: "roi-calculator",
     name: "ROI Calculator",
@@ -93,7 +99,8 @@ export const RELATED_TOOLS: Record<string, string[]> = {
   "case-study-generator": ["lead-magnet-ideas", "battle-card-generator"],
   "dm-angle-generator": ["icp-builder", "linkedin-optimizer"],
   "founder-presence-analyzer": ["linkedin-optimizer", "posting-rhythm-builder", "linkedin-hook-grader"],
-  "icp-builder": ["dm-angle-generator", "lead-magnet-ideas"],
+  "icp-builder": ["prospect-research", "dm-angle-generator"],
+  "prospect-research": ["icp-builder", "dm-angle-generator"],
   "lead-magnet-ideas": ["case-study-generator", "dm-angle-generator"],
   "linkedin-optimizer": ["founder-presence-analyzer", "posting-rhythm-builder", "linkedin-hook-grader"],
   "linkedin-hook-grader": ["posting-rhythm-builder", "linkedin-optimizer"],
