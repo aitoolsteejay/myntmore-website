@@ -6,13 +6,13 @@ import MentorshipPage from "@/components/events/MentorshipPage";
 const URL = "https://www.myntmore.com/events/mentorship-program";
 
 export const metadata: Metadata = {
-  title: "1-on-1 Outbound Mentorship with TJ | 3 Sessions, $180",
-  description: "Three 60-minute one-on-one video sessions with Tejas Jhaveri on cold email, LinkedIn outreach, GTM and booking 200+ meetings a month. $180, plus free tools and guides.",
+  title: "Cold Outreach Mentorship | Tejas Jhaveri | $180 | Myntmore",
+  description: "3 one-on-one sessions with Tejas Jhaveri on cold outreach: cold email, LinkedIn and GTM. $180, free tools included.",
   alternates: { canonical: URL },
   openGraph: {
     ...OG_BASE,
-    title: "1-on-1 Outbound Mentorship with TJ | Myntmore",
-    description: "3 one-on-one video sessions on cold email, LinkedIn outreach, GTM and scaling your business. $180 for the pack, free tools included.",
+    title: "1-on-1 Cold Outreach Mentorship with Tejas Jhaveri | Myntmore",
+    description: "Three 60-minute sessions on cold email, LinkedIn outreach, GTM and scaling. $180 for the pack, free tools included.",
     url: URL,
     images: ogImages("/events/mentorship-program"),
   },

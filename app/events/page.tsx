@@ -114,13 +114,13 @@ function MentorshipCard() {
       <div className="p-6 sm:p-8">
         <div className="flex flex-wrap items-center gap-3 mb-3">
           <span className="inline-flex text-xs font-bold px-2.5 py-1 rounded-full" style={{ backgroundColor: `${accent}1f`, color: accent }}>Mentorship Program</span>
-          <span className="text-xs font-semibold" style={{ color: "#71675E" }}>1-on-1 video &middot; 3 sessions of 60 min &middot; $180</span>
+          <span className="text-xs font-semibold" style={{ color: "#71675E" }}>1-on-1 video &middot; 3 sessions of 60 min &middot; $180 for 3 sessions</span>
         </div>
         <h2 className="text-xl sm:text-2xl font-black mb-2 leading-snug" style={{ color: "#0a0a0a" }}>
-          <Link href="/events/mentorship-program" className="after:absolute after:inset-0 after:content-['']">Build a system that books 200+ meetings a month, with TJ</Link>
+          <Link href="/events/mentorship-program" className="after:absolute after:inset-0 after:content-['']">Learn cold outreach that fills your pipeline</Link>
         </h2>
         <p className="text-sm sm:text-base leading-relaxed mb-5 max-w-3xl" style={{ color: "#52525B" }}>
-          Three one-on-one sessions with Tejas Jhaveri on cold email, LinkedIn outreach, GTM and scaling your business, plus free access to Myntmore&apos;s tools and resources.
+          Three live video sessions with Tejas Jhaveri on cold email, LinkedIn outreach and GTM, built around your business. Leave with a system you can run, plus free access to Myntmore&apos;s tools and guides.
         </p>
         <span className="text-sm font-black" style={{ color: accent }}>See the program &amp; book &rarr;</span>
       </div>
