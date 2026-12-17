@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { getSiteSettings } from "@/lib/site-settings";
 import { EVENTS, isUpcoming } from "@/lib/events-data";
 import { OPEN_REGISTRATION } from "@/components/events/RegistrationModal";
+import { OPEN_MENTORSHIP_FORM } from "@/components/events/MentorshipRegister";
 import { warmZohoBookings } from "@/lib/zoho-preconnect";
 
 const SERVICE_LINKS = [
@@ -47,11 +48,14 @@ export default function Navbar() {
   const ctaHref = settings.navbarCtaHref;
   const ctaLabel = settings.navbarCtaLabel;
   // On an upcoming event's own page the button reads "Register now" and opens that event's registration window.
+  // The mentorship page (/events/mentorship-program) does the same, opening its own form pop-up.
   const [registerEvent, setRegisterEvent] = useState(false);
+  const isMentorship = pathname === "/events/mentorship-program";
   useEffect(() => {
-    setRegisterEvent(EVENTS.some((ev) => pathname === `/events/${ev.slug}` && ev.embedUrl && isUpcoming(ev)));
-  }, [pathname]);
-  const openRegistration = () => window.dispatchEvent(new Event(OPEN_REGISTRATION));
+    setRegisterEvent(isMentorship || EVENTS.some((ev) => pathname === `/events/${ev.slug}` && ev.embedUrl && isUpcoming(ev)));
+  }, [pathname, isMentorship]);
+  const registerLabel = isMentorship ? "Register Now" : "Register now";
+  const openRegistration = () => window.dispatchEvent(new Event(isMentorship ? OPEN_MENTORSHIP_FORM : OPEN_REGISTRATION));
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
@@ -267,7 +271,7 @@ export default function Navbar() {
           <div className="hidden lg:flex items-center gap-3">
             {registerEvent ? (
               <button type="button" onClick={openRegistration} className="btn-dark px-5 py-2.5 text-sm font-semibold inline-flex items-center gap-1.5">
-                Register now
+                {registerLabel}
                 <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
               </button>
             ) : (
@@ -287,7 +291,7 @@ export default function Navbar() {
           <div className="lg:hidden flex items-center gap-1">
           {registerEvent && (
             <button type="button" onClick={openRegistration} className="btn-dark px-4 py-2 text-sm font-semibold whitespace-nowrap">
-              Register now
+              {registerLabel}
             </button>
           )}
           <button

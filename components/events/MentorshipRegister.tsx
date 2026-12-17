@@ -7,13 +7,13 @@ import { useEffect, useState } from "react";
 // The address is the form behind https://zfrmz.com/FtkCaOEZ8unJsHiG1Jdf. That short link answers with
 // X-Frame-Options: SAMEORIGIN, which stops it showing in a frame, so the form's own page is used here instead.
 const FORM_URL = "https://forms.zohopublic.com/flintstop/form/BookyouroneononesessionwithTejasJhaveri/formperma/AUqdu0JHRiegQKYWoThY4K_nrgPok-3FV1wLksx9Z9Y";
-const OPEN = "myntmore:open-mentorship-form";
+export const OPEN_MENTORSHIP_FORM = "myntmore:open-mentorship-form";
 
 export function RegisterNowButton({ variant = "gold", className = "" }: { variant?: "gold" | "dark"; className?: string }) {
   return (
     <button
       type="button"
-      onClick={() => window.dispatchEvent(new Event(OPEN))}
+      onClick={() => window.dispatchEvent(new Event(OPEN_MENTORSHIP_FORM))}
       className={`inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 text-base font-black shadow-lg transition-transform hover:-translate-y-0.5 ${className}`}
       style={variant === "gold" ? { backgroundColor: "#F5B731", color: "#0a0a0a" } : { backgroundColor: "#0a0a0a", color: "#ffffff" }}
     >
@@ -35,8 +35,8 @@ export function RegisterNowModal() {
       setLoaded(true);
       setOpen(true);
     };
-    window.addEventListener(OPEN, onOpen);
-    return () => window.removeEventListener(OPEN, onOpen);
+    window.addEventListener(OPEN_MENTORSHIP_FORM, onOpen);
+    return () => window.removeEventListener(OPEN_MENTORSHIP_FORM, onOpen);
   }, []);
 
   useEffect(() => {
