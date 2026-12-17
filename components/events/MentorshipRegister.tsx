@@ -27,12 +27,18 @@ export function RegisterNowButton({ variant = "gold", className = "" }: { varian
 
 export function RegisterNowModal() {
   const [open, setOpen] = useState(false);
-  // The form is only fetched the first time the pop-up opens, then kept so it reopens instantly.
-  const [loaded, setLoaded] = useState(false);
+  // The form is loaded in the background shortly after the page is ready, so the pop-up opens instantly.
+  const [armed, setArmed] = useState(false);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    const t = window.setTimeout(() => setArmed(true), 800);
+    return () => window.clearTimeout(t);
+  }, []);
 
   useEffect(() => {
     const onOpen = () => {
-      setLoaded(true);
+      setArmed(true);
       setOpen(true);
     };
     window.addEventListener(OPEN_MENTORSHIP_FORM, onOpen);
@@ -51,7 +57,7 @@ export function RegisterNowModal() {
     };
   }, [open]);
 
-  if (!loaded) return null;
+  if (!armed) return null;
 
   return (
     <div
@@ -74,8 +80,14 @@ export function RegisterNowModal() {
             <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
-        <div className="overflow-hidden rounded-2xl border shadow-2xl bg-white" style={{ borderColor: "#E8E2D9", height: "min(90dvh, 820px)" }}>
-          <iframe src={FORM_URL} title="Register for the mentorship program" allow="clipboard-write" className="h-full w-full border-0" />
+        <div className="relative overflow-hidden rounded-2xl border shadow-2xl bg-white" style={{ borderColor: "#E8E2D9", height: "min(90dvh, 820px)" }}>
+          {/* Only seen if someone clicks before the form has finished loading in the background. */}
+          {!ready && (
+            <div className="absolute inset-0 flex items-center justify-center" aria-hidden="true">
+              <span className="h-8 w-8 animate-spin rounded-full border-4 border-[#E8E2D9]" style={{ borderTopColor: "#F5B731" }} />
+            </div>
+          )}
+          <iframe src={FORM_URL} title="Register for the mentorship program" allow="clipboard-write" onLoad={() => setReady(true)} className="relative h-full w-full border-0" />
         </div>
       </div>
     </div>
