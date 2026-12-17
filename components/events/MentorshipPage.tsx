@@ -6,15 +6,14 @@ import JsonLd from "@/app/components/JsonLd";
 import FadeIn from "@/app/components/FadeIn";
 import { caveat } from "@/app/fonts/caveat";
 import { buildFaqSchema, buildServiceSchema, SITE_URL } from "@/lib/schema";
-import { Arrow, BADGE, CARDS, GLASS, Note, SectionHead, Squiggle, WASH, rgba } from "@/components/events/EventPage";
+import { RegisterNowButton, RegisterNowModal } from "@/components/events/MentorshipRegister";
+import { BADGE, CARDS, GLASS, Note, SectionHead, Squiggle, WASH, rgba } from "@/components/events/EventPage";
 
 // The mentorship landing page (/events/mentorship-program), built from the "Mentorship Program: Guideline and Flow"
 // brief. It sits under Events, in the same look as the event pages, but it is not date-driven: there is no
 // countdown and it never moves to "past events".
 
-// Where "Book a one-on-one session with Tejas Jhaveri" goes: the basic-details form, then the $180 payment, then Calendly.
-// That flow is not built yet; until it is, this points at the general booking page. Change it here.
-export const MENTORSHIP_BOOKING_URL = "/book-a-call";
+// "Register Now" opens the Zoho registration form in a pop-up (components/events/MentorshipRegister.tsx).
 
 const ACCENT = "#7C3AED";
 const GOLD = "#F5B731";
@@ -92,7 +91,7 @@ const MORE = [
 ];
 
 const STEPS = [
-  { t: "Book", d: "Click “Book a one-on-one session with Tejas Jhaveri” and fill in a short form with your basic details." },
+  { t: "Book", d: "Click “Register Now” and fill in a short form with your basic details." },
   { t: "Pay", d: "Pay $180 for the 3-session pack and pick your three slots." },
   { t: "Get ready", d: "Right after payment, we email you the questions form, the pre-read and the free resource page. A reminder comes next, then an intro video from Tejas Jhaveri." },
   { t: "Attend", d: "Join three one-on-one video sessions of 60 minutes each. Tejas Jhaveri reads your answers before you meet." },
@@ -104,7 +103,7 @@ const FAQS = [
   { q: "What can Tejas Jhaveri help me with?", a: "Cold email, LinkedIn outreach, cold outreach at scale, GTM and scaling your business. You choose the focus in the questions form." },
   { q: "How much is it?", a: "$180 for the 3-session pack, which is $60 per session, paid upfront in one go." },
   { q: "How long is each session?", a: "60 minutes each, so 180 minutes of Tejas Jhaveri's time in total." },
-  { q: "How do I book?", a: "Click \"Book a one-on-one session with Tejas Jhaveri\", fill in your basic details, pay, and pick your three slots." },
+  { q: "How do I book?", a: "Click \"Register Now\", fill in your basic details, pay, and pick your three slots." },
   { q: "When do I answer the questions?", a: "Right after you pay, we email you the questions form and the pre-read. Fill it in before your first session, so Tejas Jhaveri can prepare with your answers." },
   { q: "Are the tools really free?", a: "Yes. The free tools and guides need no sign-up, and you can use them before you book." },
   { q: "How is this different from the free 30-minute GTM audit?", a: "The audit is a short call to find your biggest gap. The mentorship is three full sessions of 60 minutes, where you and Tejas Jhaveri work through the fixes." },
@@ -136,16 +135,7 @@ const SCHEMA = [
   buildFaqSchema(FAQS.map((f) => ({ question: f.q, answer: f.a }))),
 ];
 
-const BookCta = ({ variant = "gold", className = "" }: { variant?: "gold" | "dark"; className?: string }) => (
-  <a
-    href={MENTORSHIP_BOOKING_URL}
-    className={`inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 text-base font-black shadow-lg transition-transform hover:-translate-y-0.5 ${className}`}
-    style={variant === "gold" ? { backgroundColor: GOLD, color: "#0a0a0a" } : { backgroundColor: "#0a0a0a", color: "#ffffff" }}
-  >
-    Book a one-on-one session with Tejas Jhaveri
-    <Arrow />
-  </a>
-);
+const BookCta = RegisterNowButton;
 
 const ctaBand = (heading: string, text: string) => (
   <section className="relative py-14 px-4">
@@ -161,6 +151,7 @@ export default function MentorshipPage() {
   return (
     <InnerLayout>
       <JsonLd data={SCHEMA} />
+      <RegisterNowModal />
       <div className={`${caveat.variable} relative isolate`}>
         <div aria-hidden="true" className="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
           <div className="ev-orb ev-orb-a" style={{ top: "-120px", left: "-160px", width: "760px", height: "760px", background: "radial-gradient(circle, rgba(245,183,49,0.34) 0%, rgba(255,160,0,0.14) 40%, transparent 68%)" }} />
