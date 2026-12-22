@@ -830,3 +830,19 @@ main > section:first-of-type:not([style*="gradient"]):not(:has([style*="radial-g
     font-size: 16px !important;
   }
 }
+
+/* Mentorship page: free tools and guides as rotating rings (components/events/ResourceOrbit.tsx). */
+@keyframes orbit-spin { to { transform: rotate(360deg); } }
+.orbit-ring { position: absolute; inset: 0; pointer-events: none; animation: orbit-spin var(--orbit-dur, 90s) linear infinite; }
+.orbit-ring-rev { animation-direction: reverse; }
+.orbit-slot { position: absolute; left: 50%; top: 50%; pointer-events: auto; }
+.orbit-counter { animation: orbit-spin var(--orbit-dur, 90s) linear infinite reverse; }
+.orbit-ring-rev .orbit-counter { animation-direction: normal; }
+.orbit:hover .orbit-ring, .orbit:hover .orbit-counter, .orbit:focus-within .orbit-ring, .orbit:focus-within .orbit-counter { animation-play-state: paused; }
+.orbit-ring:has(.orbit-slot:hover), .orbit-ring:has(.orbit-slot:focus-within) { z-index: 20; }
+.orbit-slot:hover, .orbit-slot:focus-within { z-index: 30; }
+.orbit-node { position: relative; display: block; border: 1px solid; border-radius: 14px; padding: 8px 10px; text-align: center; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.orbit-node:hover, .orbit-node:focus-visible { transform: scale(1.08); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16); outline: none; }
+.orbit-tip { position: absolute; top: calc(100% + 8px); left: 50%; width: 210px; transform: translateX(-50%); padding: 10px 12px; border-radius: 12px; background: #fff; border: 1px solid #E8E2D9; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14); text-align: left; opacity: 0; pointer-events: none; transition: opacity 0.15s ease; }
+.orbit-node:hover .orbit-tip, .orbit-node:focus-visible .orbit-tip { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .orbit-ring, .orbit-counter { animation: none; } }

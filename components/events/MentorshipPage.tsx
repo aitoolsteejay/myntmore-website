@@ -7,6 +7,7 @@ import FadeIn from "@/app/components/FadeIn";
 import { caveat } from "@/app/fonts/caveat";
 import { buildFaqSchema, buildServiceSchema, SITE_URL } from "@/lib/schema";
 import { RegisterNowButton, RegisterNowModal } from "@/components/events/MentorshipRegister";
+import ResourceOrbit from "@/components/events/ResourceOrbit";
 import { BADGE, CARDS, GLASS, Note, SectionHead, Squiggle, WASH, rgba } from "@/components/events/EventPage";
 
 // The mentorship landing page (/events/mentorship-program), built from the "Mentorship Program: Guideline and Flow"
@@ -83,6 +84,36 @@ const GUIDES: { name: string; inside: string; best: string; href: string }[] = [
   { name: "Agency vs. In-House SDR", inside: "Cost, ramp-up time, tooling and risk compared.", best: "Scaling", href: "/agency-vs-in-house" },
   { name: "Cold Email Deliverability Guide", inside: "Domain setup, warm-up, sending limits and inbox placement tests.", best: "Cold email", href: "/resources/guides/cold-email-infrastructure-setup" },
 ];
+
+const SHORT: Record<string, string> = {
+  "/tools/icp-builder": "ICP Builder",
+  "/tools/cold-email-inbox-calculator": "Inbox & Domain Calculator",
+  "/tools/cold-email-roi-calculator": "Cold Email ROI Calculator",
+  "/tools/roi-calculator": "ROI Calculator",
+  "/tools/dm-angle-generator": "DM Angle Generator",
+  "/tools/linkedin-optimizer": "Profile Optimizer",
+  "/tools/linkedin-hook-grader": "Hook Grader",
+  "/tools/posting-rhythm-builder": "Posting Rhythm Builder",
+  "/tools/founder-presence-analyzer": "Founder Presence Analyzer",
+  "/tools/lead-magnet-ideas": "Lead Magnet Ideas",
+  "/tools/battle-card-generator": "Battle Card Generator",
+  "/tools/case-study-generator": "Case Study & Proposal",
+  "/resources/guides/golden-icp-framework": "Golden ICP Framework",
+  "/resources/guides/cold-email-tech-stack": "Cold Email Stack for +$7,000",
+  "/resources/guides/dos-and-donts-of-outreach": "Do's and Don'ts of Cold Outreach",
+  "/resources/guides/58-meetings-600-linkedin-connections": "58 Meetings from 600 Connections",
+  "/resources/guides/linkedin-content-to-calls-starter-kit": "Content-to-Calls Starter Kit",
+  "/resources/guides/leads-on-autopilot-guide": "Leads on Autopilot",
+  "/resources/guides/80-us-meetings-ai-agents": "80+ Meetings with AI Agents",
+  "/resources/guides/how-to-set-up-vibe-prospecting": "Vibe Prospecting on Claude",
+  "/resources/guides/claude-skills-guide": "The 6 Claude Skills",
+  "/resources/guides/claude-sales-call-prompts": "5 Claude Sales Prompts",
+  "/agency-vs-in-house": "Agency vs. In-House SDR",
+  "/resources/guides/cold-email-infrastructure-setup": "Deliverability Guide"
+};
+
+const TOOL_ITEMS = TOOLS.map((t) => ({ label: SHORT[t.href], desc: t.does, tag: t.best, href: t.href }));
+const GUIDE_ITEMS = GUIDES.map((g) => ({ label: SHORT[g.href], desc: g.inside, tag: g.best, href: g.href }));
 
 const MORE = [
   { name: "The Myntmore Framework", text: "The seven-step outbound system behind every campaign", href: "/myntmore-framework" },
@@ -190,7 +221,7 @@ export default function MentorshipPage() {
             <div className="hero-fade-d2 grid gap-px rounded-3xl border overflow-hidden shadow-[0_18px_50px_-18px_rgba(120,80,10,0.35)] sm:grid-cols-3" style={{ backgroundColor: "#E8E2D9", borderColor: "#E8E2D9" }}>
               {[
                 { label: "Format", value: "1-on-1 video sessions", icon: "M15 10l4.55-2.28A1 1 0 0121 8.62v6.76a1 1 0 01-1.45.9L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" },
-                { label: "Sessions", value: "3 × 60 minutes", icon: "M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" },
+                { label: "Session Duration", value: "60 mins", icon: "M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" },
                 { label: "Price", value: "$180 for 3 sessions", icon: "M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" },
               ].map((r) => (
                 <div key={r.label} className="px-5 py-5 bg-white">
@@ -399,41 +430,9 @@ export default function MentorshipPage() {
             <SectionHead n="07" label="Free tools and resources">Included free with the mentorship</SectionHead>
             <p className="text-base -mt-5 mb-8 max-w-2xl" style={{ color: "#52525B" }}>Every tool and guide below is free and needs no sign-up. Want a taste? Try a tool or two before you book.</p>
 
-            <h3 className="text-xl font-black mb-4" style={{ color: "#0a0a0a" }}>Free tools</h3>
-            <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-12">
-              {TOOLS.map((t, i) => {
-                const c = CARDS[i % CARDS.length];
-                return (
-                  <li key={t.name} className="flex">
-                    <FadeIn delay={(i % 3) * 70} className="w-full">
-                      <Link href={t.href} className="ev-card block h-full rounded-2xl p-5" style={{ background: c.bg, border: `1px solid ${c.border}`, boxShadow: "0 2px 16px rgba(0,0,0,0.06)" }}>
-                        <span className="inline-block text-[11px] font-bold px-2 py-0.5 rounded-full mb-3" style={{ backgroundColor: "rgba(255,255,255,0.8)", color: c.label }}>{t.best}</span>
-                        <p className="text-[15px] font-extrabold leading-snug mb-1.5" style={{ color: "#0a0a0a" }}>{t.name}</p>
-                        <p className="text-[13px] leading-relaxed" style={{ color: "#3D3D3D" }}>{t.does}</p>
-                      </Link>
-                    </FadeIn>
-                  </li>
-                );
-              })}
-            </ul>
-
-            <h3 className="text-xl font-black mb-4" style={{ color: "#0a0a0a" }}>Free guides and playbooks</h3>
-            <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-12">
-              {GUIDES.map((g, i) => {
-                const c = CARDS[(i + 3) % CARDS.length];
-                return (
-                  <li key={g.name} className="flex">
-                    <FadeIn delay={(i % 3) * 70} className="w-full">
-                      <Link href={g.href} className="ev-card block h-full rounded-2xl p-5" style={{ background: c.bg, border: `1px solid ${c.border}`, boxShadow: "0 2px 16px rgba(0,0,0,0.06)" }}>
-                        <span className="inline-block text-[11px] font-bold px-2 py-0.5 rounded-full mb-3" style={{ backgroundColor: "rgba(255,255,255,0.8)", color: c.label }}>{g.best}</span>
-                        <p className="text-[15px] font-extrabold leading-snug mb-1.5" style={{ color: "#0a0a0a" }}>{g.name}</p>
-                        <p className="text-[13px] leading-relaxed" style={{ color: "#3D3D3D" }}>{g.inside}</p>
-                      </Link>
-                    </FadeIn>
-                  </li>
-                );
-              })}
-            </ul>
+            <div className="mb-14">
+              <ResourceOrbit tools={TOOL_ITEMS} guides={GUIDE_ITEMS} />
+            </div>
 
             <h3 className="text-xl font-black mb-4" style={{ color: "#0a0a0a" }}>More from Tejas Jhaveri</h3>
             <ul className="grid gap-4 sm:grid-cols-3">
