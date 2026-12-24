@@ -885,8 +885,3 @@ li:hover > * > .mm-rule::before, .mm-rule:hover::before { width: 100%; }
 @keyframes mm-fill-3 { 0%, 48% { width: 0; opacity: 1; } 64%, 90% { width: 100%; opacity: 1; } 97%, 100% { width: 100%; opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .mm-gb::before, .mm-track i { animation: none; } .mm-track i { width: 100%; opacity: 1; } }
 
-/* Roadmap path for "What you'll learn". */
-.mm-road { background: linear-gradient(180deg, #F5B731, #A78BFA 60%, #7C3AED); opacity: 0.55; }
-.mm-travel { top: 0; background: #fff; box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.25), 0 0 18px 6px rgba(245, 183, 49, 0.7); animation: mm-travel 14s ease-in-out infinite; }
-@keyframes mm-travel { 0% { top: 1.5rem; opacity: 0; } 6%, 94% { opacity: 1; } 100% { top: calc(100% - 2.5rem); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .mm-travel { animation: none; opacity: 0; } }
