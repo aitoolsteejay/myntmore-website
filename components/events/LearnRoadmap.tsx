@@ -14,7 +14,7 @@ export default function LearnRoadmap({ items }: { items: string[] }) {
         const left = i % 2 === 0;
         return (
           <li key={t} className="relative py-3 pl-16 md:grid md:grid-cols-2 md:gap-20 md:pl-0">
-            <span className="absolute left-5 top-5 z-10 flex h-11 w-11 -translate-x-1/2 items-center justify-center rounded-full border-2 text-base font-black md:left-1/2" style={{ backgroundColor: `${c.avatar}26`, borderColor: `${c.avatar}88`, color: c.avatar, backdropFilter: "blur(2px)" }} aria-hidden="true">{i + 1}</span>
+            <span className="absolute left-5 top-5 z-10 flex h-11 w-11 -translate-x-1/2 items-center justify-center rounded-full border-2 text-base font-black md:left-1/2" style={{ background: `linear-gradient(${c.avatar}26, ${c.avatar}26), #ffffff`, borderColor: `${c.avatar}88`, color: c.avatar }} aria-hidden="true">{i + 1}</span>
             <FadeIn delay={(i % 3) * 60} className={left ? "md:col-start-1" : "md:col-start-2"}>
               <div className="group rounded-2xl border-2 px-5 py-4 text-left transition-all duration-300 hover:-translate-y-0.5" style={{ borderColor: `${c.avatar}66` }}>
                 <p className="mb-1 text-[11px] font-black uppercase tracking-[0.18em]" style={{ color: c.label }}>Step {String(i + 1).padStart(2, "0")}</p>
