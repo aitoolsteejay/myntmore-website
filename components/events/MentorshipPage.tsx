@@ -429,7 +429,7 @@ export default function MentorshipPage() {
                 return (
                   <li key={m.name} className="flex">
                     <FadeIn className="w-full">
-                      <a href={m.href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="mm-gb ev-card group block h-full rounded-3xl p-6" style={{ ["--gb" as string]: "#7C3AED", background: "linear-gradient(145deg, #ffffff 0%, #F3EBFF 100%)", boxShadow: "0 18px 40px -22px rgba(124,58,237,0.5)" }}>
+                      <a href={m.href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="mm-gb ev-card group block h-full rounded-3xl p-6" style={{ ["--gb" as string]: "#F5B731", ["--gb2" as string]: "#A78BFA", background: "linear-gradient(145deg, #ffffff 0%, #F3EBFF 100%)", boxShadow: "0 18px 40px -22px rgba(124,58,237,0.5)" }}>
                         <p className="mb-2 text-lg font-black" style={{ color: ACCENT }}>{m.name} <span className="inline-block transition-transform duration-300 group-hover:translate-x-1.5" aria-hidden="true">&rarr;</span></p>
                         <p className="text-[14px] leading-relaxed" style={{ color: "#3D3D3D" }}>{m.text}</p>
                       </a>
@@ -453,7 +453,7 @@ export default function MentorshipPage() {
                   {STEPS.map((s, i) => (
                     <li key={s.t} className="pt-1">
                       <span className="mm-track mb-4 block"><i style={{ animationDelay: `${i * 1.6}s` }} /></span>
-                      <span className="mm-step mb-2 flex h-9 w-9 items-center justify-center rounded-full text-base font-black text-white" style={{ background: BADGE, animationDelay: `${i * 1.6}s` }} aria-hidden="true">{i + 1}</span>
+                      <span className="mb-2 flex h-9 w-9 items-center justify-center rounded-full text-base font-black text-white" style={{ background: BADGE }} aria-hidden="true">{i + 1}</span>
                       <p className="text-sm font-black mb-1" style={{ color: "#0a0a0a" }}>{s.t}</p>
                       <p className="text-[13px] leading-relaxed" style={{ color: "#3D3D3D" }}>{s.d}</p>
                     </li>
@@ -495,7 +495,7 @@ export default function MentorshipPage() {
             <div className="space-y-3">
               {FAQS.map((f) => (
                 <FadeIn key={f.q}>
-                  <details className="mm-gb group rounded-2xl px-5 py-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md" style={{ ...GLASS, ["--gb" as string]: "#7C3AED" }}>
+                  <details className="mm-gb group rounded-2xl px-5 py-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md" style={{ ...GLASS, ["--gb" as string]: "#F5B731", ["--gb2" as string]: "#E39A0B" }}>
                     <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-extrabold" style={{ color: "#0a0a0a" }}>
                       {f.q}
                       <span className="text-2xl transition-transform group-open:rotate-45" aria-hidden="true" style={{ color: ACCENT }}>+</span>
