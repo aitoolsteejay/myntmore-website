@@ -28,10 +28,10 @@ const AREAS = [
 ];
 
 const GLASS_TINTS = [
-  "linear-gradient(135deg, rgba(254,205,211,0.6), rgba(254,243,199,0.5))",
-  "linear-gradient(135deg, rgba(186,230,253,0.65), rgba(209,250,229,0.5))",
-  "linear-gradient(135deg, rgba(221,214,254,0.7), rgba(251,207,232,0.45))",
-  "linear-gradient(135deg, rgba(187,247,208,0.65), rgba(254,240,138,0.4))",
+  "linear-gradient(135deg, rgba(251,231,160,0.8), rgba(255,246,218,0.6))",
+  "linear-gradient(135deg, rgba(255,246,218,0.65), rgba(217,189,247,0.55))",
+  "linear-gradient(135deg, rgba(217,189,247,0.55), rgba(255,246,218,0.65))",
+  "linear-gradient(135deg, rgba(245,183,49,0.45), rgba(255,246,218,0.65))",
 ];
 
 const SESSIONS = [
@@ -262,10 +262,10 @@ export default function MentorshipPage() {
             <SectionHead n="01" label="What Tejas Jhaveri mentors you on">Pick your focus. Tejas Jhaveri shapes the sessions around it.</SectionHead>
             <div className="relative overflow-hidden rounded-[32px] border p-4 sm:p-6" style={{ background: "linear-gradient(135deg, rgba(255,255,255,0.6), rgba(255,255,255,0.28))", borderColor: "rgba(255,255,255,0.85)", boxShadow: "0 30px 80px -30px rgba(80,60,160,0.35), inset 0 1px 0 rgba(255,255,255,0.95)", backdropFilter: "blur(18px)" }}>
               {/* Soft colour behind the glass, so the cards read as frosted. */}
-              <div aria-hidden="true" className="pointer-events-none absolute -left-16 -top-16 h-72 w-72 rounded-full opacity-60 blur-3xl" style={{ background: "#93C5FD" }} />
-              <div aria-hidden="true" className="pointer-events-none absolute -right-10 top-10 h-72 w-72 rounded-full opacity-50 blur-3xl" style={{ background: "#C4B5FD" }} />
-              <div aria-hidden="true" className="pointer-events-none absolute -bottom-16 left-1/4 h-72 w-72 rounded-full opacity-50 blur-3xl" style={{ background: "#86EFAC" }} />
-              <div aria-hidden="true" className="pointer-events-none absolute -bottom-10 -right-10 h-64 w-64 rounded-full opacity-50 blur-3xl" style={{ background: "#FDBA74" }} />
+              <div aria-hidden="true" className="pointer-events-none absolute -left-16 -top-16 h-72 w-72 rounded-full opacity-60 blur-3xl" style={{ background: "#F5B731" }} />
+              <div aria-hidden="true" className="pointer-events-none absolute -right-10 top-10 h-72 w-72 rounded-full opacity-50 blur-3xl" style={{ background: "#D9BDF7" }} />
+              <div aria-hidden="true" className="pointer-events-none absolute -bottom-16 left-1/4 h-72 w-72 rounded-full opacity-50 blur-3xl" style={{ background: "#FBE7A0" }} />
+              <div aria-hidden="true" className="pointer-events-none absolute -bottom-10 -right-10 h-64 w-64 rounded-full opacity-50 blur-3xl" style={{ background: "#C4A3F2" }} />
               <ul className="relative grid gap-4 sm:grid-cols-2">
                 {AREAS.map((a, i) => {
                   const t = GLASS_TINTS[i % GLASS_TINTS.length];
