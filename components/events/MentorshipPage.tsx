@@ -19,7 +19,7 @@ import { BADGE, CARDS, GLASS, Note, SectionHead, Squiggle, WASH, rgba } from "@/
 // "Register Now" opens the Zoho registration form in a pop-up (components/events/MentorshipRegister.tsx).
 
 const ACCENT = "#7C3AED";
-const GOLD = "#F5B731";
+const GOLD = "#CDB4F6"; // light purple (the page's former yellow accent)
 
 const AREAS = [
   { title: "Cold email", icon: "✉️", points: ["Find your new ICP and create a list around it", "Write subject lines and copy that get replies", "Set up domains and inboxes the right way: how many, warm-up, sending limits and deliverability", "Choose the tools for scraping, enrichment, verification and sending"] },
@@ -28,6 +28,7 @@ const AREAS = [
   { title: "Scaling your business", icon: "📈", points: ["Turn outbound into predictable pipeline and revenue", "Read your funnel numbers and know what to fix", "Decide between an agency and an in-house SDR", "Shape the system and the team around it"] },
 ];
 
+const GLASS_EDGE = ["#C98A0B", "#8B5CF6", "#7C3AED", "#B7791F"]; // darker shade of each card tint, for the glow border
 const GLASS_TINTS = [
   "linear-gradient(135deg, rgba(251,231,160,0.8), rgba(255,246,218,0.6))",
   "linear-gradient(135deg, rgba(255,246,218,0.65), rgba(217,189,247,0.55))",
@@ -263,7 +264,7 @@ export default function MentorshipPage() {
             <SectionHead n="01" label="What Tejas Jhaveri mentors you on">Pick your focus. Tejas Jhaveri shapes the sessions around it.</SectionHead>
             <div className="relative overflow-hidden rounded-[32px] border p-4 sm:p-6" style={{ background: "linear-gradient(135deg, rgba(255,255,255,0.6), rgba(255,255,255,0.28))", borderColor: "rgba(255,255,255,0.85)", boxShadow: "0 30px 80px -30px rgba(80,60,160,0.35), inset 0 1px 0 rgba(255,255,255,0.95)", backdropFilter: "blur(18px)" }}>
               {/* Soft colour behind the glass, so the cards read as frosted. */}
-              <div aria-hidden="true" className="pointer-events-none absolute -left-16 -top-16 h-72 w-72 rounded-full opacity-60 blur-3xl mm-glow" style={{ background: "#F5B731" }} />
+              <div aria-hidden="true" className="pointer-events-none absolute -left-16 -top-16 h-72 w-72 rounded-full opacity-60 blur-3xl mm-glow" style={{ background: "#CDB4F6" }} />
               <div aria-hidden="true" className="pointer-events-none absolute -right-10 top-10 h-72 w-72 rounded-full opacity-50 blur-3xl mm-glow" style={{ background: "#D9BDF7" }} />
               <div aria-hidden="true" className="pointer-events-none absolute -bottom-16 left-1/4 h-72 w-72 rounded-full opacity-50 blur-3xl mm-glow" style={{ background: "#FBE7A0" }} />
               <div aria-hidden="true" className="pointer-events-none absolute -bottom-10 -right-10 h-64 w-64 rounded-full opacity-50 blur-3xl mm-glow" style={{ background: "#C4A3F2" }} />
@@ -273,7 +274,7 @@ export default function MentorshipPage() {
                   return (
                     <li key={a.title} className="flex">
                       <FadeIn delay={(i % 2) * 90} className="w-full">
-                        <div className="mm-gb ev-card mm-float relative flex h-full flex-col rounded-3xl border p-6" style={{ background: t, borderColor: "rgba(255,255,255,0.85)", boxShadow: "0 14px 34px -16px rgba(60,50,120,0.3), inset 0 1px 0 rgba(255,255,255,0.95)", backdropFilter: "blur(10px)" }}>
+                        <div className="mm-gb ev-card mm-float relative flex h-full flex-col rounded-3xl border p-6" style={{ ["--gb" as string]: GLASS_EDGE[i % GLASS_EDGE.length], background: t, borderColor: "rgba(255,255,255,0.85)", boxShadow: "0 14px 34px -16px rgba(60,50,120,0.3), inset 0 1px 0 rgba(255,255,255,0.95)", backdropFilter: "blur(10px)" }}>
                           <span className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-2xl shadow-sm" aria-hidden="true">{a.icon}</span>
                           <h3 className="mb-3 text-2xl font-black leading-tight" style={{ color: "#0a0a0a" }}>{a.title}</h3>
                           <ul className="mb-5 space-y-2">
@@ -348,7 +349,7 @@ export default function MentorshipPage() {
                 <li key={x.title} style={{ borderColor: "#E8E2D9" }}>
                   <FadeIn delay={(i % 2) * 90}>
                     <div className="flex gap-4 sm:px-8 first:sm:pl-0 last:sm:pr-0">
-                      <span className="mm-bob w-14 h-14 rounded-full flex items-center justify-center text-3xl shrink-0" style={{ background: "linear-gradient(135deg,#FBE7A0,#E3D3FA)" }} aria-hidden="true">{x.icon}</span>
+                      <span className="mm-bob w-14 h-14 rounded-full flex items-center justify-center text-3xl shrink-0" style={{ background: "linear-gradient(135deg,#E3D3FA,#CDB4F6)" }} aria-hidden="true">{x.icon}</span>
                       <div>
                         <h3 className="text-xl font-extrabold mb-1" style={{ color: "#0a0a0a" }}>{x.title}</h3>
                         <p className="text-[15px] leading-relaxed" style={{ color: "#3D3D3D" }}>{x.text}</p>
@@ -396,7 +397,7 @@ export default function MentorshipPage() {
                 return (
                   <li key={line} className="flex">
                     <FadeIn delay={(i % 3) * 90} className="w-full">
-                      <div className="mm-gb ev-card h-full rounded-3xl p-7" style={{ background: `linear-gradient(145deg, #ffffff 0%, ${c.avatar}22 100%)`, boxShadow: `0 18px 40px -22px ${c.avatar}88` }}>
+                      <div className="mm-gb ev-card h-full rounded-3xl p-7" style={{ ["--gb" as string]: c.avatar, background: `linear-gradient(145deg, #ffffff 0%, ${c.avatar}22 100%)`, boxShadow: `0 18px 40px -22px ${c.avatar}88` }}>
                         <span className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl text-lg font-black text-white shadow-md" style={{ backgroundColor: c.avatar }}>{initials}</span>
                         <p className="mb-2 text-2xl font-black leading-tight" style={{ color: "#0a0a0a" }}>{who}</p>
                         <p className="text-[15px] sm:text-base font-medium leading-relaxed" style={{ color: "#3D3D3D" }}>{rest.join(": ")}</p>
@@ -428,7 +429,7 @@ export default function MentorshipPage() {
                 return (
                   <li key={m.name} className="flex">
                     <FadeIn className="w-full">
-                      <a href={m.href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="mm-gb ev-card group block h-full rounded-3xl p-6" style={{ background: "linear-gradient(145deg, #ffffff 0%, #F3EBFF 100%)", boxShadow: "0 18px 40px -22px rgba(124,58,237,0.5)" }}>
+                      <a href={m.href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="mm-gb ev-card group block h-full rounded-3xl p-6" style={{ ["--gb" as string]: "#7C3AED", background: "linear-gradient(145deg, #ffffff 0%, #F3EBFF 100%)", boxShadow: "0 18px 40px -22px rgba(124,58,237,0.5)" }}>
                         <p className="mb-2 text-lg font-black" style={{ color: ACCENT }}>{m.name} <span className="inline-block transition-transform duration-300 group-hover:translate-x-1.5" aria-hidden="true">&rarr;</span></p>
                         <p className="text-[14px] leading-relaxed" style={{ color: "#3D3D3D" }}>{m.text}</p>
                       </a>
@@ -494,7 +495,7 @@ export default function MentorshipPage() {
             <div className="space-y-3">
               {FAQS.map((f) => (
                 <FadeIn key={f.q}>
-                  <details className="mm-gb group rounded-2xl px-5 py-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md" style={GLASS}>
+                  <details className="mm-gb group rounded-2xl px-5 py-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md" style={{ ...GLASS, ["--gb" as string]: "#7C3AED" }}>
                     <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-extrabold" style={{ color: "#0a0a0a" }}>
                       {f.q}
                       <span className="text-2xl transition-transform group-open:rotate-45" aria-hidden="true" style={{ color: ACCENT }}>+</span>
