@@ -7,7 +7,7 @@ import FadeIn from "@/app/components/FadeIn";
 import { caveat } from "@/app/fonts/caveat";
 import { buildFaqSchema, buildServiceSchema, SITE_URL } from "@/lib/schema";
 import { RegisterNowButton, RegisterNowModal } from "@/components/events/MentorshipRegister";
-import LearnStairs from "@/components/events/LearnStairs";
+import LearnRoadmap from "@/components/events/LearnRoadmap";
 import CountUp from "@/components/events/CountUp";
 import LineIcon from "@/components/events/LineIcon";
 import ArcCarousel from "@/components/events/ArcCarousel";
@@ -318,7 +318,7 @@ export default function MentorshipPage() {
         <section className="relative py-14 px-4">
           <div className="max-w-5xl mx-auto">
             <SectionHead n="03" label="What you can learn">What you&apos;ll walk away knowing</SectionHead>
-            <LearnStairs items={LEARN.map((t, i) => ({ t, color: CARDS[i % CARDS.length].avatar, label: CARDS[i % CARDS.length].label }))} />
+            <LearnRoadmap items={LEARN} />
           </div>
         </section>
 
