@@ -3,15 +3,11 @@
     "badgeBefore": "Trusted by ",
     "badgeHighlight": "130+",
     "badgeAfter": " Companies Worldwide",
-    "headline": "We Fill Your Pipeline",
+    "headline": "B2B Lead Generation Agency",
     "rotatingPhrases": [
-      "You Close the Deals",
-      "You Hit Your Number",
-      "You Scale the Team",
-      "You Win Every Quarter",
-      "You Own the Market"
+      "for Qualified Sales Meetings"
     ],
-    "subheading": "We run cold email, LinkedIn outreach, and ABM so your pipeline fills itself and your sales team spends every hour closing, not prospecting.",
+    "subheading": "Myntmore provides B2B lead generation services through cold email, LinkedIn outreach and account-based marketing. We help businesses identify the right prospects, run targeted campaigns and generate qualified sales conversations.",
     "primaryButton": "Book Your Free Strategy Call",
     "secondaryButton": "See Our Results",
     "stats": [
@@ -326,9 +322,9 @@
   },
   "systemFlow": {
     "eyebrow": "The Myntmore System",
-    "headingLine1": "From Zero to Pipeline",
-    "headingLine2": "Every Single Time",
-    "intro": "A repeatable 6-step system that turns cold lists into qualified meetings and closed revenue.",
+    "headingLine1": "How Our B2B Outbound",
+    "headingLine2": "Lead Generation Process Works",
+    "intro": "Our six-step B2B outbound process covers audience research, prospect list building, campaign preparation, outreach execution, follow-ups and meeting booking.",
     "steps": [
       {
         "title": "ICP & Strategy",

@@ -155,7 +155,8 @@ export default function Hero() {
   // Cycling value-prop line
   useEffect(() => {
     const el = cycleRef.current;
-    if (!el) return;
+    // Nothing to rotate when the admin leaves a single phrase.
+    if (!el || PHRASES.length < 2) return;
 
     let idx = 0;
     const timers: ReturnType<typeof setTimeout>[] = [];
@@ -445,14 +446,14 @@ export default function Hero() {
         </div>
 
         {/* H1 */}
-        <h1 className="text-4xl sm:text-6xl lg:text-7xl xl:text-8xl tracking-tight leading-[0.95] mb-6 text-[#0a0a0a]">
+        <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl tracking-tight leading-[0.95] mb-6 text-[#0a0a0a]">
           <span className="block font-black">{copy.headline}</span>
           {/* Every phrase sits invisibly in the same grid cell as the visible one (drawn from data-text by CSS, so the
               heading's text is unchanged), and the line keeps the height of the longest phrase. The sizes on this line are
               set so that every phrase fits on one line from 640px up (at 60px and 96px, "You Win Every Quarter" wrapped
               and left an empty second line under the shorter phrases). On a phone some phrases wrap to two lines, and without this the whole hero grew and
               shrank every few seconds, shifting the page below (a Core Web Vitals layout shift). */}
-          <span className="grid mt-2 italic font-semibold sm:text-[3.5rem] md:text-6xl lg:text-7xl xl:text-[5.5rem]">
+          <span className="grid mt-2 italic font-semibold text-3xl sm:text-4xl md:text-5xl lg:text-[3.5rem] xl:text-6xl">
             {PHRASES.map((p) => (
               <span key={p} aria-hidden="true" className="invisible reserve-text" data-text={p} style={{ gridArea: "1 / 1" }} />
             ))}
@@ -486,7 +487,7 @@ export default function Hero() {
               <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
             </svg>
           </a>
-          <a href="#results" className="text-base font-semibold text-[#0a0a0a] hover:underline underline-offset-4 transition-all duration-200 w-full sm:w-auto text-center px-4 py-4">
+          <a href="/case-studies" className="text-base font-semibold text-[#0a0a0a] hover:underline underline-offset-4 transition-all duration-200 w-full sm:w-auto text-center px-4 py-4">
             {copy.secondaryButton}
           </a>
         </div>
