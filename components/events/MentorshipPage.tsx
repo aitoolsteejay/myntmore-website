@@ -8,6 +8,7 @@ import { caveat } from "@/app/fonts/caveat";
 import { buildFaqSchema, buildServiceSchema, SITE_URL } from "@/lib/schema";
 import { RegisterNowButton, RegisterNowModal } from "@/components/events/MentorshipRegister";
 import LearnOrbit from "@/components/events/LearnOrbit";
+import ArcCarousel from "@/components/events/ArcCarousel";
 import { BADGE, CARDS, GLASS, Note, SectionHead, Squiggle, WASH, rgba } from "@/components/events/EventPage";
 
 // The mentorship landing page (/events/mentorship-program), built from the "Mentorship Program: Guideline and Flow"
@@ -24,6 +25,13 @@ const AREAS = [
   { title: "LinkedIn outreach", icon: "💼", points: ["Turn your profile into one that converts", "Send connection requests and messages that get accepted and answered", "Stay inside safe daily limits", "Use content to bring in calls, and make LinkedIn a steady source of conversations"] },
   { title: "GTM", icon: "🧭", points: ["Pick your ICP and sharpen your positioning", "Write a value proposition that lands", "Choose the channels worth your time", "Plan account-based marketing and size up your competitors"] },
   { title: "Scaling your business", icon: "📈", points: ["Turn outbound into predictable pipeline and revenue", "Read your funnel numbers and know what to fix", "Decide between an agency and an in-house SDR", "Shape the system and the team around it"] },
+];
+
+const GLASS_TINTS = [
+  "linear-gradient(135deg, rgba(254,205,211,0.6), rgba(254,243,199,0.5))",
+  "linear-gradient(135deg, rgba(186,230,253,0.65), rgba(209,250,229,0.5))",
+  "linear-gradient(135deg, rgba(221,214,254,0.7), rgba(251,207,232,0.45))",
+  "linear-gradient(135deg, rgba(187,247,208,0.65), rgba(254,240,138,0.4))",
 ];
 
 const SESSIONS = [
@@ -166,7 +174,7 @@ export default function MentorshipPage() {
           <div className="relative z-10 max-w-5xl mx-auto">
             <Breadcrumbs items={[{ label: "Events", href: "/events" }, { label: "Mentorship Program", href: "/events/mentorship-program" }]} />
             <div className="relative">
-              <Note text="3 sessions · just $60 each" className="right-8 -top-9" delay={1.2} arrow="down-left" />
+              <Note text="per session : just $60 each" className="right-8 -top-9" delay={1.2} arrow="down-left" />
               <span className="hero-fade-d1 inline-flex items-center gap-2 text-xs font-bold px-3 py-1.5 rounded-full mb-5" style={{ backgroundColor: rgba(ACCENT, 0.1), color: ACCENT, border: `1px solid ${rgba(ACCENT, 0.3)}` }}>
                 <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ backgroundColor: ACCENT }} />
                 Mentorship Program
@@ -252,30 +260,36 @@ export default function MentorshipPage() {
         <section className="relative py-14 px-4">
           <div className="max-w-5xl mx-auto">
             <SectionHead n="01" label="What Tejas Jhaveri mentors you on">Pick your focus. Tejas Jhaveri shapes the sessions around it.</SectionHead>
-            <ul className="grid sm:grid-cols-2 gap-4">
-              {AREAS.map((a, i) => {
-                const c = CARDS[i % CARDS.length];
-                return (
-                  <li key={a.title} className="flex">
-                    <FadeIn delay={(i % 3) * 90} className="w-full">
-                      <div className="ev-card h-full rounded-2xl p-6" style={{ background: c.bg, border: `1px solid ${c.border}`, boxShadow: "0 2px 16px rgba(0,0,0,0.06)" }}>
-                        <div className="flex items-center gap-3 mb-4">
-                          <span className="w-10 h-10 rounded-full flex items-center justify-center text-lg shrink-0" style={{ backgroundColor: c.avatar }} aria-hidden="true">{a.icon}</span>
-                          <h3 className="text-lg font-extrabold leading-tight" style={{ color: "#0a0a0a" }}>{a.title}</h3>
+            <div className="relative overflow-hidden rounded-[32px] border p-4 sm:p-6" style={{ background: "linear-gradient(135deg, rgba(255,255,255,0.6), rgba(255,255,255,0.28))", borderColor: "rgba(255,255,255,0.85)", boxShadow: "0 30px 80px -30px rgba(80,60,160,0.35), inset 0 1px 0 rgba(255,255,255,0.95)", backdropFilter: "blur(18px)" }}>
+              {/* Soft colour behind the glass, so the cards read as frosted. */}
+              <div aria-hidden="true" className="pointer-events-none absolute -left-16 -top-16 h-72 w-72 rounded-full opacity-60 blur-3xl" style={{ background: "#93C5FD" }} />
+              <div aria-hidden="true" className="pointer-events-none absolute -right-10 top-10 h-72 w-72 rounded-full opacity-50 blur-3xl" style={{ background: "#C4B5FD" }} />
+              <div aria-hidden="true" className="pointer-events-none absolute -bottom-16 left-1/4 h-72 w-72 rounded-full opacity-50 blur-3xl" style={{ background: "#86EFAC" }} />
+              <div aria-hidden="true" className="pointer-events-none absolute -bottom-10 -right-10 h-64 w-64 rounded-full opacity-50 blur-3xl" style={{ background: "#FDBA74" }} />
+              <ul className="relative grid gap-4 sm:grid-cols-2">
+                {AREAS.map((a, i) => {
+                  const t = GLASS_TINTS[i % GLASS_TINTS.length];
+                  return (
+                    <li key={a.title} className="flex">
+                      <FadeIn delay={(i % 2) * 90} className="w-full">
+                        <div className="relative flex h-full flex-col rounded-3xl border p-6" style={{ background: t, borderColor: "rgba(255,255,255,0.85)", boxShadow: "0 14px 34px -16px rgba(60,50,120,0.3), inset 0 1px 0 rgba(255,255,255,0.95)", backdropFilter: "blur(10px)" }}>
+                          <span className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-2xl shadow-sm" aria-hidden="true">{a.icon}</span>
+                          <h3 className="mb-3 text-2xl font-black leading-tight" style={{ color: "#0a0a0a" }}>{a.title}</h3>
+                          <ul className="mb-5 space-y-2">
+                            {a.points.map((p) => (
+                              <li key={p} className="text-[14.5px] font-medium leading-relaxed" style={{ color: "#4B4B55" }}>{p}</li>
+                            ))}
+                          </ul>
+                          <span className="mt-auto inline-flex w-fit items-center gap-1.5 self-end rounded-full px-3 py-1 text-[11px] font-bold" style={{ backgroundColor: "rgba(10,10,10,0.08)", color: "#3D3D3D" }}>
+                            <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: "#0a0a0a" }} />{a.points.length} focus points
+                          </span>
                         </div>
-                        <ul className="space-y-2">
-                          {a.points.map((p) => (
-                            <li key={p} className="flex gap-2 text-[14px] leading-relaxed font-medium" style={{ color: "#3D3D3D" }}>
-                              <span aria-hidden="true" style={{ color: c.label }}>•</span>{p}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </FadeIn>
-                  </li>
-                );
-              })}
-            </ul>
+                      </FadeIn>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
           </div>
         </section>
 
@@ -401,41 +415,11 @@ export default function MentorshipPage() {
             <SectionHead n="07" label="Free tools and resources">Included free with the mentorship</SectionHead>
             <p className="text-base -mt-5 mb-8 max-w-2xl" style={{ color: "#52525B" }}>Every tool and guide below is free and needs no sign-up. Want a taste? Try a tool or two before you book.</p>
 
-            <h3 className="text-xl font-black mb-4" style={{ color: "#0a0a0a" }}>Free tools</h3>
-            <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-12">
-              {TOOLS.map((t, i) => {
-                const c = CARDS[i % CARDS.length];
-                return (
-                  <li key={t.name} className="flex">
-                    <FadeIn delay={(i % 3) * 70} className="w-full">
-                      <Link href={t.href} className="ev-card block h-full rounded-2xl p-5" style={{ background: c.bg, border: `1px solid ${c.border}`, boxShadow: "0 2px 16px rgba(0,0,0,0.06)" }}>
-                        <span className="inline-block text-[11px] font-bold px-2 py-0.5 rounded-full mb-3" style={{ backgroundColor: "rgba(255,255,255,0.8)", color: c.label }}>{t.best}</span>
-                        <p className="text-[15px] font-extrabold leading-snug mb-1.5" style={{ color: "#0a0a0a" }}>{t.name}</p>
-                        <p className="text-[13px] leading-relaxed" style={{ color: "#3D3D3D" }}>{t.does}</p>
-                      </Link>
-                    </FadeIn>
-                  </li>
-                );
-              })}
-            </ul>
+            <h3 className="text-xl font-black mb-2" style={{ color: "#0a0a0a" }}>Free tools</h3>
+            <ArcCarousel label="Free tools" items={TOOLS.map((t, i) => ({ name: t.name, desc: t.does, tag: t.best, href: t.href, bg: `linear-gradient(135deg, ${CARDS[i % CARDS.length].avatar}45 0%, ${CARDS[i % CARDS.length].avatar}14 100%)`, border: CARDS[i % CARDS.length].border, label: CARDS[i % CARDS.length].label }))} />
 
-            <h3 className="text-xl font-black mb-4" style={{ color: "#0a0a0a" }}>Free guides and playbooks</h3>
-            <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-12">
-              {GUIDES.map((g, i) => {
-                const c = CARDS[(i + 3) % CARDS.length];
-                return (
-                  <li key={g.name} className="flex">
-                    <FadeIn delay={(i % 3) * 70} className="w-full">
-                      <Link href={g.href} className="ev-card block h-full rounded-2xl p-5" style={{ background: c.bg, border: `1px solid ${c.border}`, boxShadow: "0 2px 16px rgba(0,0,0,0.06)" }}>
-                        <span className="inline-block text-[11px] font-bold px-2 py-0.5 rounded-full mb-3" style={{ backgroundColor: "rgba(255,255,255,0.8)", color: c.label }}>{g.best}</span>
-                        <p className="text-[15px] font-extrabold leading-snug mb-1.5" style={{ color: "#0a0a0a" }}>{g.name}</p>
-                        <p className="text-[13px] leading-relaxed" style={{ color: "#3D3D3D" }}>{g.inside}</p>
-                      </Link>
-                    </FadeIn>
-                  </li>
-                );
-              })}
-            </ul>
+            <h3 className="text-xl font-black mb-2" style={{ color: "#0a0a0a" }}>Free guides and playbooks</h3>
+            <ArcCarousel label="Free guides and playbooks" items={GUIDES.map((g, i) => ({ name: g.name, desc: g.inside, tag: g.best, href: g.href, bg: `linear-gradient(135deg, ${CARDS[(i + 3) % CARDS.length].avatar}45 0%, ${CARDS[(i + 3) % CARDS.length].avatar}14 100%)`, border: CARDS[(i + 3) % CARDS.length].border, label: CARDS[(i + 3) % CARDS.length].label }))} />
 
             <h3 className="text-xl font-black mb-4" style={{ color: "#0a0a0a" }}>More from Tejas Jhaveri</h3>
             <ul className="grid gap-4 sm:grid-cols-3">
