@@ -14,7 +14,7 @@ export function RegisterNowButton({ variant = "gold", className = "" }: { varian
     <button
       type="button"
       onClick={() => window.dispatchEvent(new Event(OPEN_MENTORSHIP_FORM))}
-      className={`inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 text-base font-black shadow-lg transition-transform hover:-translate-y-0.5 ${className}`}
+      className={`mm-shine ${variant === "gold" ? "mm-pulse" : ""} inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 text-base font-black shadow-lg transition-transform hover:-translate-y-0.5 hover:scale-[1.03] ${className}`}
       style={variant === "gold" ? { backgroundColor: "#F5B731", color: "#0a0a0a" } : { backgroundColor: "#0a0a0a", color: "#ffffff" }}
     >
       Register Now

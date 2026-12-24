@@ -5,6 +5,7 @@ import Breadcrumbs from "@/app/components/Breadcrumbs";
 import JsonLd from "@/app/components/JsonLd";
 import FadeIn from "@/app/components/FadeIn";
 import { caveat } from "@/app/fonts/caveat";
+import { montserrat } from "@/app/fonts/montserrat";
 import { buildFaqSchema, buildServiceSchema, SITE_URL } from "@/lib/schema";
 import { RegisterNowButton, RegisterNowModal } from "@/components/events/MentorshipRegister";
 import LearnOrbit from "@/components/events/LearnOrbit";
@@ -161,7 +162,7 @@ export default function MentorshipPage() {
     <InnerLayout>
       <JsonLd data={SCHEMA} />
       <RegisterNowModal />
-      <div className={`${caveat.variable} relative isolate`}>
+      <div className={`${caveat.variable} ${montserrat.variable} mm-font relative isolate`}>
         <div aria-hidden="true" className="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
           <div className="ev-orb ev-orb-a" style={{ top: "-120px", left: "-160px", width: "760px", height: "760px", background: "radial-gradient(circle, rgba(245,183,49,0.34) 0%, rgba(255,160,0,0.14) 40%, transparent 68%)" }} />
           <div className="ev-orb ev-orb-b" style={{ top: "-90px", right: "-170px", width: "720px", height: "720px", background: "radial-gradient(circle, rgba(168,85,247,0.28) 0%, rgba(124,58,237,0.11) 40%, transparent 68%)" }} />
@@ -246,7 +247,7 @@ export default function MentorshipPage() {
               const c = CARDS[(i + 2) % CARDS.length];
               return (
                 <FadeIn key={s.l} delay={i * 90}>
-                  <div className="ev-card rounded-2xl p-6 text-center" style={{ background: c.bg, border: `1px solid ${c.border}`, boxShadow: "0 2px 16px rgba(0,0,0,0.06)" }}>
+                  <div className="ev-card mm-float rounded-2xl p-6 text-center" style={{ background: c.bg, border: `1px solid ${c.border}`, boxShadow: "0 2px 16px rgba(0,0,0,0.06)" }}>
                     <p className="text-4xl font-black" style={{ color: c.label }}>{s.v}</p>
                     <p className="text-sm font-semibold mt-1" style={{ color: "#3D3D3D" }}>{s.l}</p>
                   </div>
@@ -262,17 +263,17 @@ export default function MentorshipPage() {
             <SectionHead n="01" label="What Tejas Jhaveri mentors you on">Pick your focus. Tejas Jhaveri shapes the sessions around it.</SectionHead>
             <div className="relative overflow-hidden rounded-[32px] border p-4 sm:p-6" style={{ background: "linear-gradient(135deg, rgba(255,255,255,0.6), rgba(255,255,255,0.28))", borderColor: "rgba(255,255,255,0.85)", boxShadow: "0 30px 80px -30px rgba(80,60,160,0.35), inset 0 1px 0 rgba(255,255,255,0.95)", backdropFilter: "blur(18px)" }}>
               {/* Soft colour behind the glass, so the cards read as frosted. */}
-              <div aria-hidden="true" className="pointer-events-none absolute -left-16 -top-16 h-72 w-72 rounded-full opacity-60 blur-3xl" style={{ background: "#F5B731" }} />
-              <div aria-hidden="true" className="pointer-events-none absolute -right-10 top-10 h-72 w-72 rounded-full opacity-50 blur-3xl" style={{ background: "#D9BDF7" }} />
-              <div aria-hidden="true" className="pointer-events-none absolute -bottom-16 left-1/4 h-72 w-72 rounded-full opacity-50 blur-3xl" style={{ background: "#FBE7A0" }} />
-              <div aria-hidden="true" className="pointer-events-none absolute -bottom-10 -right-10 h-64 w-64 rounded-full opacity-50 blur-3xl" style={{ background: "#C4A3F2" }} />
+              <div aria-hidden="true" className="pointer-events-none absolute -left-16 -top-16 h-72 w-72 rounded-full opacity-60 blur-3xl mm-glow" style={{ background: "#F5B731" }} />
+              <div aria-hidden="true" className="pointer-events-none absolute -right-10 top-10 h-72 w-72 rounded-full opacity-50 blur-3xl mm-glow" style={{ background: "#D9BDF7" }} />
+              <div aria-hidden="true" className="pointer-events-none absolute -bottom-16 left-1/4 h-72 w-72 rounded-full opacity-50 blur-3xl mm-glow" style={{ background: "#FBE7A0" }} />
+              <div aria-hidden="true" className="pointer-events-none absolute -bottom-10 -right-10 h-64 w-64 rounded-full opacity-50 blur-3xl mm-glow" style={{ background: "#C4A3F2" }} />
               <ul className="relative grid gap-4 sm:grid-cols-2">
                 {AREAS.map((a, i) => {
                   const t = GLASS_TINTS[i % GLASS_TINTS.length];
                   return (
                     <li key={a.title} className="flex">
                       <FadeIn delay={(i % 2) * 90} className="w-full">
-                        <div className="relative flex h-full flex-col rounded-3xl border p-6" style={{ background: t, borderColor: "rgba(255,255,255,0.85)", boxShadow: "0 14px 34px -16px rgba(60,50,120,0.3), inset 0 1px 0 rgba(255,255,255,0.95)", backdropFilter: "blur(10px)" }}>
+                        <div className="ev-card mm-float relative flex h-full flex-col rounded-3xl border p-6" style={{ background: t, borderColor: "rgba(255,255,255,0.85)", boxShadow: "0 14px 34px -16px rgba(60,50,120,0.3), inset 0 1px 0 rgba(255,255,255,0.95)", backdropFilter: "blur(10px)" }}>
                           <span className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-2xl shadow-sm" aria-hidden="true">{a.icon}</span>
                           <h3 className="mb-3 text-2xl font-black leading-tight" style={{ color: "#0a0a0a" }}>{a.title}</h3>
                           <ul className="mb-5 space-y-2">
@@ -301,7 +302,7 @@ export default function MentorshipPage() {
               {SESSIONS.map((s, i) => (
                 <li key={s.n} className="flex">
                   <FadeIn delay={i * 100} className="w-full">
-                    <div className="h-full rounded-2xl bg-white p-6 border shadow-sm" style={{ borderColor: "#E8E2D9" }}>
+                    <div className="ev-card mm-float h-full rounded-2xl bg-white p-6 border shadow-sm" style={{ borderColor: "#E8E2D9" }}>
                       <span className="inline-block text-[11px] font-black uppercase tracking-[0.16em] px-2.5 py-1 rounded-full mb-3" style={{ backgroundColor: GOLD, color: "#0a0a0a" }}>{s.n}</span>
                       <h3 className="text-2xl font-black mb-2" style={{ color: "#0a0a0a" }}>{s.name}</h3>
                       <p className="text-[15px] leading-relaxed" style={{ color: "#3D3D3D" }}>{s.text}</p>
@@ -345,7 +346,7 @@ export default function MentorshipPage() {
               {INCLUDED.map((x, i) => (
                 <li key={x.title} className="flex">
                   <FadeIn delay={(i % 2) * 90} className="w-full">
-                    <div className="h-full rounded-2xl border p-6 flex gap-4 shadow-sm" style={GLASS}>
+                    <div className="ev-card mm-float h-full rounded-2xl border p-6 flex gap-4 shadow-sm" style={GLASS}>
                       <span className="w-12 h-12 rounded-2xl bg-white shadow-sm flex items-center justify-center text-2xl shrink-0" aria-hidden="true">{x.icon}</span>
                       <div>
                         <h3 className="text-lg font-extrabold mb-1" style={{ color: "#0a0a0a" }}>{x.title}</h3>
@@ -394,7 +395,7 @@ export default function MentorshipPage() {
                 return (
                   <li key={line} className="w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.7rem)] flex">
                     <FadeIn delay={(i % 3) * 90} className="w-full">
-                      <div className="ev-card h-full rounded-2xl p-6" style={{ background: c.bg, border: `1px solid ${c.border}`, boxShadow: "0 2px 16px rgba(0,0,0,0.06)" }}>
+                      <div className="ev-card mm-float h-full rounded-2xl p-6" style={{ background: c.bg, border: `1px solid ${c.border}`, boxShadow: "0 2px 16px rgba(0,0,0,0.06)" }}>
                         <div className="flex items-center gap-3 mb-4">
                           <span className="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold shrink-0" style={{ backgroundColor: c.avatar, color: "#ffffff" }}>{initials}</span>
                           <p className="text-xl font-extrabold leading-tight" style={{ color: "#0a0a0a" }}>{who}</p>
@@ -450,7 +451,7 @@ export default function MentorshipPage() {
                 <p className="text-base sm:text-lg font-semibold mb-6" style={{ color: "#1F1B3D" }}>$60 per session · 180 minutes of Tejas Jhaveri&apos;s time · paid upfront in one go</p>
                 <ol className="grid gap-3 sm:grid-cols-4 text-left mb-8">
                   {STEPS.map((s, i) => (
-                    <li key={s.t} className="rounded-2xl bg-white/75 p-4">
+                    <li key={s.t} className="ev-card mm-float rounded-2xl bg-white/75 p-4">
                       <span className="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-black text-white mb-2" style={{ background: BADGE }}>{i + 1}</span>
                       <p className="text-sm font-black mb-1" style={{ color: "#0a0a0a" }}>{s.t}</p>
                       <p className="text-[13px] leading-relaxed" style={{ color: "#3D3D3D" }}>{s.d}</p>
@@ -493,7 +494,7 @@ export default function MentorshipPage() {
             <div className="space-y-3">
               {FAQS.map((f) => (
                 <FadeIn key={f.q}>
-                  <details className="group rounded-2xl border px-5 py-4 shadow-sm" style={GLASS}>
+                  <details className="group rounded-2xl border px-5 py-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md" style={GLASS}>
                     <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-extrabold" style={{ color: "#0a0a0a" }}>
                       {f.q}
                       <span className="text-xl transition-transform group-open:rotate-45" aria-hidden="true" style={{ color: ACCENT }}>+</span>

@@ -16,3 +16,6 @@ replace the file. Only the Latin subset is shipped, matching the previous
 (variable, weights 200-800), SIL Open Font License 1.1, taken from the
 `@fontsource-variable/plus-jakarta-sans` npm package. Loaded by `jakarta.ts` for
 the Prospect Research tool.
+
+`Montserrat-latin-variable.woff2` is the Latin subset of Montserrat (variable, weights 400-800) as published by Google
+Fonts, SIL Open Font License 1.1. Loaded by `montserrat.ts` for the mentorship page.
