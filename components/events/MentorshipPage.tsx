@@ -9,6 +9,7 @@ import { buildFaqSchema, buildServiceSchema, SITE_URL } from "@/lib/schema";
 import { RegisterNowButton, RegisterNowModal } from "@/components/events/MentorshipRegister";
 import LearnOrbit from "@/components/events/LearnOrbit";
 import CountUp from "@/components/events/CountUp";
+import LineIcon from "@/components/events/LineIcon";
 import ArcCarousel from "@/components/events/ArcCarousel";
 import { BADGE, CARDS, GLASS, Note, SectionHead, Squiggle, WASH, rgba } from "@/components/events/EventPage";
 
@@ -19,13 +20,14 @@ import { BADGE, CARDS, GLASS, Note, SectionHead, Squiggle, WASH, rgba } from "@/
 // "Register Now" opens the Zoho registration form in a pop-up (components/events/MentorshipRegister.tsx).
 
 const ACCENT = "#7C3AED";
+const YELLOW = "#F5B731";
 const GOLD = "#CDB4F6"; // light purple (the page's former yellow accent)
 
 const AREAS = [
-  { title: "Cold email", icon: "✉️", points: ["Find your new ICP and create a list around it", "Write subject lines and copy that get replies", "Set up domains and inboxes the right way: how many, warm-up, sending limits and deliverability", "Choose the tools for scraping, enrichment, verification and sending"] },
-  { title: "LinkedIn outreach", icon: "💼", points: ["Turn your profile into one that converts", "Send connection requests and messages that get accepted and answered", "Stay inside safe daily limits", "Use content to bring in calls, and make LinkedIn a steady source of conversations"] },
-  { title: "GTM", icon: "🧭", points: ["Pick your ICP and sharpen your positioning", "Write a value proposition that lands", "Choose the channels worth your time", "Plan account-based marketing and size up your competitors"] },
-  { title: "Scaling your business", icon: "📈", points: ["Turn outbound into predictable pipeline and revenue", "Read your funnel numbers and know what to fix", "Decide between an agency and an in-house SDR", "Shape the system and the team around it"] },
+  { title: "Cold email", icon: "mail", points: ["Find your new ICP and create a list around it", "Write subject lines and copy that get replies", "Set up domains and inboxes the right way: how many, warm-up, sending limits and deliverability", "Choose the tools for scraping, enrichment, verification and sending"] },
+  { title: "LinkedIn outreach", icon: "briefcase", points: ["Turn your profile into one that converts", "Send connection requests and messages that get accepted and answered", "Stay inside safe daily limits", "Use content to bring in calls, and make LinkedIn a steady source of conversations"] },
+  { title: "GTM", icon: "compass", points: ["Pick your ICP and sharpen your positioning", "Write a value proposition that lands", "Choose the channels worth your time", "Plan account-based marketing and size up your competitors"] },
+  { title: "Scaling your business", icon: "trend", points: ["Turn outbound into predictable pipeline and revenue", "Read your funnel numbers and know what to fix", "Decide between an agency and an in-house SDR", "Shape the system and the team around it"] },
 ];
 
 const GLASS_EDGE = ["#C98A0B", "#8B5CF6", "#7C3AED", "#B7791F"]; // darker shade of each card tint, for the glow border
@@ -55,8 +57,8 @@ const LEARN = [
 ];
 
 const INCLUDED = [
-  { title: "3 one-on-one video sessions", text: "60 minutes each, 180 minutes of Tejas Jhaveri's time in total.", icon: "🎥" },
-  { title: "Free tools and resources", text: "Everything below, on one resource page, in a suggested order for each area.", icon: "🎁" },
+  { title: "3 one-on-one video sessions", text: "60 minutes each, 180 minutes of Tejas Jhaveri's time in total.", icon: "video" },
+  { title: "Free tools and resources", text: "Everything below, on one resource page, in a suggested order for each area.", icon: "gift" },
 ];
 
 const AUDIENCE = [
@@ -187,7 +189,7 @@ export default function MentorshipPage() {
               <span className="relative inline-block">
                 fills your pipeline
                 <svg className="absolute -bottom-1 left-0 w-full overflow-visible" height="10" viewBox="0 0 320 10" preserveAspectRatio="none" aria-hidden>
-                  <path d="M2 7 Q80 2 160 6 Q240 10 318 5" stroke={GOLD} strokeWidth="4" fill="none" strokeLinecap="round" />
+                  <path d="M2 7 Q80 2 160 6 Q240 10 318 5" stroke={YELLOW} strokeWidth="4" fill="none" strokeLinecap="round" />
                 </svg>
               </span>
             </h1>
@@ -275,7 +277,7 @@ export default function MentorshipPage() {
                     <li key={a.title} className="flex">
                       <FadeIn delay={(i % 2) * 90} className="w-full">
                         <div className="mm-gb ev-card mm-float relative flex h-full flex-col rounded-3xl border p-6" style={{ ["--gb" as string]: GLASS_EDGE[i % GLASS_EDGE.length], background: t, borderColor: "rgba(255,255,255,0.85)", boxShadow: "0 14px 34px -16px rgba(60,50,120,0.3), inset 0 1px 0 rgba(255,255,255,0.95)", backdropFilter: "blur(10px)" }}>
-                          <span className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-2xl shadow-sm" aria-hidden="true">{a.icon}</span>
+                          <span className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-white shadow-sm" aria-hidden="true"><LineIcon name={a.icon} /></span>
                           <h3 className="mb-3 text-2xl font-black leading-tight" style={{ color: "#0a0a0a" }}>{a.title}</h3>
                           <ul className="mb-5 space-y-2">
                             {a.points.map((p) => (
@@ -349,7 +351,7 @@ export default function MentorshipPage() {
                 <li key={x.title} style={{ borderColor: "#E8E2D9" }}>
                   <FadeIn delay={(i % 2) * 90}>
                     <div className="flex gap-4 sm:px-8 first:sm:pl-0 last:sm:pr-0">
-                      <span className="mm-bob w-14 h-14 rounded-full flex items-center justify-center text-3xl shrink-0" style={{ background: "linear-gradient(135deg,#E3D3FA,#CDB4F6)" }} aria-hidden="true">{x.icon}</span>
+                      <span className="mm-bob w-14 h-14 rounded-full flex items-center justify-center shrink-0" style={{ background: "linear-gradient(135deg,#E3D3FA,#CDB4F6)" }} aria-hidden="true"><LineIcon name={x.icon} className="h-7 w-7" /></span>
                       <div>
                         <h3 className="text-xl font-extrabold mb-1" style={{ color: "#0a0a0a" }}>{x.title}</h3>
                         <p className="text-[15px] leading-relaxed" style={{ color: "#3D3D3D" }}>{x.text}</p>
@@ -452,7 +454,7 @@ export default function MentorshipPage() {
                 <ol className="grid gap-6 sm:grid-cols-4 text-left mb-8">
                   {STEPS.map((s, i) => (
                     <li key={s.t} className="pt-1">
-                      <span className="mm-track mb-4 block"><i style={{ animationDelay: `${i * 1.6}s` }} /></span>
+                      <span className="mm-track mb-4 block"><i className={`mm-fill-${i}`} /></span>
                       <span className="mb-2 flex h-9 w-9 items-center justify-center rounded-full text-base font-black text-white" style={{ background: BADGE }} aria-hidden="true">{i + 1}</span>
                       <p className="text-sm font-black mb-1" style={{ color: "#0a0a0a" }}>{s.t}</p>
                       <p className="text-[13px] leading-relaxed" style={{ color: "#3D3D3D" }}>{s.d}</p>

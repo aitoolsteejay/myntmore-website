@@ -1,4 +1,5 @@
 import PauseOnClick from "@/components/events/PauseOnClick";
+import LineIcon from "@/components/events/LineIcon";
 import FadeIn from "@/app/components/FadeIn";
 import { CARDS } from "@/components/events/EventPage";
 
@@ -31,7 +32,7 @@ export default function LearnOrbit({ items }: { items: string[] }) {
           })}
         </div>
         <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex h-[230px] w-[230px] flex-col items-center justify-center rounded-full px-5 text-center shadow-lg" style={{ background: "linear-gradient(135deg,#FBEBC4 0%,#FDE4D8 45%,#EAE3FB 100%)", border: "4px solid rgba(255,255,255,0.9)" }}>
-          <span className="text-3xl" aria-hidden="true">🎯</span>
+          <LineIcon name="target" className="h-9 w-9" />
           <span className="mt-1 text-xl font-black leading-tight" style={{ color: "#0a0a0a" }}>What you&apos;ll learn</span>
           <span className="mt-1 text-[13px] font-semibold" style={{ color: "#4A4560" }}>9 things, hands-on</span>
         </div>

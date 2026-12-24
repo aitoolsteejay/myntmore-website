@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import LineIcon from "@/components/events/LineIcon";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 // A row of cards on a gentle arc: the card in the middle sits flat and the ones beside it tilt and drop away, as in
@@ -18,13 +19,13 @@ export interface ArcItem {
 }
 
 const CATS = [
-  { k: "Cold email", re: /cold email/i, icon: "✉️" },
-  { k: "LinkedIn", re: /linkedin/i, icon: "💼" },
-  { k: "GTM", re: /gtm/i, icon: "🧭" },
-  { k: "Scale", re: /scal|sales/i, icon: "📈" },
-  { k: "AI", re: /\bai\b/i, icon: "🤖" },
+  { k: "Cold email", re: /cold email/i, icon: "mail" },
+  { k: "LinkedIn", re: /linkedin/i, icon: "briefcase" },
+  { k: "GTM", re: /gtm/i, icon: "compass" },
+  { k: "Scale", re: /scal|sales/i, icon: "trend" },
+  { k: "AI", re: /\bai\b/i, icon: "spark" },
 ];
-const iconFor = (tag: string) => CATS.find((c) => c.re.test(tag))?.icon ?? "🎁";
+const iconFor = (tag: string) => CATS.find((c) => c.re.test(tag))?.icon ?? "gift";
 
 const DRIFT = 0.42; // cards per second
 
@@ -146,7 +147,7 @@ export default function ArcCarousel({ items, label }: { items: ArcItem[]; label:
           >
             <span className="relative flex h-40 items-center justify-center overflow-hidden rounded-t-3xl" style={{ background: it.bg }}>
               <span className="absolute left-3 top-3 rounded-full bg-white/80 px-2.5 py-1 text-[11px] font-bold" style={{ color: it.label }}>{it.tag}</span>
-              <span className="mm-bob text-6xl drop-shadow-sm" aria-hidden="true">{iconFor(it.tag)}</span>
+              <span className="mm-bob flex h-20 w-20 items-center justify-center rounded-3xl bg-white/80 shadow-sm" aria-hidden="true"><LineIcon name={iconFor(it.tag)} className="h-10 w-10" /></span>
             </span>
             <span className="block p-5">
               <span className="block text-[17px] font-extrabold leading-snug" style={{ color: "#0a0a0a" }}>{it.name}</span>
