@@ -37,7 +37,7 @@ export default function ArcCarousel({ items, label }: { items: ArcItem[]; label:
   const pos = useRef(0);
   const target = useRef<number | null>(null);
   const stopped = useRef(false);
-  const [isStopped, setIsStopped] = useState(false);
+  const idle = useRef<number | undefined>(undefined);
   const reduce = useRef(false);
   const touch = useRef<number | null>(null);
 
@@ -71,6 +71,8 @@ export default function ArcCarousel({ items, label }: { items: ArcItem[]; label:
     paint();
   }, [filter, paint]);
 
+  useEffect(() => () => window.clearTimeout(idle.current), []);
+
   useEffect(() => {
     reduce.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let raf = 0;
@@ -102,10 +104,13 @@ export default function ArcCarousel({ items, label }: { items: ArcItem[]; label:
   const goTo = (i: number) => {
     target.current = pos.current + wrap(i - pos.current, n);
   };
-  const stop = () => { stopped.current = true; setIsStopped(true); };
-  const toggle = () => {
-    if (stopped.current) { stopped.current = false; setIsStopped(false); }
-    else { stop(); goTo(Math.round(pos.current)); }
+  // A click on a card, an arrow or a pill stops the drift; a click on the empty space round the cards starts it again,
+  // and so does 12 seconds without any more clicks (so it can never be left stuck).
+  const resume = () => { window.clearTimeout(idle.current); stopped.current = false; };
+  const stop = () => {
+    stopped.current = true;
+    window.clearTimeout(idle.current);
+    idle.current = window.setTimeout(resume, 12000);
   };
   const step = (d: number) => { stop(); goTo(Math.round(pos.current) + d); };
 
@@ -115,6 +120,7 @@ export default function ArcCarousel({ items, label }: { items: ArcItem[]; label:
         className="relative mx-auto overflow-hidden"
         style={{ height: 420, touchAction: "pan-y" }}
         onPointerDown={(e) => { touch.current = e.clientX; }}
+        onClick={(e) => { if (e.target === e.currentTarget) resume(); }}
         onPointerUp={(e) => {
           if (touch.current === null) return;
           const dx = e.clientX - touch.current;
@@ -157,7 +163,6 @@ export default function ArcCarousel({ items, label }: { items: ArcItem[]; label:
             <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="#0a0a0a" strokeWidth={2.5} aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d={b.p} /></svg>
           </button>
         ))}
-        <button type="button" onClick={toggle} aria-label={isStopped ? "Play" : "Pause"} className="ml-1 rounded-full border bg-white px-4 py-2.5 text-[12px] font-bold shadow-sm transition-transform hover:scale-105" style={{ borderColor: "#E8E2D9", color: "#0a0a0a" }}>{isStopped ? "▶ Play" : "❚❚ Pause"}</button>
       </div>
 
       <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">

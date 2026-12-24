@@ -8,6 +8,7 @@ import { caveat } from "@/app/fonts/caveat";
 import { buildFaqSchema, buildServiceSchema, SITE_URL } from "@/lib/schema";
 import { RegisterNowButton, RegisterNowModal } from "@/components/events/MentorshipRegister";
 import LearnOrbit from "@/components/events/LearnOrbit";
+import CountUp from "@/components/events/CountUp";
 import ArcCarousel from "@/components/events/ArcCarousel";
 import { BADGE, CARDS, GLASS, Note, SectionHead, Squiggle, WASH, rgba } from "@/components/events/EventPage";
 
@@ -247,7 +248,7 @@ export default function MentorshipPage() {
               return (
                 <FadeIn key={s.l} delay={i * 90}>
                   <div className="text-center px-4" style={{ borderColor: "#E8E2D9" }}>
-                    <p className="mm-count text-5xl sm:text-6xl font-black" style={{ color: c.label }}>{s.v}</p>
+                    <CountUp value={s.v} className="text-5xl sm:text-6xl font-black" style={{ color: c.label }} />
                     <p className="text-sm font-semibold mt-2" style={{ color: "#3D3D3D" }}>{s.l}</p>
                   </div>
                 </FadeIn>
@@ -272,7 +273,7 @@ export default function MentorshipPage() {
                   return (
                     <li key={a.title} className="flex">
                       <FadeIn delay={(i % 2) * 90} className="w-full">
-                        <div className="ev-card mm-float relative flex h-full flex-col rounded-3xl border p-6" style={{ background: t, borderColor: "rgba(255,255,255,0.85)", boxShadow: "0 14px 34px -16px rgba(60,50,120,0.3), inset 0 1px 0 rgba(255,255,255,0.95)", backdropFilter: "blur(10px)" }}>
+                        <div className="mm-gb ev-card mm-float relative flex h-full flex-col rounded-3xl border p-6" style={{ background: t, borderColor: "rgba(255,255,255,0.85)", boxShadow: "0 14px 34px -16px rgba(60,50,120,0.3), inset 0 1px 0 rgba(255,255,255,0.95)", backdropFilter: "blur(10px)" }}>
                           <span className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-2xl shadow-sm" aria-hidden="true">{a.icon}</span>
                           <h3 className="mb-3 text-2xl font-black leading-tight" style={{ color: "#0a0a0a" }}>{a.title}</h3>
                           <ul className="mb-5 space-y-2">
@@ -387,15 +388,17 @@ export default function MentorshipPage() {
         <section className="relative py-16 px-4">
           <div className="max-w-5xl mx-auto">
             <SectionHead n="06" label="Who it's for">Is this for you?</SectionHead>
-            <ul className="grid gap-10 sm:grid-cols-3 sm:gap-8">
+            <ul className="grid gap-5 sm:grid-cols-3">
               {AUDIENCE.map((line, i) => {
                 const [who, ...rest] = line.split(": ");
                 const c = CARDS[(i + 2) % CARDS.length];
+                const initials = who.replace(/&/g, " ").split(/\s+/).filter(Boolean).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
                 return (
-                  <li key={line}>
-                    <FadeIn delay={(i % 3) * 90}>
-                      <div className="mm-rule pt-6" style={{ ["--rule" as string]: c.avatar }}>
-                        <p className="text-2xl font-black leading-tight mb-2" style={{ color: "#0a0a0a" }}>{who}</p>
+                  <li key={line} className="flex">
+                    <FadeIn delay={(i % 3) * 90} className="w-full">
+                      <div className="mm-gb ev-card h-full rounded-3xl p-7" style={{ background: `linear-gradient(145deg, #ffffff 0%, ${c.avatar}22 100%)`, boxShadow: `0 18px 40px -22px ${c.avatar}88` }}>
+                        <span className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl text-lg font-black text-white shadow-md" style={{ backgroundColor: c.avatar }}>{initials}</span>
+                        <p className="mb-2 text-2xl font-black leading-tight" style={{ color: "#0a0a0a" }}>{who}</p>
                         <p className="text-[15px] sm:text-base font-medium leading-relaxed" style={{ color: "#3D3D3D" }}>{rest.join(": ")}</p>
                       </div>
                     </FadeIn>
@@ -419,15 +422,17 @@ export default function MentorshipPage() {
             <ArcCarousel label="Free guides and playbooks" items={GUIDES.map((g, i) => ({ name: g.name, desc: g.inside, tag: g.best, href: g.href, bg: `linear-gradient(135deg, ${CARDS[(i + 3) % CARDS.length].avatar}45 0%, ${CARDS[(i + 3) % CARDS.length].avatar}14 100%)`, border: CARDS[(i + 3) % CARDS.length].border, label: CARDS[(i + 3) % CARDS.length].label }))} />
 
             <h3 className="text-xl font-black mb-4" style={{ color: "#0a0a0a" }}>More from Tejas Jhaveri</h3>
-            <ul className="divide-y border-y" style={{ borderColor: "#E8E2D9" }}>
+            <ul className="grid gap-5 sm:grid-cols-3">
               {MORE.map((m) => {
                 const external = m.href.startsWith("http");
                 return (
-                  <li key={m.name} style={{ borderColor: "#E8E2D9" }}>
-                    <a href={m.href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="group flex flex-col gap-1 py-4 sm:flex-row sm:items-center sm:gap-8">
-                      <span className="text-lg font-extrabold sm:w-64 shrink-0 transition-transform duration-300 group-hover:translate-x-2" style={{ color: ACCENT }}>{m.name} <span aria-hidden="true">&rarr;</span></span>
-                      <span className="text-[14px] leading-relaxed" style={{ color: "#3D3D3D" }}>{m.text}</span>
-                    </a>
+                  <li key={m.name} className="flex">
+                    <FadeIn className="w-full">
+                      <a href={m.href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="mm-gb ev-card group block h-full rounded-3xl p-6" style={{ background: "linear-gradient(145deg, #ffffff 0%, #F3EBFF 100%)", boxShadow: "0 18px 40px -22px rgba(124,58,237,0.5)" }}>
+                        <p className="mb-2 text-lg font-black" style={{ color: ACCENT }}>{m.name} <span className="inline-block transition-transform duration-300 group-hover:translate-x-1.5" aria-hidden="true">&rarr;</span></p>
+                        <p className="text-[14px] leading-relaxed" style={{ color: "#3D3D3D" }}>{m.text}</p>
+                      </a>
+                    </FadeIn>
                   </li>
                 );
               })}
@@ -445,8 +450,9 @@ export default function MentorshipPage() {
                 <p className="text-base sm:text-lg font-semibold mb-6" style={{ color: "#1F1B3D" }}>$60 per session · 180 minutes of Tejas Jhaveri&apos;s time · paid upfront in one go</p>
                 <ol className="grid gap-6 sm:grid-cols-4 text-left mb-8">
                   {STEPS.map((s, i) => (
-                    <li key={s.t} className="border-t-2 pt-3" style={{ borderColor: "rgba(10,10,10,0.18)" }}>
-                      <span className="mm-num block text-3xl font-black leading-none mb-2" aria-hidden="true">{i + 1}</span>
+                    <li key={s.t} className="pt-1">
+                      <span className="mm-track mb-4 block"><i style={{ animationDelay: `${i * 1.6}s` }} /></span>
+                      <span className="mm-step mb-2 flex h-9 w-9 items-center justify-center rounded-full text-base font-black text-white" style={{ background: BADGE, animationDelay: `${i * 1.6}s` }} aria-hidden="true">{i + 1}</span>
                       <p className="text-sm font-black mb-1" style={{ color: "#0a0a0a" }}>{s.t}</p>
                       <p className="text-[13px] leading-relaxed" style={{ color: "#3D3D3D" }}>{s.d}</p>
                     </li>
@@ -485,11 +491,11 @@ export default function MentorshipPage() {
         <section className="relative py-14 px-4">
           <div className="max-w-3xl mx-auto">
             <SectionHead n="09" label="Common questions">Questions, answered</SectionHead>
-            <div className="divide-y border-y" style={{ borderColor: "#E8E2D9" }}>
+            <div className="space-y-3">
               {FAQS.map((f) => (
                 <FadeIn key={f.q}>
-                  <details className="group py-4" style={{ borderColor: "#E8E2D9" }}>
-                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-extrabold transition-transform duration-300 hover:translate-x-1" style={{ color: "#0a0a0a" }}>
+                  <details className="mm-gb group rounded-2xl px-5 py-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md" style={GLASS}>
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-extrabold" style={{ color: "#0a0a0a" }}>
                       {f.q}
                       <span className="text-2xl transition-transform group-open:rotate-45" aria-hidden="true" style={{ color: ACCENT }}>+</span>
                     </summary>

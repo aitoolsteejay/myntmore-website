@@ -3,7 +3,7 @@ import FadeIn from "@/app/components/FadeIn";
 import { CARDS } from "@/components/events/EventPage";
 
 // "What you can learn" as one slowly rotating ring of numbered items round a central hub (the look of the Pinterest
-// orbit reference). One click pauses it, another resumes. Styles: .orbit-* in app/globals.css. Used from lg up; smaller screens keep the
+// orbit reference). A click on a box pauses it, a click elsewhere resumes. Styles: .orbit-* in app/globals.css. Used from lg up; smaller screens keep the
 // card grid in MentorshipPage.
 const SIZE = 960; // px, the square the ring sits in
 const RADIUS = 365;
@@ -12,7 +12,7 @@ const NODE_W = 232;
 export default function LearnOrbit({ items }: { items: string[] }) {
   return (
     <FadeIn className="hidden lg:block">
-      <PauseOnClick className="orbit relative mx-auto cursor-pointer" style={{ width: SIZE, height: SIZE, maxWidth: "100%" }}>
+      <PauseOnClick className="orbit relative mx-auto " style={{ width: SIZE, height: SIZE, maxWidth: "100%" }}>
         <div aria-hidden="true" className="absolute rounded-full border border-dashed" style={{ inset: SIZE / 2 - RADIUS, borderColor: "rgba(124,58,237,0.3)" }} />
         <div className="orbit-ring" style={{ ["--orbit-dur" as string]: "48s" }}>
           {items.map((t, i) => {
