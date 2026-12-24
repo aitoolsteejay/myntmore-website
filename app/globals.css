@@ -838,7 +838,7 @@ main > section:first-of-type:not([style*="gradient"]):not(:has([style*="radial-g
 .orbit-slot { position: absolute; left: 50%; top: 50%; pointer-events: auto; }
 .orbit-counter { animation: orbit-spin var(--orbit-dur, 90s) linear infinite reverse; }
 .orbit-ring-rev .orbit-counter { animation-direction: normal; }
-.orbit:hover .orbit-ring, .orbit:hover .orbit-counter, .orbit:focus-within .orbit-ring, .orbit:focus-within .orbit-counter { animation-play-state: paused; }
+.orbit[data-paused="true"] .orbit-ring, .orbit[data-paused="true"] .orbit-counter { animation-play-state: paused; }
 .orbit-ring:has(.orbit-slot:hover), .orbit-ring:has(.orbit-slot:focus-within) { z-index: 20; }
 .orbit-slot:hover, .orbit-slot:focus-within { z-index: 30; }
 .orbit-node { position: relative; display: block; border: 1px solid; border-radius: 14px; padding: 8px 10px; text-align: center; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08); transition: transform 0.2s ease, box-shadow 0.2s ease; }
@@ -863,3 +863,13 @@ main > section:first-of-type:not([style*="gradient"]):not(:has([style*="radial-g
 .mm-shine::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 38%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent); animation: mm-shine 3.6s ease-in-out infinite; pointer-events: none; }
 .mm-pulse { animation: mm-pulse 2.6s ease-out infinite; }
 @media (prefers-reduced-motion: reduce) { .mm-float, .mm-bob, .mm-glow, .mm-shine::after, .mm-pulse { animation: none; } }
+
+/* Open (box-free) layouts on the mentorship page. */
+.mm-rule { border-top: 3px solid var(--rule, #F5B731); position: relative; }
+.mm-rule::before { content: ""; position: absolute; top: -3px; left: 0; height: 3px; width: 0; background: #0a0a0a; transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+li:hover > * > .mm-rule::before, .mm-rule:hover::before { width: 100%; }
+.mm-num { background: linear-gradient(135deg, #F5B731, #A78BFA); -webkit-background-clip: text; background-clip: text; color: transparent; background-size: 200% 200%; animation: mm-grad 6s ease-in-out infinite; }
+.mm-count { animation: mm-grad 6s ease-in-out infinite; }
+@keyframes mm-grad { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@keyframes mm-slide { from { border-left-color: transparent; } }
+@media (prefers-reduced-motion: reduce) { .mm-num, .mm-count { animation: none; } }

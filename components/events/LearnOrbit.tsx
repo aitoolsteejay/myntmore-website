@@ -1,8 +1,9 @@
+import PauseOnClick from "@/components/events/PauseOnClick";
 import FadeIn from "@/app/components/FadeIn";
 import { CARDS } from "@/components/events/EventPage";
 
 // "What you can learn" as one slowly rotating ring of numbered items round a central hub (the look of the Pinterest
-// orbit reference). Hovering pauses it. Styles: .orbit-* in app/globals.css. Used from lg up; smaller screens keep the
+// orbit reference). One click pauses it, another resumes. Styles: .orbit-* in app/globals.css. Used from lg up; smaller screens keep the
 // card grid in MentorshipPage.
 const SIZE = 960; // px, the square the ring sits in
 const RADIUS = 365;
@@ -11,9 +12,9 @@ const NODE_W = 232;
 export default function LearnOrbit({ items }: { items: string[] }) {
   return (
     <FadeIn className="hidden lg:block">
-      <div className="orbit relative mx-auto" style={{ width: SIZE, height: SIZE, maxWidth: "100%" }}>
+      <PauseOnClick className="orbit relative mx-auto cursor-pointer" style={{ width: SIZE, height: SIZE, maxWidth: "100%" }}>
         <div aria-hidden="true" className="absolute rounded-full border border-dashed" style={{ inset: SIZE / 2 - RADIUS, borderColor: "rgba(124,58,237,0.3)" }} />
-        <div className="orbit-ring" style={{ ["--orbit-dur" as string]: "110s" }}>
+        <div className="orbit-ring" style={{ ["--orbit-dur" as string]: "48s" }}>
           {items.map((t, i) => {
             const a = (360 / items.length) * i - 90;
             const c = CARDS[i % CARDS.length];
@@ -34,7 +35,7 @@ export default function LearnOrbit({ items }: { items: string[] }) {
           <span className="mt-1 text-xl font-black leading-tight" style={{ color: "#0a0a0a" }}>What you&apos;ll learn</span>
           <span className="mt-1 text-[13px] font-semibold" style={{ color: "#4A4560" }}>9 things, hands-on</span>
         </div>
-      </div>
+      </PauseOnClick>
     </FadeIn>
   );
 }

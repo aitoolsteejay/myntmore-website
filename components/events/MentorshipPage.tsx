@@ -221,7 +221,7 @@ export default function MentorshipPage() {
         <section className="relative py-10 px-4">
           <div className="max-w-5xl mx-auto">
             <FadeIn>
-              <div className="rounded-3xl border p-7 sm:p-10 shadow-sm" style={GLASS}>
+              <div className="border-l-4 pl-6 sm:pl-10 mm-slide" style={{ borderColor: GOLD }}>
                 <div className="max-w-3xl space-y-5">
                   <div>
                     <h2 className="text-2xl sm:text-4xl font-black leading-tight" style={{ color: "#0a0a0a" }}>Learn it from the person who runs it</h2>
@@ -242,14 +242,14 @@ export default function MentorshipPage() {
 
         {/* Trust */}
         <section className="relative py-10 px-4">
-          <div className="max-w-5xl mx-auto grid gap-4 sm:grid-cols-3">
+          <div className="max-w-5xl mx-auto grid gap-8 sm:grid-cols-3 sm:divide-x" style={{ borderColor: "#E8E2D9" }}>
             {STATS.map((s, i) => {
               const c = CARDS[(i + 2) % CARDS.length];
               return (
                 <FadeIn key={s.l} delay={i * 90}>
-                  <div className="ev-card mm-float rounded-2xl p-6 text-center" style={{ background: c.bg, border: `1px solid ${c.border}`, boxShadow: "0 2px 16px rgba(0,0,0,0.06)" }}>
-                    <p className="text-4xl font-black" style={{ color: c.label }}>{s.v}</p>
-                    <p className="text-sm font-semibold mt-1" style={{ color: "#3D3D3D" }}>{s.l}</p>
+                  <div className="text-center px-4" style={{ borderColor: "#E8E2D9" }}>
+                    <p className="mm-count text-5xl sm:text-6xl font-black" style={{ color: c.label }}>{s.v}</p>
+                    <p className="text-sm font-semibold mt-2" style={{ color: "#3D3D3D" }}>{s.l}</p>
                   </div>
                 </FadeIn>
               );
@@ -298,12 +298,13 @@ export default function MentorshipPage() {
         <section className="relative py-16 px-4" style={{ background: WASH }}>
           <div className="relative max-w-5xl mx-auto">
             <SectionHead n="02" label="How the 3 sessions work">Three sessions. One clear plan.</SectionHead>
-            <ol className="grid gap-4 sm:grid-cols-3">
+            <ol className="grid gap-10 sm:grid-cols-3 sm:gap-8">
               {SESSIONS.map((s, i) => (
-                <li key={s.n} className="flex">
-                  <FadeIn delay={i * 100} className="w-full">
-                    <div className="ev-card mm-float h-full rounded-2xl bg-white p-6 border shadow-sm" style={{ borderColor: "#E8E2D9" }}>
-                      <span className="inline-block text-[11px] font-black uppercase tracking-[0.16em] px-2.5 py-1 rounded-full mb-3" style={{ backgroundColor: GOLD, color: "#0a0a0a" }}>{s.n}</span>
+                <li key={s.n}>
+                  <FadeIn delay={i * 100}>
+                    <div className="mm-rule relative pt-6">
+                      <span className="mm-num block text-6xl sm:text-7xl font-black leading-none mb-3" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                      <p className="text-[11px] font-black uppercase tracking-[0.16em] mb-1" style={{ color: "#8A6A12" }}>{s.n}</p>
                       <h3 className="text-2xl font-black mb-2" style={{ color: "#0a0a0a" }}>{s.name}</h3>
                       <p className="text-[15px] leading-relaxed" style={{ color: "#3D3D3D" }}>{s.text}</p>
                     </div>
@@ -320,15 +321,15 @@ export default function MentorshipPage() {
           <div className="max-w-5xl mx-auto">
             <SectionHead n="03" label="What you can learn">What you&apos;ll walk away knowing</SectionHead>
             <LearnOrbit items={LEARN} />
-            <ol className="grid sm:grid-cols-2 gap-4 lg:hidden">
+            <ol className="lg:hidden divide-y" style={{ borderColor: "#E8E2D9" }}>
               {LEARN.map((t, i) => {
                 const c = CARDS[i % CARDS.length];
                 return (
-                  <li key={t} className="flex">
-                    <FadeIn delay={(i % 3) * 90} className="w-full">
-                      <div className="ev-card h-full rounded-2xl p-6" style={{ background: c.bg, border: `1px solid ${c.border}`, boxShadow: "0 2px 16px rgba(0,0,0,0.06)" }}>
-                        <span className="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold mb-4" style={{ backgroundColor: c.avatar, color: "#ffffff" }}>{i + 1}</span>
-                        <p className="text-[15px] sm:text-base font-semibold leading-relaxed" style={{ color: "#1f1f1f" }}>{t}</p>
+                  <li key={t}>
+                    <FadeIn delay={(i % 3) * 60}>
+                      <div className="flex items-center gap-4 py-4">
+                        <span className="w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold shrink-0" style={{ backgroundColor: c.avatar, color: "#ffffff" }}>{i + 1}</span>
+                        <p className="text-[15px] sm:text-base font-semibold leading-snug" style={{ color: "#1f1f1f" }}>{t}</p>
                       </div>
                     </FadeIn>
                   </li>
@@ -342,14 +343,14 @@ export default function MentorshipPage() {
         <section className="relative py-14 px-4">
           <div className="max-w-5xl mx-auto">
             <SectionHead n="04" label="What you get">Everything in the pack</SectionHead>
-            <ul className="grid sm:grid-cols-2 gap-4">
+            <ul className="grid sm:grid-cols-2 gap-10 sm:gap-0 sm:divide-x" style={{ borderColor: "#E8E2D9" }}>
               {INCLUDED.map((x, i) => (
-                <li key={x.title} className="flex">
-                  <FadeIn delay={(i % 2) * 90} className="w-full">
-                    <div className="ev-card mm-float h-full rounded-2xl border p-6 flex gap-4 shadow-sm" style={GLASS}>
-                      <span className="w-12 h-12 rounded-2xl bg-white shadow-sm flex items-center justify-center text-2xl shrink-0" aria-hidden="true">{x.icon}</span>
+                <li key={x.title} style={{ borderColor: "#E8E2D9" }}>
+                  <FadeIn delay={(i % 2) * 90}>
+                    <div className="flex gap-4 sm:px-8 first:sm:pl-0 last:sm:pr-0">
+                      <span className="mm-bob w-14 h-14 rounded-full flex items-center justify-center text-3xl shrink-0" style={{ background: "linear-gradient(135deg,#FBE7A0,#E3D3FA)" }} aria-hidden="true">{x.icon}</span>
                       <div>
-                        <h3 className="text-lg font-extrabold mb-1" style={{ color: "#0a0a0a" }}>{x.title}</h3>
+                        <h3 className="text-xl font-extrabold mb-1" style={{ color: "#0a0a0a" }}>{x.title}</h3>
                         <p className="text-[15px] leading-relaxed" style={{ color: "#3D3D3D" }}>{x.text}</p>
                       </div>
                     </div>
@@ -387,19 +388,15 @@ export default function MentorshipPage() {
         <section className="relative py-16 px-4">
           <div className="max-w-5xl mx-auto">
             <SectionHead n="06" label="Who it's for">Is this for you?</SectionHead>
-            <ul className="flex flex-wrap justify-center gap-4">
+            <ul className="grid gap-10 sm:grid-cols-3 sm:gap-8">
               {AUDIENCE.map((line, i) => {
                 const [who, ...rest] = line.split(": ");
                 const c = CARDS[(i + 2) % CARDS.length];
-                const initials = who.replace(/&/g, " ").split(/\s+/).filter(Boolean).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
                 return (
-                  <li key={line} className="w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.7rem)] flex">
-                    <FadeIn delay={(i % 3) * 90} className="w-full">
-                      <div className="ev-card mm-float h-full rounded-2xl p-6" style={{ background: c.bg, border: `1px solid ${c.border}`, boxShadow: "0 2px 16px rgba(0,0,0,0.06)" }}>
-                        <div className="flex items-center gap-3 mb-4">
-                          <span className="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold shrink-0" style={{ backgroundColor: c.avatar, color: "#ffffff" }}>{initials}</span>
-                          <p className="text-xl font-extrabold leading-tight" style={{ color: "#0a0a0a" }}>{who}</p>
-                        </div>
+                  <li key={line}>
+                    <FadeIn delay={(i % 3) * 90}>
+                      <div className="mm-rule pt-6" style={{ ["--rule" as string]: c.avatar }}>
+                        <p className="text-2xl font-black leading-tight mb-2" style={{ color: "#0a0a0a" }}>{who}</p>
                         <p className="text-[15px] sm:text-base font-medium leading-relaxed" style={{ color: "#3D3D3D" }}>{rest.join(": ")}</p>
                       </div>
                     </FadeIn>
@@ -423,17 +420,15 @@ export default function MentorshipPage() {
             <ArcCarousel label="Free guides and playbooks" items={GUIDES.map((g, i) => ({ name: g.name, desc: g.inside, tag: g.best, href: g.href, bg: `linear-gradient(135deg, ${CARDS[(i + 3) % CARDS.length].avatar}45 0%, ${CARDS[(i + 3) % CARDS.length].avatar}14 100%)`, border: CARDS[(i + 3) % CARDS.length].border, label: CARDS[(i + 3) % CARDS.length].label }))} />
 
             <h3 className="text-xl font-black mb-4" style={{ color: "#0a0a0a" }}>More from Tejas Jhaveri</h3>
-            <ul className="grid gap-4 sm:grid-cols-3">
+            <ul className="divide-y border-y" style={{ borderColor: "#E8E2D9" }}>
               {MORE.map((m) => {
                 const external = m.href.startsWith("http");
                 return (
-                  <li key={m.name}>
-                    <FadeIn>
-                      <a href={m.href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="block h-full rounded-2xl border p-5 shadow-sm transition-transform hover:-translate-y-1" style={GLASS}>
-                        <p className="text-[15px] font-extrabold mb-1" style={{ color: ACCENT }}>{m.name} &rarr;</p>
-                        <p className="text-[13px] leading-relaxed" style={{ color: "#3D3D3D" }}>{m.text}</p>
-                      </a>
-                    </FadeIn>
+                  <li key={m.name} style={{ borderColor: "#E8E2D9" }}>
+                    <a href={m.href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="group flex flex-col gap-1 py-4 sm:flex-row sm:items-center sm:gap-8">
+                      <span className="text-lg font-extrabold sm:w-64 shrink-0 transition-transform duration-300 group-hover:translate-x-2" style={{ color: ACCENT }}>{m.name} <span aria-hidden="true">&rarr;</span></span>
+                      <span className="text-[14px] leading-relaxed" style={{ color: "#3D3D3D" }}>{m.text}</span>
+                    </a>
                   </li>
                 );
               })}
@@ -449,10 +444,10 @@ export default function MentorshipPage() {
                 <p className="inline-block text-[11px] font-bold uppercase tracking-[0.16em] px-3 py-1.5 rounded-full bg-white/80 mb-4" style={{ color: "#6B6480" }}>The 3-session pack</p>
                 <p className="text-6xl sm:text-7xl font-black leading-none mb-2" style={{ color: "#0a0a0a" }}>$180</p>
                 <p className="text-base sm:text-lg font-semibold mb-6" style={{ color: "#1F1B3D" }}>$60 per session · 180 minutes of Tejas Jhaveri&apos;s time · paid upfront in one go</p>
-                <ol className="grid gap-3 sm:grid-cols-4 text-left mb-8">
+                <ol className="grid gap-6 sm:grid-cols-4 text-left mb-8">
                   {STEPS.map((s, i) => (
-                    <li key={s.t} className="ev-card mm-float rounded-2xl bg-white/75 p-4">
-                      <span className="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-black text-white mb-2" style={{ background: BADGE }}>{i + 1}</span>
+                    <li key={s.t} className="border-t-2 pt-3" style={{ borderColor: "rgba(10,10,10,0.18)" }}>
+                      <span className="mm-num block text-3xl font-black leading-none mb-2" aria-hidden="true">{i + 1}</span>
                       <p className="text-sm font-black mb-1" style={{ color: "#0a0a0a" }}>{s.t}</p>
                       <p className="text-[13px] leading-relaxed" style={{ color: "#3D3D3D" }}>{s.d}</p>
                     </li>
@@ -470,7 +465,7 @@ export default function MentorshipPage() {
           <div className="max-w-5xl mx-auto">
             <SectionHead n="08" label="Your mentor">Tejas Jhaveri</SectionHead>
             <FadeIn>
-              <div className="rounded-3xl border p-6 sm:p-8 flex flex-col sm:flex-row gap-6 sm:gap-8 shadow-sm" style={{ background: "linear-gradient(135deg, #ffffff 0%, #f5f3ff 100%)", borderColor: "rgba(167,139,250,0.28)" }}>
+              <div className="flex flex-col sm:flex-row gap-6 sm:gap-10">
                 <div className="relative w-40 sm:w-48 shrink-0 aspect-[4/5] rounded-2xl overflow-hidden shadow-md self-center sm:self-start" style={{ backgroundColor: "#D9D9D9" }}>
                   <Image src="/events/tejas-speaker.jpg" alt="Tejas Jhaveri" fill sizes="192px" className="object-cover" />
                 </div>
@@ -491,13 +486,13 @@ export default function MentorshipPage() {
         <section className="relative py-14 px-4">
           <div className="max-w-3xl mx-auto">
             <SectionHead n="09" label="Common questions">Questions, answered</SectionHead>
-            <div className="space-y-3">
+            <div className="divide-y border-y" style={{ borderColor: "#E8E2D9" }}>
               {FAQS.map((f) => (
                 <FadeIn key={f.q}>
-                  <details className="group rounded-2xl border px-5 py-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md" style={GLASS}>
-                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-extrabold" style={{ color: "#0a0a0a" }}>
+                  <details className="group py-4" style={{ borderColor: "#E8E2D9" }}>
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-extrabold transition-transform duration-300 hover:translate-x-1" style={{ color: "#0a0a0a" }}>
                       {f.q}
-                      <span className="text-xl transition-transform group-open:rotate-45" aria-hidden="true" style={{ color: ACCENT }}>+</span>
+                      <span className="text-2xl transition-transform group-open:rotate-45" aria-hidden="true" style={{ color: ACCENT }}>+</span>
                     </summary>
                     <p className="mt-3 text-[15px] leading-relaxed" style={{ color: "#3D3D3D" }}>{f.a}</p>
                   </details>

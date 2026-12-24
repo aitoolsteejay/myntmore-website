@@ -4,8 +4,8 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 // A row of cards on a gentle arc: the card in the middle sits flat and the ones beside it tilt and drop away, as in
-// the reference. The row never stops drifting round (it slows while hovered so a card can be clicked); the arrows,
-// a swipe, a click on a side card and the filter pills glide it to a card and it carries on from there.
+// the reference. The row drifts round by itself; any click (a card, an arrow, a filter pill) or swipe stops it,
+// and the Play button starts it again.
 // The positions are written straight to the cards every frame (not through React state), so the motion stays smooth.
 export interface ArcItem {
   name: string;
@@ -26,8 +26,7 @@ const CATS = [
 ];
 const iconFor = (tag: string) => CATS.find((c) => c.re.test(tag))?.icon ?? "🎁";
 
-const DRIFT = 0.32; // cards per second
-const HOVER_SLOWDOWN = 0.2; // share of the speed kept while the pointer is over the row
+const DRIFT = 0.42; // cards per second
 
 // The signed distance from `pos` to card `i` going the short way round a loop of n cards.
 const wrap = (d: number, n: number) => d - n * Math.round(d / n);
@@ -37,7 +36,8 @@ export default function ArcCarousel({ items, label }: { items: ArcItem[]; label:
   const cards = useRef<(HTMLAnchorElement | null)[]>([]);
   const pos = useRef(0);
   const target = useRef<number | null>(null);
-  const hovered = useRef(false);
+  const stopped = useRef(false);
+  const [isStopped, setIsStopped] = useState(false);
   const reduce = useRef(false);
   const touch = useRef<number | null>(null);
 
@@ -86,8 +86,8 @@ export default function ArcCarousel({ items, label }: { items: ArcItem[]; label:
         } else {
           pos.current += d * Math.min(1, dt * 7);
         }
-      } else if (!reduce.current && n > 1) {
-        pos.current += DRIFT * dt * (hovered.current ? HOVER_SLOWDOWN : 1);
+      } else if (!reduce.current && n > 1 && !stopped.current) {
+        pos.current += DRIFT * dt;
       }
       if (pos.current >= n) pos.current -= n;
       if (pos.current < 0) pos.current += n;
@@ -102,15 +102,18 @@ export default function ArcCarousel({ items, label }: { items: ArcItem[]; label:
   const goTo = (i: number) => {
     target.current = pos.current + wrap(i - pos.current, n);
   };
-  const step = (d: number) => goTo(Math.round(pos.current) + d);
+  const stop = () => { stopped.current = true; setIsStopped(true); };
+  const toggle = () => {
+    if (stopped.current) { stopped.current = false; setIsStopped(false); }
+    else { stop(); goTo(Math.round(pos.current)); }
+  };
+  const step = (d: number) => { stop(); goTo(Math.round(pos.current) + d); };
 
   return (
     <div className="mb-14" role="region" aria-roledescription="carousel" aria-label={label}>
       <div
         className="relative mx-auto overflow-hidden"
         style={{ height: 420, touchAction: "pan-y" }}
-        onMouseEnter={() => { hovered.current = true; }}
-        onMouseLeave={() => { hovered.current = false; }}
         onPointerDown={(e) => { touch.current = e.clientX; }}
         onPointerUp={(e) => {
           if (touch.current === null) return;
@@ -126,6 +129,7 @@ export default function ArcCarousel({ items, label }: { items: ArcItem[]; label:
             href={it.href}
             draggable={false}
             onClick={(e) => {
+              stop();
               if (Math.abs(wrap(i - pos.current, n)) > 0.35) {
                 e.preventDefault();
                 goTo(i);
@@ -153,11 +157,12 @@ export default function ArcCarousel({ items, label }: { items: ArcItem[]; label:
             <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="#0a0a0a" strokeWidth={2.5} aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d={b.p} /></svg>
           </button>
         ))}
+        <button type="button" onClick={toggle} aria-label={isStopped ? "Play" : "Pause"} className="ml-1 rounded-full border bg-white px-4 py-2.5 text-[12px] font-bold shadow-sm transition-transform hover:scale-105" style={{ borderColor: "#E8E2D9", color: "#0a0a0a" }}>{isStopped ? "▶ Play" : "❚❚ Pause"}</button>
       </div>
 
       <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
         {["All", ...cats.map((c) => c.k)].map((k) => (
-          <button key={k} type="button" onClick={() => setFilter(k)} aria-pressed={filter === k} className="rounded-full px-5 py-2 text-[13px] font-bold transition-all hover:-translate-y-0.5" style={filter === k ? { backgroundColor: "#0a0a0a", color: "#fff" } : { backgroundColor: "rgba(255,255,255,0.7)", color: "#3D3D3D", border: "1px solid #E8E2D9" }}>{k}</button>
+          <button key={k} type="button" onClick={() => { setFilter(k); stop(); }} aria-pressed={filter === k} className="rounded-full px-5 py-2 text-[13px] font-bold transition-all hover:-translate-y-0.5" style={filter === k ? { backgroundColor: "#0a0a0a", color: "#fff" } : { backgroundColor: "rgba(255,255,255,0.7)", color: "#3D3D3D", border: "1px solid #E8E2D9" }}>{k}</button>
         ))}
       </div>
     </div>
