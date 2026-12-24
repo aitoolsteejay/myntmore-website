@@ -832,18 +832,6 @@ main > section:first-of-type:not([style*="gradient"]):not(:has([style*="radial-g
 }
 
 /* Mentorship page: free tools and guides as rotating rings (components/events/ResourceOrbit.tsx). */
-@keyframes orbit-spin { to { transform: rotate(360deg); } }
-.orbit-ring { position: absolute; inset: 0; pointer-events: none; animation: orbit-spin var(--orbit-dur, 90s) linear infinite; }
-.orbit-ring-rev { animation-direction: reverse; }
-.orbit-slot { position: absolute; left: 50%; top: 50%; pointer-events: auto; }
-.orbit-counter { animation: orbit-spin var(--orbit-dur, 90s) linear infinite reverse; }
-.orbit-ring-rev .orbit-counter { animation-direction: normal; }
-.orbit[data-paused="true"] .orbit-ring, .orbit[data-paused="true"] .orbit-counter { animation-play-state: paused; }
-.orbit-ring:has(.orbit-slot:hover), .orbit-ring:has(.orbit-slot:focus-within) { z-index: 20; }
-.orbit-slot:hover, .orbit-slot:focus-within { z-index: 30; }
-.orbit-node { position: relative; display: block; border: 1px solid; border-radius: 14px; padding: 8px 10px; text-align: center; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08); transition: transform 0.2s ease, box-shadow 0.2s ease; }
-.orbit-node:hover, .orbit-node:focus-visible { transform: scale(1.08); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16); outline: none; }
-@media (prefers-reduced-motion: reduce) { .orbit-ring, .orbit-counter { animation: none; } }
 
 /* Mentorship page: Montserrat and motion. */
 @keyframes mm-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
@@ -896,3 +884,9 @@ li:hover > * > .mm-rule::before, .mm-rule:hover::before { width: 100%; }
 @keyframes mm-fill-2 { 0%, 32% { width: 0; opacity: 1; } 48%, 90% { width: 100%; opacity: 1; } 97%, 100% { width: 100%; opacity: 0; } }
 @keyframes mm-fill-3 { 0%, 48% { width: 0; opacity: 1; } 64%, 90% { width: 100%; opacity: 1; } 97%, 100% { width: 100%; opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .mm-gb::before, .mm-track i { animation: none; } .mm-track i { width: 100%; opacity: 1; } }
+
+/* Roadmap path for "What you'll learn". */
+.mm-road { background: linear-gradient(180deg, #F5B731, #A78BFA 60%, #7C3AED); opacity: 0.55; }
+.mm-travel { top: 0; background: #fff; box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.25), 0 0 18px 6px rgba(245, 183, 49, 0.7); animation: mm-travel 14s ease-in-out infinite; }
+@keyframes mm-travel { 0% { top: 1.5rem; opacity: 0; } 6%, 94% { opacity: 1; } 100% { top: calc(100% - 2.5rem); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .mm-travel { animation: none; opacity: 0; } }

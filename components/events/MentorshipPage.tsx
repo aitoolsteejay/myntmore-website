@@ -7,7 +7,7 @@ import FadeIn from "@/app/components/FadeIn";
 import { caveat } from "@/app/fonts/caveat";
 import { buildFaqSchema, buildServiceSchema, SITE_URL } from "@/lib/schema";
 import { RegisterNowButton, RegisterNowModal } from "@/components/events/MentorshipRegister";
-import LearnOrbit from "@/components/events/LearnOrbit";
+import LearnRoadmap from "@/components/events/LearnRoadmap";
 import CountUp from "@/components/events/CountUp";
 import LineIcon from "@/components/events/LineIcon";
 import ArcCarousel from "@/components/events/ArcCarousel";
@@ -318,22 +318,7 @@ export default function MentorshipPage() {
         <section className="relative py-14 px-4">
           <div className="max-w-5xl mx-auto">
             <SectionHead n="03" label="What you can learn">What you&apos;ll walk away knowing</SectionHead>
-            <LearnOrbit items={LEARN} />
-            <ol className="lg:hidden divide-y" style={{ borderColor: "#E8E2D9" }}>
-              {LEARN.map((t, i) => {
-                const c = CARDS[i % CARDS.length];
-                return (
-                  <li key={t}>
-                    <FadeIn delay={(i % 3) * 60}>
-                      <div className="flex items-center gap-4 py-4">
-                        <span className="w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold shrink-0" style={{ backgroundColor: c.avatar, color: "#ffffff" }}>{i + 1}</span>
-                        <p className="text-[15px] sm:text-base font-semibold leading-snug" style={{ color: "#1f1f1f" }}>{t}</p>
-                      </div>
-                    </FadeIn>
-                  </li>
-                );
-              })}
-            </ol>
+            <LearnRoadmap items={LEARN} />
           </div>
         </section>
 
