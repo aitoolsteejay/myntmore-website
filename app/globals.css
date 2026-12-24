@@ -846,8 +846,6 @@ main > section:first-of-type:not([style*="gradient"]):not(:has([style*="radial-g
 @media (prefers-reduced-motion: reduce) { .orbit-ring, .orbit-counter { animation: none; } }
 
 /* Mentorship page: Montserrat and motion. */
-.mm-font { font-family: var(--font-montserrat), var(--font-inter), system-ui, sans-serif; letter-spacing: -0.005em; }
-.mm-font :where(h1, h2, h3, h4, button, summary, input) { font-family: inherit; }
 @keyframes mm-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
 @keyframes mm-bob { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-8px) rotate(4deg); } }
 @keyframes mm-shine { 0% { transform: translateX(-130%) skewX(-20deg); } 55%, 100% { transform: translateX(330%) skewX(-20deg); } }

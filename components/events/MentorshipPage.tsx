@@ -5,7 +5,6 @@ import Breadcrumbs from "@/app/components/Breadcrumbs";
 import JsonLd from "@/app/components/JsonLd";
 import FadeIn from "@/app/components/FadeIn";
 import { caveat } from "@/app/fonts/caveat";
-import { montserrat } from "@/app/fonts/montserrat";
 import { buildFaqSchema, buildServiceSchema, SITE_URL } from "@/lib/schema";
 import { RegisterNowButton, RegisterNowModal } from "@/components/events/MentorshipRegister";
 import LearnOrbit from "@/components/events/LearnOrbit";
@@ -162,7 +161,7 @@ export default function MentorshipPage() {
     <InnerLayout>
       <JsonLd data={SCHEMA} />
       <RegisterNowModal />
-      <div className={`${caveat.variable} ${montserrat.variable} mm-font relative isolate`}>
+      <div className={`${caveat.variable} relative isolate`}>
         <div aria-hidden="true" className="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
           <div className="ev-orb ev-orb-a" style={{ top: "-120px", left: "-160px", width: "760px", height: "760px", background: "radial-gradient(circle, rgba(245,183,49,0.34) 0%, rgba(255,160,0,0.14) 40%, transparent 68%)" }} />
           <div className="ev-orb ev-orb-b" style={{ top: "-90px", right: "-170px", width: "720px", height: "720px", background: "radial-gradient(circle, rgba(168,85,247,0.28) 0%, rgba(124,58,237,0.11) 40%, transparent 68%)" }} />
