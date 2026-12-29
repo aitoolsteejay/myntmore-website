@@ -124,8 +124,6 @@ const FAQS = [
   { q: "When do I answer the questions?", a: "Right after you pay, we email you the questions form and the pre-read. Fill it in before your first session, so Tejas Jhaveri can prepare with your answers." },
   { q: "Are the tools really free?", a: "Yes. The free tools and guides need no sign-up, and you can use them before you book." },
   { q: "How is this different from the free 30-minute GTM audit?", a: "The audit is a short call to find your biggest gap. The mentorship is ongoing, with full 60-minute sessions where you and Tejas Jhaveri work through the fixes." },
-  { q: "Can I get a refund?", a: "No. All payments are final." },
-  { q: "Can I reschedule?", a: "Yes, up to 24 hours before the session." },
   { q: "What should I prepare?", a: "Fill in the questions form, bring the questions you want answered and keep your current numbers handy." },
 ];
 
