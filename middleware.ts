@@ -2,6 +2,11 @@ import { NextRequest, NextResponse } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { prefersMarkdown } from "./lib/markdown/negotiate";
 import { renderPageMarkdown } from "./lib/markdown/render";
+import closedCareerSlugs from "./lib/careers-closed.generated.json";
+
+// Closed job roles ("Accepting applications" off in the admin): 410 Gone + noindex, so Google removes the
+// page and its Google for Jobs listing instead of showing a role we no longer hire for.
+const closedCareerPaths = new Set((closedCareerSlugs as string[]).map((s) => `/careers/${s}`));
 
 const canonicalOrigin = "https://www.myntmore.com";
 const pilotPaths = new Set([
@@ -59,6 +64,12 @@ async function adminGuard(request: NextRequest): Promise<NextResponse> {
 
 export async function middleware(request: NextRequest) {
   const path = request.nextUrl.pathname;
+  if (closedCareerPaths.has(path.replace(/\/+$/, ""))) {
+    return new NextResponse("This role is closed. See current openings at https://www.myntmore.com/careers", {
+      status: 410,
+      headers: { "Content-Type": "text/plain; charset=utf-8", "X-Robots-Tag": "noindex, nofollow" },
+    });
+  }
   if (path === "/admin" || path.startsWith("/admin/") || path.startsWith("/api/admin/")) return adminGuard(request);
   if (process.env.MARKDOWN_PILOT !== "1" || !pilotPaths.has(path) || !["GET", "HEAD"].includes(request.method)) {
     return NextResponse.next();
@@ -162,6 +173,7 @@ export const config = {
   matcher: [
     { source: "/admin/:path*" },
     { source: "/api/admin/:path*" },
+    { source: "/careers/:slug+" },
     {
     source: "/(about-us|services(?:/gtm-strategy|/sales-intelligence)?|case-studies/agencies-it-usa-software-development|resources/blogs/(?:account-targeting-strategy|b2b-lead-generation-for-it-services))?",
     missing: [

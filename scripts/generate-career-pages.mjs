@@ -15,6 +15,7 @@ const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..")
 const CHECK = process.argv.includes("--check");
 const dir = path.join(root, "content", "careers");
 const outRolesJson = path.join(root, "lib", "careers-roles.generated.json");
+const outClosedJson = path.join(root, "lib", "careers-closed.generated.json");
 const j = (v) => JSON.stringify(v);
 
 if (!fs.existsSync(dir)) {
@@ -135,6 +136,19 @@ if (existingRolesJson !== rolesJsonStr) {
     problems.push(`${outRolesJson} is out of date, run node scripts/generate-career-pages.mjs`);
   } else {
     fs.writeFileSync(outRolesJson, rolesJsonStr);
+  }
+}
+
+// Write lib/careers-closed.generated.json: middleware.ts answers these URLs with 410 Gone and noindex, so
+// Google drops a closed role from search and Google for Jobs quickly instead of keeping a stale listing.
+const closedSlugs = allFiles.filter((f) => !isOpen(f)).map((f) => f.replace(/\.json$/, ""));
+const closedJsonStr = JSON.stringify(closedSlugs, null, 2) + "\n";
+const existingClosedJson = fs.existsSync(outClosedJson) ? fs.readFileSync(outClosedJson, "utf8") : null;
+if (existingClosedJson !== closedJsonStr) {
+  if (CHECK) {
+    problems.push(`${outClosedJson} is out of date, run node scripts/generate-career-pages.mjs`);
+  } else {
+    fs.writeFileSync(outClosedJson, closedJsonStr);
   }
 }
 
