@@ -38,12 +38,6 @@ const GLASS_TINTS = [
   "linear-gradient(135deg, rgba(245,183,49,0.45), rgba(255,246,218,0.65))",
 ];
 
-const SESSIONS = [
-  { n: "Session 1", name: "Diagnose", text: "Tejas Jhaveri goes through your answers, ICP, offer and current outreach. Together you pick the one or two areas to fix first, and you leave with a plan." },
-  { n: "Session 2", name: "Go deep", text: "You work through the area you chose: copy, infrastructure, LinkedIn sequences or your AI workflow." },
-  { n: "Session 3", name: "Scale", text: "You review your results, fix what is not working and map your next steps." },
-];
-
 const LEARN = [
   "How to find your new ICP and create a list around it",
   "Which subject lines get cold emails opened",
@@ -57,7 +51,9 @@ const LEARN = [
 ];
 
 const INCLUDED = [
-  { title: "3 one-on-one video sessions", text: "60 minutes each, 180 minutes of Tejas Jhaveri's time in total.", icon: "video" },
+  { title: "One-on-one video sessions", text: "3 sessions at a time, 60 minutes each, 180 minutes of Tejas Jhaveri's time. Book your slots whenever you want, and book again after your 3.", icon: "video" },
+  { title: "A pre-read", text: "Who Tejas Jhaveri is, how the sessions work and how to pick your focus area, plus a worksheet to fill in before your first session.", icon: "doc" },
+  { title: "An intro video from Tejas Jhaveri", text: "A short video, so you know him before your first session.", icon: "play" },
   { title: "Free tools and resources", text: "Everything below, on one resource page, in a suggested order for each area.", icon: "gift" },
 ];
 
@@ -65,7 +61,11 @@ const AUDIENCE = [
   "Founders & CXOs: You own growth and want outbound to become a channel you can plan around.",
   "Sales & Marketing Leads: You are responsible for pipeline and want a system, not a stack of tips.",
   "Agency & Consultancy Owners: You sell B2B services and need a steady stream of qualified conversations.",
+  "B2B SaaS Founders: You have a product and need a repeatable way to reach the right buyers.",
+  "Recruitment & Staffing Firms: You need a steady flow of client conversations, not just candidates.",
+  "In-house Outbound Teams: You already run cold email or LinkedIn and want to fix what isn't working.",
 ];
+const AUDIENCE_INITIALS: Record<string, string> = { "B2B SaaS Founders": "SF", "In-house Outbound Teams": "IT" };
 
 const TOOLS: { name: string; does: string; best: string; href: string }[] = [
   { name: "ICP Builder & Value Prop Generator", does: "Builds your customer profiles and value propositions.", best: "GTM, cold email", href: "/tools/icp-builder" },
@@ -105,21 +105,25 @@ const MORE = [
 
 const STEPS = [
   { t: "Book", d: "Click “Register Now” and fill in a short form with your basic details." },
-  { t: "Pay", d: "Pay $180 for the 3-session pack and pick your three slots." },
+  { t: "Pay", d: "Pay $180 for your 3 sessions and pick your slots whenever you want." },
   { t: "Get ready", d: "Right after payment, we email you the questions form, the pre-read and the free resource page. A reminder comes next, then an intro video from Tejas Jhaveri." },
-  { t: "Attend", d: "Join three one-on-one video sessions of 60 minutes each. Tejas Jhaveri reads your answers before you meet." },
+  { t: "Attend", d: "Join your one-on-one video sessions of 60 minutes each, on the days you choose. Tejas Jhaveri reads your answers before your first session." },
+  { t: "Keep going", d: "After your 3 sessions, book again whenever you're ready." },
 ];
 
 const FAQS = [
-  { q: "What's included?", a: "3 one-on-one video sessions of 60 minutes each with Tejas Jhaveri, a pre-read, an intro video, and free tools and resources." },
-  { q: "Who is this for?", a: "Founders and CXOs, sales and marketing leads, and agency or consultancy owners who sell B2B and want a system for cold outreach." },
-  { q: "What can Tejas Jhaveri help me with?", a: "Cold email, LinkedIn outreach, cold outreach at scale, GTM and scaling your business. You choose the focus in the questions form." },
-  { q: "How much is it?", a: "$180 for the 3-session pack, which is $60 per session, paid upfront in one go." },
-  { q: "How long is each session?", a: "60 minutes each, so 180 minutes of Tejas Jhaveri's time in total." },
-  { q: "How do I book?", a: "Click \"Register Now\", fill in your basic details, pay, and pick your three slots." },
+  { q: "Is this only 3 sessions?", a: "No. The mentorship is ongoing. You pay for 3 sessions at a time, and when you're done, book again whenever you're ready." },
+  { q: "What's included?", a: "3 one-on-one video sessions of 60 minutes each with Tejas Jhaveri to start, plus a pre-read, an intro video, and free tools and resources." },
+  { q: "Who is this for?", a: "Founders and CXOs, sales and marketing leads, and agency or consultancy owners who sell B2B. It also suits B2B SaaS founders, recruitment and staffing firms, and service businesses that want a system for cold outreach. Whether you're starting outbound from scratch, fixing one that isn't working, or deciding between an agency and an in-house SDR, you'll leave knowing where to begin." },
+  { q: "What can Tejas Jhaveri help me with?", a: "Cold email, LinkedIn outreach, cold outreach at scale, GTM and scaling your business. He also shows you how to use AI in your outbound: AI agents for prospecting and personalisation, Claude and automation tools for research, copy and follow-ups, and AI workflows that let a small team do more. You choose the focus in the questions form." },
+  { q: "How much is it?", a: "$180 for 3 sessions, which is $60 per session, paid upfront." },
+  { q: "How long is each session?", a: "60 minutes each, so 3 sessions give you 180 minutes of Tejas Jhaveri's time." },
+  { q: "How do I book?", a: "Click \"Register Now\", fill in your basic details, pay, and pick your slots." },
+  { q: "When can I book my sessions?", a: "Whenever you want. Once you've paid, pick your slots at a time that suits you. There are no fixed dates." },
+  { q: "How do I book again after my 3 sessions?", a: "The same way: register, pay for your next 3 sessions and pick your slots. You can do it whenever you're ready." },
   { q: "When do I answer the questions?", a: "Right after you pay, we email you the questions form and the pre-read. Fill it in before your first session, so Tejas Jhaveri can prepare with your answers." },
   { q: "Are the tools really free?", a: "Yes. The free tools and guides need no sign-up, and you can use them before you book." },
-  { q: "How is this different from the free 30-minute GTM audit?", a: "The audit is a short call to find your biggest gap. The mentorship is three full sessions of 60 minutes, where you and Tejas Jhaveri work through the fixes." },
+  { q: "How is this different from the free 30-minute GTM audit?", a: "The audit is a short call to find your biggest gap. The mentorship is ongoing, with full 60-minute sessions where you and Tejas Jhaveri work through the fixes." },
   { q: "Can I get a refund?", a: "No. All payments are final." },
   { q: "Can I reschedule?", a: "Yes, up to 24 hours before the session." },
   { q: "What should I prepare?", a: "Fill in the questions form, bring the questions you want answered and keep your current numbers handy." },
@@ -141,7 +145,7 @@ const URL = `${SITE_URL}/events/mentorship-program`;
 const SCHEMA = [
   buildServiceSchema({
     name: "1-on-1 Cold Outreach Mentorship with Tejas Jhaveri",
-    description: "Three 60-minute one-on-one video sessions with Tejas Jhaveri on cold email, LinkedIn outreach, GTM and scaling. $180 for the pack, free tools included.",
+    description: "One-on-one cold outreach mentorship with Tejas Jhaveri on cold email, LinkedIn outreach, GTM and scaling. 60-minute video sessions, 3 sessions for $180, then book again whenever you want. Free tools included.",
     serviceType: "Mentorship",
     url: URL,
   }),
@@ -181,7 +185,7 @@ export default function MentorshipPage() {
               <Note text="per session : just $60 each" className="right-8 -top-9" delay={1.2} arrow="down-left" />
               <span className="hero-fade-d1 inline-flex items-center gap-2 text-xs font-bold px-3 py-1.5 rounded-full mb-5" style={{ backgroundColor: rgba(ACCENT, 0.1), color: ACCENT, border: `1px solid ${rgba(ACCENT, 0.3)}` }}>
                 <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ backgroundColor: ACCENT }} />
-                Mentorship Program
+                $60 a session · 3 sessions for $180
               </span>
             </div>
             <h1 className="hero-fade-d1 text-4xl sm:text-5xl lg:text-6xl font-black leading-tight mb-5 max-w-4xl" style={{ color: "#0a0a0a" }}>
@@ -194,7 +198,7 @@ export default function MentorshipPage() {
               </span>
             </h1>
             <p className="hero-fade-d2 text-lg sm:text-xl max-w-3xl mb-8" style={{ color: "#3D3D3D" }}>
-              Three live video sessions with Tejas Jhaveri on cold email, LinkedIn outreach and GTM, built around your business. Leave with a system you can run, plus free access to Myntmore&apos;s tools and guides.
+              Live one-on-one video sessions with Tejas Jhaveri on cold email, LinkedIn outreach and GTM, built around your business. Book 3 sessions at a time, and book again whenever you&apos;re ready. Leave with a system you can run, plus free access to Myntmore&apos;s tools and guides.
             </p>
             <div className="hero-fade-d2 flex flex-wrap items-center gap-4 mb-10">
               <BookCta />
@@ -204,7 +208,7 @@ export default function MentorshipPage() {
               {[
                 { label: "Format", value: "1-on-1 video sessions", icon: "M15 10l4.55-2.28A1 1 0 0121 8.62v6.76a1 1 0 01-1.45.9L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" },
                 { label: "Session Duration", value: "60 mins", icon: "M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" },
-                { label: "Price", value: "$180 for 3 sessions", icon: "M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" },
+                { label: "Price", value: "3 sessions for $180 · book again anytime", icon: "M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" },
               ].map((r) => (
                 <div key={r.label} className="px-5 py-5 bg-white">
                   <p className="flex items-center gap-2.5 mb-3">
@@ -232,11 +236,33 @@ export default function MentorshipPage() {
                     <p className="text-lg sm:text-xl font-medium leading-snug" style={{ color: "#1f1f1f" }}>&ldquo;Outbound is an engineering problem, not a hustle problem.&rdquo; <span className="whitespace-nowrap">Tejas Jhaveri</span></p>
                   </div>
                   <p className="text-base sm:text-[17px] leading-8" style={{ color: "#3D3D3D" }}>
-                    Tejas Jhaveri has worked with 130+ companies on cold email, LinkedIn outreach and GTM. In these sessions, he works on yours. Tell him your focus in a short questions form, and he shapes all three sessions around it.
+                    Tejas Jhaveri has worked with 130+ companies on cold email, LinkedIn outreach and GTM. In these sessions, he works on yours. Tell him your focus in a short questions form, and he shapes your sessions around it.
                   </p>
                   <p className="text-base sm:text-[17px] leading-8" style={{ color: "#3D3D3D" }}>
-                    Why one-on-one? Your ICP, your offer and your numbers are yours alone. You get 180 minutes of Tejas Jhaveri on your actual setup, not generic advice, and a plan you can start running on Monday.
+                    Why one-on-one? Your ICP, your offer and your numbers are yours alone. Every 3 sessions give you 180 minutes of Tejas Jhaveri on your actual setup, not generic advice, and a system you can start running on Monday.
                   </p>
+                </div>
+              </div>
+            </FadeIn>
+          </div>
+        </section>
+
+        {/* About Tejas Jhaveri */}
+        <section className="relative py-14 px-4">
+          <div className="max-w-5xl mx-auto">
+            <SectionHead n="01" label="Your mentor">Tejas Jhaveri</SectionHead>
+            <FadeIn>
+              <div className="flex flex-col sm:flex-row gap-6 sm:gap-10">
+                <div className="relative w-40 sm:w-48 shrink-0 aspect-[4/5] rounded-2xl overflow-hidden shadow-md self-center sm:self-start" style={{ backgroundColor: "#D9D9D9" }}>
+                  <Image src="/events/tejas-speaker.jpg" alt="Tejas Jhaveri" fill sizes="192px" className="object-cover" />
+                </div>
+                <div>
+                  <p className="text-sm font-bold mb-4" style={{ color: ACCENT }}>Founder &amp; CEO, Myntmore</p>
+                  <div className="space-y-3">
+                    <p className="text-[15px] sm:text-base leading-relaxed" style={{ color: "#3D3D3D" }}>Tejas Jhaveri is a 4x entrepreneur with two successful exits. He founded Myntmore, a B2B GTM company that combines human strategy with AI to create predictable sales pipelines.</p>
+                    <p className="text-[15px] sm:text-base leading-relaxed" style={{ color: "#3D3D3D" }}>Through Myntmore, Tejas Jhaveri has worked with 130+ companies, booked 12,000+ meetings and generated $120M+ in sales pipeline. His expertise covers cold email, LinkedIn outreach, ABM, AI prospecting and GTM strategy.</p>
+                    <p className="text-[15px] sm:text-base leading-relaxed" style={{ color: "#3D3D3D" }}>He also teaches Growth Marketing at IIM Ahmedabad, IIM Bangalore and ISB, speaks on the TEDx stage and invests in startups.</p>
+                  </div>
                 </div>
               </div>
             </FadeIn>
@@ -263,7 +289,7 @@ export default function MentorshipPage() {
         {/* Mentorship areas */}
         <section className="relative py-14 px-4">
           <div className="max-w-5xl mx-auto">
-            <SectionHead n="01" label="What Tejas Jhaveri mentors you on">Pick your focus. Tejas Jhaveri shapes the sessions around it.</SectionHead>
+            <SectionHead n="02" label="What Tejas Jhaveri mentors you on">Pick your focus. Tejas Jhaveri shapes the sessions around it.</SectionHead>
             <div className="relative">
               <ul className="relative grid gap-4 sm:grid-cols-2">
                 {AREAS.map((a, i) => {
@@ -274,14 +300,11 @@ export default function MentorshipPage() {
                         <div className="mm-gb ev-card mm-float relative flex h-full flex-col rounded-3xl border p-6" style={{ ["--gb" as string]: GLASS_EDGE[i % GLASS_EDGE.length], background: t, borderColor: "rgba(255,255,255,0.85)", boxShadow: "0 14px 34px -16px rgba(60,50,120,0.3), inset 0 1px 0 rgba(255,255,255,0.95)", backdropFilter: "blur(10px)" }}>
                           <span className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-white shadow-sm" aria-hidden="true"><LineIcon name={a.icon} /></span>
                           <h3 className="mb-3 text-2xl font-black leading-tight" style={{ color: "#0a0a0a" }}>{a.title}</h3>
-                          <ul className="mb-5 space-y-2">
+                          <ul className="space-y-2">
                             {a.points.map((p) => (
                               <li key={p} className="text-[14.5px] font-medium leading-relaxed" style={{ color: "#4B4B55" }}>{p}</li>
                             ))}
                           </ul>
-                          <span className="mt-auto inline-flex w-fit items-center gap-1.5 self-end rounded-full px-3 py-1 text-[11px] font-bold" style={{ backgroundColor: "rgba(10,10,10,0.08)", color: "#3D3D3D" }}>
-                            <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: "#0a0a0a" }} />{a.points.length} focus points
-                          </span>
                         </div>
                       </FadeIn>
                     </li>
@@ -292,26 +315,11 @@ export default function MentorshipPage() {
           </div>
         </section>
 
-        {/* How the sessions work */}
-        <section className="relative py-16 px-4" style={{ background: WASH }}>
-          <div className="relative max-w-5xl mx-auto">
-            <SectionHead n="02" label="How the 3 sessions work">Three sessions. One clear plan.</SectionHead>
-            <ol className="grid gap-10 sm:grid-cols-3 sm:gap-8">
-              {SESSIONS.map((s, i) => (
-                <li key={s.n}>
-                  <FadeIn delay={i * 100}>
-                    <div className="mm-rule relative pt-6">
-                      <span className="mm-num block text-6xl sm:text-7xl font-black leading-none mb-3" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-                      <p className="text-[11px] font-black uppercase tracking-[0.16em] mb-1" style={{ color: "#8A6A12" }}>{s.n}</p>
-                      <h3 className="text-2xl font-black mb-2" style={{ color: "#0a0a0a" }}>{s.name}</h3>
-                      <p className="text-[15px] leading-relaxed" style={{ color: "#3D3D3D" }}>{s.text}</p>
-                    </div>
-                  </FadeIn>
-                </li>
-              ))}
-            </ol>
-            <p className="text-xs mt-4" style={{ color: "#71675E" }}>Each session adapts to the focus area you choose in the questions form.</p>
-          </div>
+        {/* Register button before "What you can learn" */}
+        <section className="relative px-4 pt-6 pb-2 text-center">
+          <FadeIn>
+            <BookCta />
+          </FadeIn>
         </section>
 
         {/* What you can learn */}
@@ -325,12 +333,12 @@ export default function MentorshipPage() {
         {/* What you get */}
         <section className="relative py-14 px-4">
           <div className="max-w-5xl mx-auto">
-            <SectionHead n="04" label="What you get">Everything in the pack</SectionHead>
-            <ul className="grid sm:grid-cols-2 gap-10 sm:gap-0 sm:divide-x" style={{ borderColor: "#E8E2D9" }}>
+            <SectionHead n="04" label="What you get">Everything you get</SectionHead>
+            <ul className="grid sm:grid-cols-2 gap-x-12 gap-y-10">
               {INCLUDED.map((x, i) => (
-                <li key={x.title} style={{ borderColor: "#E8E2D9" }}>
+                <li key={x.title}>
                   <FadeIn delay={(i % 2) * 90}>
-                    <div className="flex gap-4 sm:px-8 first:sm:pl-0 last:sm:pr-0">
+                    <div className="flex gap-4">
                       <span className="mm-bob w-14 h-14 rounded-full flex items-center justify-center shrink-0" style={{ background: "linear-gradient(135deg,#E3D3FA,#CDB4F6)" }} aria-hidden="true"><LineIcon name={x.icon} className="h-7 w-7" /></span>
                       <div>
                         <h3 className="text-xl font-extrabold mb-1" style={{ color: "#0a0a0a" }}>{x.title}</h3>
@@ -375,7 +383,7 @@ export default function MentorshipPage() {
               {AUDIENCE.map((line, i) => {
                 const [who, ...rest] = line.split(": ");
                 const c = CARDS[(i + 2) % CARDS.length];
-                const initials = who.replace(/&/g, " ").split(/\s+/).filter(Boolean).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
+                const initials = AUDIENCE_INITIALS[who] ?? who.replace(/&/g, " ").split(/\s+/).filter(Boolean).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
                 return (
                   <li key={line} className="flex">
                     <FadeIn delay={(i % 3) * 90} className="w-full">
@@ -428,10 +436,10 @@ export default function MentorshipPage() {
           <div className="relative max-w-5xl mx-auto">
             <FadeIn>
               <div className="rounded-3xl p-8 sm:p-12 border text-center shadow-sm" style={{ background: "linear-gradient(135deg,#FBEBC4 0%,#FDE4D8 45%,#EAE3FB 100%)", borderColor: "rgba(255,255,255,0.9)" }}>
-                <p className="inline-block text-[11px] font-bold uppercase tracking-[0.16em] px-3 py-1.5 rounded-full bg-white/80 mb-4" style={{ color: "#6B6480" }}>The 3-session pack</p>
+                <p className="inline-block text-[11px] font-bold uppercase tracking-[0.16em] px-3 py-1.5 rounded-full bg-white/80 mb-4" style={{ color: "#6B6480" }}>3 sessions for $180</p>
                 <p className="text-6xl sm:text-7xl font-black leading-none mb-2" style={{ color: "#0a0a0a" }}>$180</p>
-                <p className="text-base sm:text-lg font-semibold mb-6" style={{ color: "#1F1B3D" }}>$60 per session · 180 minutes of Tejas Jhaveri&apos;s time · paid upfront in one go</p>
-                <ol className="grid gap-6 sm:grid-cols-4 text-left mb-8">
+                <p className="text-base sm:text-lg font-semibold mb-6" style={{ color: "#1F1B3D" }}>$60 per session · 180 minutes of Tejas Jhaveri&apos;s time · paid upfront for every 3 sessions</p>
+                <ol className="grid gap-6 sm:grid-cols-3 lg:grid-cols-5 text-left mb-8">
                   {STEPS.map((s, i) => (
                     <li key={s.t} className="pt-1">
                       <span className="mm-track mb-4 block"><i className={`mm-fill-${i}`} /></span>
@@ -448,32 +456,10 @@ export default function MentorshipPage() {
           </div>
         </section>
 
-        {/* About Tejas Jhaveri */}
-        <section className="relative py-14 px-4">
-          <div className="max-w-5xl mx-auto">
-            <SectionHead n="08" label="Your mentor">Tejas Jhaveri</SectionHead>
-            <FadeIn>
-              <div className="flex flex-col sm:flex-row gap-6 sm:gap-10">
-                <div className="relative w-40 sm:w-48 shrink-0 aspect-[4/5] rounded-2xl overflow-hidden shadow-md self-center sm:self-start" style={{ backgroundColor: "#D9D9D9" }}>
-                  <Image src="/events/tejas-speaker.jpg" alt="Tejas Jhaveri" fill sizes="192px" className="object-cover" />
-                </div>
-                <div>
-                  <p className="text-sm font-bold mb-4" style={{ color: ACCENT }}>Founder &amp; CEO, Myntmore</p>
-                  <div className="space-y-3">
-                    <p className="text-[15px] sm:text-base leading-relaxed" style={{ color: "#3D3D3D" }}>Tejas Jhaveri is a 4x entrepreneur with two successful exits. He founded Myntmore, a B2B GTM company that combines human strategy with AI to create predictable sales pipelines.</p>
-                    <p className="text-[15px] sm:text-base leading-relaxed" style={{ color: "#3D3D3D" }}>Through Myntmore, Tejas Jhaveri has worked with 130+ companies, booked 12,000+ meetings and generated $120M+ in sales pipeline. His expertise covers cold email, LinkedIn outreach, ABM, AI prospecting and GTM strategy.</p>
-                    <p className="text-[15px] sm:text-base leading-relaxed" style={{ color: "#3D3D3D" }}>He also teaches Growth Marketing at IIM Ahmedabad, IIM Bangalore and ISB, speaks on the TEDx stage and invests in startups.</p>
-                  </div>
-                </div>
-              </div>
-            </FadeIn>
-          </div>
-        </section>
-
         {/* FAQ */}
         <section className="relative py-14 px-4">
           <div className="max-w-3xl mx-auto">
-            <SectionHead n="09" label="Common questions">Questions, answered</SectionHead>
+            <SectionHead n="08" label="Common questions">Questions, answered</SectionHead>
             <div className="space-y-3">
               {FAQS.map((f) => (
                 <FadeIn key={f.q}>
@@ -490,7 +476,7 @@ export default function MentorshipPage() {
           </div>
         </section>
 
-        {ctaBand("Ready to learn cold outreach from Tejas Jhaveri?", "Three one-on-one sessions. $180. A plan you can run on Monday.")}
+        {ctaBand("Ready to learn cold outreach from Tejas Jhaveri?", "3 sessions for $180. Book again whenever you're ready. Leave with a system you can run on Monday.")}
 
         <section className="relative py-10 px-4 text-center">
           <Link href="/events" className="text-sm font-bold" style={{ color: ACCENT }}>&larr; Back to all events</Link>

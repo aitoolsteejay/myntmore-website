@@ -879,9 +879,11 @@ li:hover > * > .mm-rule::before, .mm-rule:hover::before { width: 100%; }
 .mm-fill-1 { animation: mm-fill-1 9s ease-in-out infinite; }
 .mm-fill-2 { animation: mm-fill-2 9s ease-in-out infinite; }
 .mm-fill-3 { animation: mm-fill-3 9s ease-in-out infinite; }
+.mm-fill-4 { animation: mm-fill-4 9s ease-in-out infinite; }
 @keyframes mm-fill-0 { 0% { width: 0; opacity: 1; } 16%, 90% { width: 100%; opacity: 1; } 97%, 100% { width: 100%; opacity: 0; } }
 @keyframes mm-fill-1 { 0%, 16% { width: 0; opacity: 1; } 32%, 90% { width: 100%; opacity: 1; } 97%, 100% { width: 100%; opacity: 0; } }
 @keyframes mm-fill-2 { 0%, 32% { width: 0; opacity: 1; } 48%, 90% { width: 100%; opacity: 1; } 97%, 100% { width: 100%; opacity: 0; } }
+@keyframes mm-fill-4 { 0%, 64% { width: 0; opacity: 1; } 80%, 90% { width: 100%; opacity: 1; } 97%, 100% { width: 100%; opacity: 0; } }
 @keyframes mm-fill-3 { 0%, 48% { width: 0; opacity: 1; } 64%, 90% { width: 100%; opacity: 1; } 97%, 100% { width: 100%; opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .mm-gb::before, .mm-track i { animation: none; } .mm-track i { width: 100%; opacity: 1; } }
 
