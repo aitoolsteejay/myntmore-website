@@ -70,39 +70,43 @@
   "city-bengaluru": [
     {
       "question": "What should a Bangalore SaaS company look for in a lead generation company?",
-      "answer": "Three things: targeting built on signals such as funding, hiring and tech stack instead of a bought list; copy written for technical buyers; and experience selling into your target market, in India or overseas. Our SaaS work includes 40 qualified meetings in 8 weeks for a Series A company."
+      "answer": "Three things: targeting built on signals such as funding, hiring and tech stack instead of a bought list; copy written for technical buyers; and proof in your target market, in India or overseas. Ours includes [40 qualified meetings in 8 weeks](/case-studies/saas-series-a) for a Series A SaaS company."
+    },
+    {
+      "question": "What results have you delivered for SaaS companies?",
+      "answer": "By Myntmore's own figures: 12K+ meetings booked and $120M+ pipeline across 130+ B2B companies. SaaS examples include [40 qualified meetings in 8 weeks](/case-studies/saas-series-a), [31 enterprise sales meetings](/case-studies/saas-workflow-automation-enterprise) and [19 product demos](/case-studies/saas-hr-tech-reply-rates) for an HR tech platform. Client names are withheld."
     },
     {
       "question": "Do we need to be based in Bengaluru to work with you?",
-      "answer": "No. The entire engagement runs remotely from our office in BKC, Mumbai, so it doesn't matter where in India, or beyond, your team is based. Strategy calls, sequence approvals and weekly reporting all happen over video calls and a shared dashboard, the same way they do for every client."
+      "answer": "No. The entire engagement runs remotely from our office in BKC, Mumbai, so it doesn't matter where in India, or beyond, your team is based. Strategy calls, sequence approvals and weekly reporting all happen over video calls and a shared dashboard, as they do for every client."
     },
     {
-      "question": "Do you only work with Bengaluru companies?",
-      "answer": "No. We have clients in Bengaluru, but we run outbound systems for B2B companies across India and internationally, 130+ B2B companies so far. Campaigns for your buyers use the same process everywhere, with the lists, copy and send timing adapted to the industries and markets you sell to."
+      "question": "Is Myntmore limited to Bengaluru companies?",
+      "answer": "No. We have clients in Bengaluru, but we run outbound for B2B companies across India and internationally: 130+ so far, with [12K+ meetings booked](/case-studies). Campaigns use the same process everywhere, with lists, copy and send timing adapted to the industries and markets you sell to."
     },
     {
       "question": "How quickly can we expect meetings to start?",
-      "answer": "Campaigns go live within 18 days of kickoff, and most clients see their first qualified conversations in weeks 3 to 4. The first two weeks go into ICP mapping, list building, sending domains with warm-up, and copy. Meeting volume usually becomes consistent by weeks 6 to 8, once messaging is tuned on real replies."
+      "answer": "Campaigns go live within 18 days of kickoff, and most clients see their first qualified conversations in weeks 3 to 4. The first two weeks go into ICP mapping, list building, sending domains with warm-up, and copy. Our [Series A SaaS case study](/case-studies/saas-series-a) reached 5+ qualified meetings a week within 8 weeks, from a cold start."
     },
     {
       "question": "What does pricing look like?",
-      "answer": "We work on a monthly retainer with a 3-month minimum, which covers setup and enough sending to judge results. After that it runs month to month with 30 days' notice, with no annual contract. We don't publish a price list; we share a quote after a free GTM audit call, once we know which channels you need."
+      "answer": "We share a quote after a [free GTM audit call](/book-a-call), once we know which channels you need."
     },
     {
       "question": "Are you a B2B marketing agency or a lead generation company?",
-      "answer": "Myntmore is an outbound lead generation agency, not a full-service B2B marketing agency. We run cold email, LinkedIn outreach, account-based marketing and founder personal branding to start sales conversations. We don't run paid ads, SEO or brand design, so pair us with a marketing agency if you need those too."
+      "answer": "Myntmore is a B2B lead generation and GTM company. We run cold email, LinkedIn outreach, account-based marketing and founder personal branding to start sales conversations."
     },
     {
       "question": "Can you help a Bangalore SaaS company sell to the US or UK?",
-      "answer": "Yes. For Bangalore SaaS teams selling abroad, we build separate sending infrastructure, write copy that reads as native to that market, send in the buyer's time zone and follow CAN-SPAM and GDPR rules. Our case studies include campaigns into the US, the UK and other international markets."
+      "answer": "Yes. For Bangalore SaaS teams selling abroad, we build separate sending infrastructure, write copy that reads as native to that market, send in the buyer's time zone and follow CAN-SPAM and GDPR rules. Our [case studies](/case-studies) include campaigns into the US, the UK and other international markets."
     },
     {
       "question": "Which Bengaluru company types do you have the most experience with?",
-      "answer": "B2B SaaS, tech startups and deep-tech companies are where we've run the most campaigns. Examples include 40 qualified meetings in 8 weeks for a Series A SaaS company and a ₹72 lakh pipeline for a fintech SaaS company. The system adapts to any B2B ICP, including IT services firms selling to global capability centres."
+      "answer": "B2B SaaS, tech startups and deep-tech companies are where we've run the most campaigns. Examples include [40 qualified meetings in 8 weeks](/case-studies/saas-series-a) for a Series A SaaS company and a [₹72 lakh pipeline](/case-studies/saas-fintech-pipeline) for a fintech SaaS company. The system adapts to any B2B ICP, including IT services firms selling to global capability centres."
     },
     {
       "question": "What channels do you actually use to generate leads?",
-      "answer": "Primarily cold email and LinkedIn outreach tuned for sophisticated SaaS and tech buyers, layered with account-based marketing for named target accounts, and AI-assisted signal tracking and personalisation underneath all three. We pick the mix based on where your buyers, in India or overseas, actually spend their attention."
+      "answer": "Primarily [cold email](/services/cold-email) and [LinkedIn outreach](/services/linkedin-outreach) tuned for sophisticated SaaS and tech buyers, layered with [account-based marketing](/services/account-based-marketing) for named target accounts, and AI-assisted signal tracking and personalisation underneath all three. We pick the mix based on where your buyers, in India or overseas, actually spend their attention."
     },
     {
       "question": "How is this different from hiring an in-house SDR?",
@@ -434,7 +438,7 @@
   "city-kolkata": [
     {
       "question": "Do you offer healthcare lead generation services in Kolkata?",
-      "answer": "Yes, for B2B sellers. If you sell medical devices, diagnostics, healthcare software or pharma products, we run outreach to procurement heads at hospital groups, lab and operations heads at diagnostic chains, distributors and hospital administrators. We do not run patient lead generation for hospitals or clinics."
+      "answer": "Yes, as a B2B healthcare lead generation agency for sellers. If you sell medical devices, diagnostics, healthcare software or pharma products, we run outreach to procurement heads at hospital groups, lab and operations heads at diagnostic chains, distributors and hospital administrators. We do not run patient lead generation."
     },
     {
       "question": "Do you generate patient leads for hospitals in Kolkata?",
@@ -445,8 +449,8 @@
       "answer": "No. The entire engagement runs remotely from our office in BKC, Mumbai, so it doesn't matter where in West Bengal, or beyond, your team is based. Strategy calls, sequence approvals and weekly reporting all happen over video calls and a shared dashboard, the same way they do for every client."
     },
     {
-      "question": "Do you only work with Kolkata companies?",
-      "answer": "No. We have clients in Kolkata, but we run outbound systems for B2B companies across India and internationally, 130+ B2B companies so far. Campaigns for your buyers use the same process everywhere, with the lists, copy and send timing adapted to the industries and markets you sell to."
+      "question": "Do you work with companies outside Kolkata?",
+      "answer": "Yes. We have clients in Kolkata, but we run outbound systems for B2B companies across India and internationally, 130+ B2B companies so far. Campaigns for your buyers use the same process everywhere, with the lists, copy and send timing adapted to the industries and markets you sell to."
     },
     {
       "question": "How quickly can we expect meetings to start?",
@@ -454,7 +458,11 @@
     },
     {
       "question": "What does pricing look like?",
-      "answer": "We work on a monthly retainer with a 3-month minimum, which covers setup and enough sending to judge results. After that it runs month to month with 30 days' notice, with no annual contract. We don't publish a price list; we share a quote after a free GTM audit call, once we know which channels you need."
+      "answer": "We share a quote after a free GTM audit call, once we know which channels you need."
+    },
+    {
+      "question": "What reporting do we get on meetings and replies?",
+      "answer": "Weekly reporting runs over a video call and a shared dashboard, the same way it does for every client. It covers every meeting, reply and touch, and we use those replies to tune messaging, so you can see which messages and buyer groups are producing conversations. Sequence approvals follow the same routine."
     },
     {
       "question": "Which Kolkata industries do you have the most experience with?",
@@ -664,11 +672,11 @@
   "city-pune": [
     {
       "question": "Do we need to be based in Pune to work with you?",
-      "answer": "No. The entire engagement runs remotely from our office in BKC, Mumbai, so it doesn't matter where in Maharashtra, or beyond, your team is based. Strategy calls, sequence approvals and weekly reporting all happen over video calls and a shared dashboard, the same way they do for every client."
+      "answer": "No. Myntmore has no separate city offices, so the whole engagement runs remotely from our office in BKC, Mumbai, and it does not matter where in Maharashtra, or beyond, your team sits. Strategy calls, sequence approvals and weekly reporting happen over video calls and a shared dashboard."
     },
     {
-      "question": "Do you only work with Pune companies?",
-      "answer": "No. We have clients in Pune, but we run outbound systems for B2B companies across India and internationally, 130+ B2B companies so far. Campaigns for your buyers use the same process everywhere, with the lists, copy and send timing adapted to the industries and markets you sell to."
+      "question": "Do you work with companies outside Pune?",
+      "answer": "Yes. We run outbound systems for B2B companies across India and internationally, 130+ B2B companies so far, and B2B companies in Pune get the same process as everyone else. Lists, copy and send timing are adapted to the industries and markets you sell to."
     },
     {
       "question": "How quickly can we expect meetings to start?",
@@ -676,15 +684,15 @@
     },
     {
       "question": "What does pricing look like?",
-      "answer": "We work on a monthly retainer with a 3-month minimum, which covers setup and enough sending to judge results. After that it runs month to month with 30 days' notice, with no annual contract. We don't publish a price list; we share a quote after a free GTM audit call, once we know which channels you need."
+      "answer": "We share a quote after a free GTM audit call, once we know which channels you need."
     },
     {
       "question": "Are you a lead generation company or a B2B marketing agency?",
-      "answer": "Myntmore is an outbound lead generation company, not a full-service B2B marketing agency. We run cold email, LinkedIn outreach, account-based marketing and founder personal branding to start sales conversations. We don't run paid ads, SEO or brand design, so pair us with a marketing agency if you need those too."
+      "answer": "Myntmore is a B2B lead generation and GTM company. We run cold email, LinkedIn outreach, account-based marketing and founder personal branding to start sales conversations."
     },
     {
       "question": "Which Pune industries do you have the most experience with?",
-      "answer": "IT services, B2B SaaS, and auto-component and engineering manufacturers are where we've run the most campaigns. Examples include 31 enterprise sales meetings in 3 months for a workflow automation SaaS and 18 meetings with buyers in Germany for an industrial components maker. The system adapts to any B2B ICP."
+      "answer": "IT services, B2B SaaS and auto-component manufacturers are where we have run the most campaigns, so B2B companies in Pune in those fields get the closest match. Examples include 31 enterprise sales meetings in 3 months for a workflow automation SaaS and 18 meetings with buyers in Germany for an industrial components maker."
     },
     {
       "question": "What channels do you actually use to generate leads?",
@@ -692,11 +700,15 @@
     },
     {
       "question": "How is this different from hiring an in-house SDR?",
-      "answer": "Hiring an in-house SDR in Pune means months of recruiting and ramp-up before they're fully productive, and even then, one person can only run so many sequences at once. A managed outbound system has multiple channels live within about three weeks, at a fraction of the fully loaded cost of a hire, and scales without you managing headcount."
+      "answer": "Hiring an in-house SDR in Pune means months of recruiting and ramp-up before they're fully productive, and even then, one person can run just so many sequences at once. A managed outbound system has multiple channels live within about three weeks, at a fraction of the fully loaded cost of a hire, and scales without you managing headcount."
     },
     {
       "question": "What do you need from us to get started?",
       "answer": "A clear picture of your ICP (even a rough one works), access to a domain we can set up for outbound sending, and about an hour of your time for an onboarding call. We handle ICP refinement, list building, sequence writing, and day-to-day campaign management from there."
+    },
+    {
+      "question": "How do we choose between lead generation companies in Pune?",
+      "answer": "Ask each company how it finds contacts, who owns deliverability, how often it reports and what the contract term is. Check that its results come from your industry and market, and that you see meetings and replies, not just contact lists. Our own terms are in the pricing answer above."
     }
   ],
   "city-shanghai": [

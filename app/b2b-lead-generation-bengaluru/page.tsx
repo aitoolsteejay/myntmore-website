@@ -5,8 +5,8 @@ import CityPage from "@/components/city/CityPage";
 import data from "@/content/city-pages/bengaluru.json";
 
 export const metadata: Metadata = {
-  title: "Lead Generation Companies in Bangalore for SaaS",
-  description: "Comparing lead generation companies in Bangalore? Myntmore runs outbound for B2B SaaS: cold email, LinkedIn and ABM that book demos in India and the US.",
+  title: "B2B Lead Generation and GTM Company in Bangalore",
+  description: "Comparing B2B lead generation companies in Bangalore? Myntmore books SaaS demos with cold email, LinkedIn and ABM: 12K+ meetings, $120M+ pipeline.",
   alternates: { canonical: "https://www.myntmore.com/b2b-lead-generation-bengaluru" },
   keywords: ["lead generation companies in bangalore","saas lead generation agency bangalore","lead generation company in bangalore for saas","b2b lead generation agency in bangalore","lead generation company in bangalore","sales lead generation companies in bangalore","lead generation services in bangalore","b2b lead generation bengaluru","outbound agency bangalore","linkedin outreach bengaluru","cold email agency bangalore saas","account based marketing bengaluru","ai lead generation bangalore","abm agency bengaluru","sales intelligence bangalore","b2b lead generation for saas companies bangalore","demand generation agency bangalore","lead generation for tech startups bengaluru","outbound agency for deep tech startups bangalore","b2b leads for saas companies expanding to us market","linkedin ghostwriting for founders bangalore","best b2b outbound agency in bangalore","how to get b2b leads in bengaluru","cold email agency for b2b saas india","b2b lead generation company in bengaluru","lead generation agency in bangalore","appointment setting services bengaluru","outbound sales agency bengaluru"],
   openGraph: {

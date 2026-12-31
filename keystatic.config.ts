@@ -575,7 +575,7 @@ export default config({
           { label: "Services (exactly 7)", validation: { length: { min: 7, max: 7 } }, itemLabel: (props) => props.fields.title.value }
         ),
         diffTitle: fields.text({ label: "\"Why Myntmore\" heading", validation: { isRequired: true } }),
-        differentiators: fields.array(fields.text({ label: "Point", multiline: true }), { label: "\"Why Myntmore\" points (exactly 4)", validation: { length: { min: 4, max: 4 } }, itemLabel: (props) => props.value.slice(0, 60) }),
+        differentiators: fields.array(fields.text({ label: "Point", multiline: true }), { label: "\"Why Myntmore\" points (3 or 4)", validation: { length: { min: 3, max: 4 } }, itemLabel: (props) => props.value.slice(0, 60) }),
         formTitle: fields.text({ label: "Form heading", validation: { isRequired: true } }),
         formSubtitle: fields.text({ label: "Form intro", multiline: true, validation: { isRequired: true } }),
       },

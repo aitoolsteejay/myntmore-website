@@ -49,6 +49,11 @@ function Rich({ text }: { text: string }) {
   );
 }
 
+// The same text with [label](/path) links reduced to their labels, for structured data.
+function plain(text: string): string {
+  return text.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
+}
+
 // The headline figure of a case study result ("16", "₹48 lakh", "2.1x"), shown large on its card.
 function headlineFigure(result: string): string | null {
   const m = result.match(/₹[\d.,]+ (?:lakh|crore)|\$[\d.,]+[MK]?|\d+(?:\.\d+)?x\b|\d[\d,]*\+?%?/);
@@ -72,7 +77,7 @@ export default function CityPage({ data: d }: { data: CityPageData }) {
   return (
     <FredokaLabels>
       <InnerLayout>
-        <JsonLd data={buildFaqSchema(FAQ.map((f) => ({ question: f.q, answer: f.a })))} />
+        <JsonLd data={buildFaqSchema(FAQ.map((f) => ({ question: f.q, answer: plain(f.a) })))} />
         <JsonLd data={buildCityServiceSchema({ name: d.h1, description: d.metaDescription, url: `https://www.myntmore.com/b2b-lead-generation-${d.slug}`, city, country: d.country })} />
 
         <section className="relative pt-32 pb-16 px-4 overflow-hidden" style={{ backgroundColor: CREAM }}>
@@ -143,7 +148,7 @@ export default function CityPage({ data: d }: { data: CityPageData }) {
                   <div className="lp-card h-full rounded-2xl border p-7" style={{ backgroundColor: "#ffffff", borderColor: LINE }}>
                     {item.icon && <div className="text-4xl mb-4 lp-icon-bob" style={{ animationDelay: `${i * 0.3}s` }} aria-hidden="true">{item.icon}</div>}
                     <h3 className="text-base font-black mb-3" style={{ color: INK }}>{item.title}</h3>
-                    <p className="text-sm leading-relaxed" style={{ color: MUTED }}>{item.desc}</p>
+                    <p className="text-sm leading-relaxed" style={{ color: MUTED }}><Rich text={item.desc} /></p>
                   </div>
                 </FadeIn>
               ))}
@@ -203,7 +208,7 @@ export default function CityPage({ data: d }: { data: CityPageData }) {
                         </div>
                       )}
                       <h3 className="text-base font-black mb-3" style={{ color: INK }}>{item.title}</h3>
-                      <p className="text-sm leading-relaxed" style={{ color: MUTED }}>{item.desc}</p>
+                      <p className="text-sm leading-relaxed" style={{ color: MUTED }}><Rich text={item.desc} /></p>
                     </div>
                   </FadeIn>
                 ))}
@@ -271,7 +276,7 @@ export default function CityPage({ data: d }: { data: CityPageData }) {
             <FadeIn>
               <Eyebrow>🧩 Services</Eyebrow>
               <h2 className="text-3xl sm:text-4xl font-black mb-3" style={{ color: INK }}>{d.servicesTitle}</h2>
-              <p className="text-base mb-10 max-w-2xl" style={{ color: MUTED }}>{d.servicesIntro}</p>
+              <p className="text-base mb-10 max-w-2xl" style={{ color: MUTED }}><Rich text={d.servicesIntro} /></p>
             </FadeIn>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {d.services.map((s, i) => (
@@ -319,7 +324,7 @@ export default function CityPage({ data: d }: { data: CityPageData }) {
                   Dedicated B2B lead generation by industry in {city}
                 </h2>
                 <p className="text-base mb-10 max-w-2xl" style={{ color: MUTED }}>
-                  Explore sector-specific buyer lists, outreach playbooks, and verified results built for {city}&apos;s core B2B verticals.
+                  {`Explore sector-specific buyer lists, outreach playbooks and verified results built for ${city}'s core B2B verticals.`}
                 </p>
               </FadeIn>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -370,7 +375,7 @@ export default function CityPage({ data: d }: { data: CityPageData }) {
                     {item.q}
                     <span aria-hidden="true" className="flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-lg font-bold transition-transform duration-300 group-open:rotate-45" style={{ backgroundColor: "#FEF9EC", color: ACCENT }}>+</span>
                   </summary>
-                  <p className="px-6 pb-5 text-sm leading-relaxed" style={{ color: MUTED }}>{item.a}</p>
+                  <p className="px-6 pb-5 text-sm leading-relaxed" style={{ color: MUTED }}><Rich text={item.a} /></p>
                 </details>
               ))}
             </div>

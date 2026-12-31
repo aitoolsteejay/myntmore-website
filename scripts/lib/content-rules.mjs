@@ -137,7 +137,8 @@ const searchLimits = (d) => [
 
 async function cityPages(d, ctx) {
   const out = [...required(d, CITY_REQUIRED), ...searchLimits(d)];
-  for (const [k, n] of [["why", 3], ["services", 7], ["differentiators", 4]]) out.push(...exactly(d, k, n));
+  for (const [k, n] of [["why", 3], ["services", 7]]) out.push(...exactly(d, k, n));
+  if (!Array.isArray(d.differentiators) || ![3, 4].includes(d.differentiators.length)) out.push(problem("differentiators", `"differentiators" must have 3 or 4 items`));
   if (!Array.isArray(d.proof)) out.push(problem("proof", `"proof" must be a list (empty hides the block)`));
   else {
     if (d.proof.length && !d.proofTitle) out.push(problem("proofTitle", `"proofTitle" is empty`));

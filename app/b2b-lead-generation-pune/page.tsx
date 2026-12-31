@@ -5,8 +5,8 @@ import CityPage from "@/components/city/CityPage";
 import data from "@/content/city-pages/pune.json";
 
 export const metadata: Metadata = {
-  title: "B2B Lead Generation Companies in Pune",
-  description: "Lead generation for Pune's IT, SaaS and auto-component companies. We run your cold email and LinkedIn outreach, live in 18 days, with real case studies.",
+  title: "B2B Lead Generation and GTM Company in Pune",
+  description: "Comparing lead generation companies in Pune? Myntmore runs cold email, LinkedIn and ABM for B2B companies in Pune, live in 18 days. Get a free audit.",
   alternates: { canonical: "https://www.myntmore.com/b2b-lead-generation-pune" },
   keywords: ["lead generation companies in pune","b2b lead generation companies in pune","b2b lead generation company in pune","lead generation agency in pune","lead generation services in pune","b2b lead generation pune","outbound agency pune","linkedin outreach pune","cold email agency pune","account based marketing pune","ai lead generation pune","abm agency pune","sales intelligence pune","b2b lead generation for saas companies pune","lead generation for auto component manufacturers pune","b2b leads for it services companies pune","lead generation for oem suppliers pune","demand generation agency pune","linkedin ghostwriting for founders pune","best b2b outbound agency in pune","how to get b2b leads in pune","cold email agency for engineering companies pune","b2b lead generation agency pune","appointment setting services pune","outbound sales agency pune"],
   openGraph: {
